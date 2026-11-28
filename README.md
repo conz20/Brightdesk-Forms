@@ -82,21 +82,9 @@ Verify a platform build with the matching `npm run verify:product:<platform>` co
 
 Build output is stored in the Forms product release directory. Platform packaging should be performed on a compatible runner or operating system.
 
-## Quality and security
-
-`npm test` runs the checked-in test suite. The CI workflow verifies the lockfile and third-party licence notices, runs release preflight checks, and audits npm dependencies. The same checks repeat daily through the scheduled workflow.
-
-Dependabot checks npm packages and GitHub Actions weekly.
-
-Publishing a GitHub Release is a separate manual choice and remains disabled by default.
-
 ## Scope
 
 Brightdesk Forms is one of the ten approved Brightdesk products. It remains focused on form creation and local response collection. The main suite coordinates the complete product experience.
-
-## Licence
-
-See [LICENSE](LICENSE), [TERMS_AND_CONDITIONS.txt](TERMS_AND_CONDITIONS.txt) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## CI and installer build cadence
 
