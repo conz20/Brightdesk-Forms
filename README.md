@@ -68,6 +68,12 @@ npm start
 npm test
 ```
 
+## Rust Node-API engine
+
+The desktop main process can load Brightdesk's Node-API 8 Rust engine for bounded text chunking, source analysis, embedding normalization, cosine similarity and deterministic vector ranking. Renderer access is restricted to validated `window.brightdesk` methods through the context-isolated preload. Ordinary development uses a compatible JavaScript fallback when the native module is unavailable; installer builds compile the native module before packaging.
+
+The engine does not generate semantic embeddings, call language models or upload form definitions or responses. This engine does not enable cloud collaboration, remote syncing or shared customer editing.
+
 ## Desktop builds
 
 The build scripts target Windows, macOS and Linux:
