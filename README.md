@@ -56,7 +56,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Requirements
 
-- Node.js **26.14.0**
+- Node.js **26.13.1**
 - npm
 - Git
 
@@ -130,4 +130,4 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current development runtime
 
-The Brightdesk Forms development and release-check runtime is **Node.js 26.14.0 LTS**, aligned across package and lock metadata, development setup and GitHub Actions. Customers do not need Node.js installed to use the desktop application.
+The Brightdesk Forms development and release-check runtime is **Node.js 26.13.1 LTS**, aligned across package and lock metadata, development setup and GitHub Actions. Customers do not need Node.js installed to use the desktop application.
