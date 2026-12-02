@@ -56,7 +56,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Requirements
 
-- Node.js **24.22.3**
+- Node.js **26.14.0**
 - npm
 - Git
 
