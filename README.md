@@ -32,9 +32,12 @@ These are configured build targets, not confirmation that a package has passed i
 ## Current first-use workflows
 
 - Create and edit local form titles and descriptions.
+- Choose a font family for each form. The local preference applies to question editing, preview and response review and is saved with the form.
 - Add, edit and remove short-answer, long-answer, single-choice, multiple-choice and date questions.
 - Mark questions as required and validate submitted answers.
 - Preview a form, submit responses on this device, review saved responses and delete individual responses.
+
+Aptos is local-system only. A form's selected family changes local display only; it does not modify response values or embed font files.
 
 **Not included in this first version:** Online publishing, public response links, branching logic, scoring, file attachments, cloud response collection and collaboration.
 
