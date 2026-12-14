@@ -32,9 +32,12 @@ These are configured build targets, not confirmation that a package has passed i
 ## Current first-use workflows
 
 - Create and edit local form titles and descriptions.
+- Choose a font family for each form. The local preference applies to question editing, preview and response review and is saved with the form.
 - Add, edit and remove short-answer, long-answer, single-choice, multiple-choice and date questions.
 - Mark questions as required and validate submitted answers.
 - Preview a form, submit responses on this device, review saved responses and delete individual responses.
+
+Aptos is local-system only. A form's selected family changes local display only; it does not modify response values or embed font files.
 
 **Not included in this first version:** Online publishing, public response links, branching logic, scoring, file attachments, cloud response collection and collaboration.
 
@@ -135,6 +138,18 @@ The Brightdesk Forms development and release-check runtime is **Node.js 26.14.0 
 ## Current desktop runtime
 
 The desktop application uses Electron **45.6.1** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.23.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application.
+
+
+## Imported Microsoft source code
+
+This repository preserves selected original source files from Microsoft's MIT-licensed Fluent UI Web Components library under `src/vendor/microsoft/fluentui-web-components/`. They are being held for engineering review and are not yet loaded by the Brightdesk runtime. Before use, the complete FAST and Fluent UI dependency set must be bundled locally, Brightdesk styling and accessibility reviewed, and product tests passed. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md) and [the local form-logic plan](docs/POWER_FX_FORM_LOGIC_INTEGRATION_PLAN.md). The current local form and response service remains unchanged; Power Fx is C#/.NET source and is not yet integrated.
+
+Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.
+
+
+## Offline font families
+
+Brightdesk Forms includes eight font families for offline typography: Inter, Roboto, Open Sans, IBM Plex Sans, Playfair Display, Carter One, Archivo and Geist Mono. Original font files and full OFL 1.1 notices are stored under `src/assets/fonts/` and `src/licenses/fonts/`. Shared `src/fonts.css` exposes local family variables and utility classes. Aptos is a local-system reference only; Brightdesk does not redistribute or bundle Aptos font files.
 
 ## Project #4 activity notifications
 
