@@ -2,6 +2,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let forms=[],selected=null,tab='questions';
+const formsTypography = window.BrightdeskFormsTypography;
+if (!formsTypography) throw new Error('Brightdesk Forms typography helper was not loaded.');
 try{const saved=JSON.parse(localStorage.getItem('brightdesk-forms-v1')||'[]');if(Array.isArray(saved))forms=saved;}catch{}
 const current=()=>forms.find(f=>f.id===selected)||null;
 const save=()=>{localStorage.setItem('brightdesk-forms-v1',JSON.stringify(forms));$('forms-status').textContent='Saved on this device';};
@@ -13,6 +15,10 @@ function render(){
  forms.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='forms-side-item'+(f.id===selected?' active':'');b.textContent=f.title;b.onclick=()=>{selected=f.id;render();};side.append(b);});
  const f=current();$('forms-empty').hidden=!!f;$('forms-detail').hidden=!f;
  if(!f){$('forms-title').textContent='Your forms';$('forms-response-count').textContent='0 responses';return;}
+ const detail=$('forms-detail');
+ detail.style.fontFamily=formsTypography.fontFamilyStack(f.fontFamily);
+ const fontSelect=$('forms-font-family');
+ if(fontSelect)fontSelect.value=formsTypography.getFormFontFamily(f)||'';
  $('forms-title').textContent=f.title;$('forms-description').textContent=f.description||'Build a form and collect responses.';$('forms-response-count').textContent=f.responses.length+' responses';
  $('forms-title-input').value=f.title;$('forms-description-input').value=f.description||'';
  const list=$('forms-question-list');list.innerHTML='';
@@ -58,5 +64,23 @@ $('forms-add-question-form').addEventListener('submit',e=>{e.preventDefault();co
 $('forms-question-type').addEventListener('change',()=>{$('forms-question-options').hidden=!['choice','multi-choice'].includes($('forms-question-type').value);});
 $('forms-response-form').addEventListener('submit',e=>{e.preventDefault();const f=current();if(!f)return;const answers={};f.questions.forEach(q=>{answers[q.id]=q.type==='multi-choice'?[...$('forms-response-form').querySelectorAll('[data-question-id="'+q.id+'"]:checked')].map(c=>c.value):$('forms-response-form').elements.namedItem(q.id)?.value||'';});try{replace(window.BrightdeskFormsService.submitResponse(f,answers));setTab('responses');$('forms-status').textContent='Response saved on this device.';}catch(err){$('forms-status').textContent=err.message;}});
 document.querySelectorAll('[data-forms-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.formsTab)));
+function setupFormsFontSelector(){
+ const select=$('forms-font-family');
+ if(!select)return;
+ formsTypography.FONT_FAMILIES.forEach(family=>{
+  const option=document.createElement('option');
+  option.value=family;
+  option.textContent=['Aptos','Aptos Display','Aptos Mono','Aptos Narrow','Aptos Serif'].includes(family)
+   ? family+' (local system only)'
+   : family;
+  select.append(option);
+ });
+ select.addEventListener('change',()=>{
+  const form=current();
+  if(!form)return;
+  replace(formsTypography.setFormFontFamily(form,select.value));
+ });
+}
 window.BrightdeskFormsUI={render};
+setupFormsFontSelector();
 })();
