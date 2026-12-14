@@ -156,4 +156,4 @@ Brightdesk Forms includes eight font families for offline typography: Inter, Rob
 
 ## Brightdesk Suite launch registration
 
-The standalone installer uses the native identifiers expected by Brightdesk Suite: macOS bundle ID `org.brightdesk.forms`, Windows Start Menu shortcut `Programs/Brightdesk/Brightdesk Forms.lnk`, and Linux desktop entry `org.brightdesk.forms.desktop`. Native installation and open/close verification is still required on each operating system; configuration alone does not prove an installed application is registered correctly.
+The standalone installer uses the native identifiers expected by Brightdesk Suite: macOS bundle ID: `org.brightdesk.forms`, Windows Start Menu shortcut `Programs/Brightdesk/Brightdesk Forms.lnk`, and Linux desktop entry `org.brightdesk.forms.desktop`. Native installation and open/close verification is still required on each operating system; configuration alone does not prove an installed application is registered correctly.
