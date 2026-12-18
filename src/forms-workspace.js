@@ -29,7 +29,7 @@ function render(){
   const heading=document.createElement('b');heading.textContent='Question '+(i+1);card.append(heading);
   const label=document.createElement('input');label.name='label';label.value=q.label;label.required=true;label.setAttribute('aria-label','Question text');card.append(label);
   const type=document.createElement('select');type.name='type';type.setAttribute('aria-label','Question type');
-  [['short-text','Short answer'],['long-text','Long answer'],['choice','Single choice'],['multi-choice','Multiple choice'],['date','Date']].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;type.append(o);});type.value=q.type;card.append(type);
+  [['short-text','Short answer'],['long-text','Long answer'],['choice','Single choice'],['multi-choice','Multiple choice'],['rating','Rating'],['date','Date']].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;type.append(o);});type.value=q.type;card.append(type);
   const opts=document.createElement('input');opts.name='options';opts.value=(q.options||[]).join(', ');opts.placeholder='Choices separated by commas';opts.hidden=!['choice','multi-choice'].includes(q.type);opts.setAttribute('aria-label','Answer choices');card.append(opts);
   type.onchange=()=>opts.hidden=!['choice','multi-choice'].includes(type.value);
   const required=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.name='required';check.checked=q.required;required.append(check,document.createTextNode(' Required'));card.append(required);
@@ -48,8 +48,9 @@ function preview(){
   const label=document.createElement('label');label.className='forms-preview-field';label.textContent=q.label+(q.required?' *':'');let input;
   if(q.type==='choice'){input=document.createElement('select');const empty=document.createElement('option');empty.value='';empty.textContent='Choose an answer';input.append(empty);q.options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.append(o);});}
   else if(q.type==='multi-choice'){input=document.createElement('div');input.className='forms-choice-group';q.options.forEach(v=>{const wrap=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=v;c.dataset.questionId=q.id;wrap.append(c,document.createTextNode(v));input.append(wrap);});}
+  else if(q.type==='rating'){input=document.createElement('div');input.className='forms-stars';input.setAttribute('role','radiogroup');input.setAttribute('aria-label',q.label);for(let n=1;n<=q.levels;n+=1){const wrap=document.createElement('label'),c=document.createElement('input'),star=document.createElement('span');c.type='radio';c.name=q.id;c.value=String(n);c.required=q.required;c.setAttribute('aria-label',n+' of '+q.levels);star.textContent='★';star.setAttribute('aria-hidden','true');wrap.append(c,star);input.append(wrap);}}
   else{input=document.createElement(q.type==='long-text'?'textarea':'input');if(q.type==='date')input.type='date';}
-  if(q.type!=='multi-choice'){input.name=q.id;if(q.required)input.required=true;}label.append(input);form.append(label);
+  if(!['multi-choice','rating'].includes(q.type)){input.name=q.id;if(q.required)input.required=true;}label.append(input);form.append(label);
  });
  const submit=document.createElement('button');submit.type='submit';submit.className='primary';submit.textContent='Submit response';form.append(submit);
 }
@@ -60,6 +61,7 @@ function responses(){
   f.questions.forEach(q=>{const p=document.createElement('p'),v=r.answers[q.id];p.textContent=q.label+': '+(Array.isArray(v)?v.join(', '):v||'—');card.append(p);});
   const del=document.createElement('button');del.type='button';del.className='forms-delete-button';del.textContent='Delete response';del.onclick=()=>{if(confirm('Delete this response?'))replace(window.BrightdeskFormsService.deleteResponse(f,r.id));};card.append(del);list.append(card);
  });
+ if(window.BrightdeskFrame?.isStarted())window.BrightdeskProductWindow.arrangeResponses();
 }
 $('forms-new-form').addEventListener('submit',e=>{e.preventDefault();try{const f=window.BrightdeskFormsService.createForm({title:$('forms-new-title').value});forms.push(f);selected=f.id;$('forms-new-form').reset();save();render();}catch(err){$('forms-status').textContent=err.message;}});
 $('forms-details-form').addEventListener('submit',e=>{e.preventDefault();const f=current();if(!f)return;try{replace(window.BrightdeskFormsService.updateForm(f,{title:$('forms-title-input').value,description:$('forms-description-input').value}));}catch(err){$('forms-status').textContent=err.message;}});
@@ -84,6 +86,6 @@ function setupFormsFontSelector(){
   replace(formsTypography.setFormFontFamily(form,select.value));
  });
 }
-window.BrightdeskFormsUI={render,write,current,read:()=>JSON.stringify(forms),restore:text=>{forms=JSON.parse(text);render();}};
+window.BrightdeskFormsUI={render,write,current,change:action=>{try{replace(action(window.BrightdeskFormsService,current()));return true;}catch(e){$('forms-status').textContent=e.message;return false;}},read:()=>JSON.stringify(forms),restore:text=>{forms=JSON.parse(text);render();}};
 setupFormsFontSelector();
 })();
