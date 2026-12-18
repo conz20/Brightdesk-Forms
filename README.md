@@ -42,6 +42,9 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+- Add Rating questions with between 2 and 10 stars.
+- Copy a question, or move it up or down, with the small buttons above it.
+- Responses start with a summary of each question: how many people answered, the share for each choice, and the average for a rating.
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/forms-window.js` holds the parts that belong to Forms. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Forms is packaged; Forms itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 
