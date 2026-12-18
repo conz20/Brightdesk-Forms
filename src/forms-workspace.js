@@ -6,7 +6,9 @@ const formsTypography = window.BrightdeskFormsTypography;
 if (!formsTypography) throw new Error('Brightdesk Forms typography helper was not loaded.');
 try{const saved=JSON.parse(localStorage.getItem('brightdesk-forms-v1')||'[]');if(Array.isArray(saved))forms=saved;}catch{}
 const current=()=>forms.find(f=>f.id===selected)||null;
-const save=()=>{localStorage.setItem('brightdesk-forms-v1',JSON.stringify(forms));$('forms-status').textContent='Saved on this device';};
+const write=()=>{try{localStorage.setItem('brightdesk-forms-v1',JSON.stringify(forms));$('forms-status').textContent='Saved on this device';return true;}catch(e){$('forms-status').textContent='Could not save forms: '+e.message;return false;}};
+// The separate window has the AutoSave switch. Everywhere else changes are always saved.
+const save=()=>window.BrightdeskFrame?.isStarted()?window.BrightdeskFrame.changed():write();
 const replace=next=>{const i=forms.findIndex(f=>f.id===next.id);if(i>=0)forms[i]=next;save();render();};
 function setTab(value){tab=value;document.querySelectorAll('[data-forms-tab]').forEach(b=>b.classList.toggle('active',b.dataset.formsTab===tab));$('forms-questions-panel').hidden=tab!=='questions';$('forms-preview-panel').hidden=tab!=='preview';$('forms-responses-panel').hidden=tab!=='responses';if(tab==='preview')preview();if(tab==='responses')responses();}
 function render(){
@@ -14,7 +16,7 @@ function render(){
  const side=$('forms-sidebar-items');side.innerHTML='';
  forms.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='forms-side-item'+(f.id===selected?' active':'');b.textContent=f.title;b.onclick=()=>{selected=f.id;render();};side.append(b);});
  const f=current();$('forms-empty').hidden=!!f;$('forms-detail').hidden=!f;
- if(!f){$('forms-title').textContent='Your forms';$('forms-response-count').textContent='0 responses';return;}
+ if(!f){$('forms-title').textContent='Your forms';$('forms-response-count').textContent='0 responses';if(window.BrightdeskFrame?.isStarted())window.BrightdeskProductWindow.arrange();return;}
  const detail=$('forms-detail');
  detail.style.fontFamily=formsTypography.fontFamilyStack(f.fontFamily);
  const fontSelect=$('forms-font-family');
@@ -37,6 +39,7 @@ function render(){
   list.append(card);
  });
  setTab(tab);
+ if(window.BrightdeskFrame?.isStarted())window.BrightdeskProductWindow.arrange();
 }
 function preview(){
  const f=current(),form=$('forms-response-form');form.innerHTML='';if(!f)return;
@@ -81,6 +84,6 @@ function setupFormsFontSelector(){
   replace(formsTypography.setFormFontFamily(form,select.value));
  });
 }
-window.BrightdeskFormsUI={render};
+window.BrightdeskFormsUI={render,write,current,read:()=>JSON.stringify(forms),restore:text=>{forms=JSON.parse(text);render();}};
 setupFormsFontSelector();
 })();
