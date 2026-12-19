@@ -6,6 +6,7 @@
   const { bar, make } = frame;
   const $ = id => document.getElementById(id);
   const ui = () => window.BrightdeskFormsUI;
+  const look = window.BrightdeskFormsLook;
   const STYLES = `
 @media screen {
 html.bd-forms .forms-question-card { position: relative; }
@@ -27,17 +28,14 @@ html.bd-forms .forms-summary div { display: grid; grid-template-columns: minmax(
 html.bd-forms .forms-summary div > span { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.bd-forms .forms-summary i { height: 18px; background: linear-gradient(var(--bd-fill), var(--bd-fill)) left / var(--part) 100% no-repeat var(--bd-bar); border-radius: 3px; }
 html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
-}`;
+}
+@media screen and (max-width: 1720px) { html.bd-forms .toolbar :is([title^="Export responses"], [title^="Appearance"], [data-bd-dictate]) .bd-caption { display: none; } }
+@media screen and (max-width: 1420px) { html.bd-forms .toolbar .bd-tool-small:has(svg):not(.is-main) .bd-caption { display: none; } }
+@media print { #bd-print .forms-print-picture { display: block; max-width: 100%; max-height: 90mm; margin: 0 0 10px; } }`;
   let tab = 'questions';
 
-  async function newForm() {
-    const name = await frame.ask('Name of the new form', '', {
-      action: 'Create'
-    });
-    if (!name?.trim()) return;
-    $('forms-new-title').value = name;
-    $('forms-new-form').requestSubmit();
-    openTab('questions');
+  function newForm() {
+    look.newForm(ui(), () => openTab('questions'));
   }
 
   function openTab(id) {
@@ -49,7 +47,10 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
   function arrange() {
     document.querySelectorAll('#forms-wrap .forms-side-item').forEach(item => item.classList.add('bd-side-item'));
     const form = ui().current();
+    void look.paint(form);
+    look.refresh();
     if (!form) return;
+    void window.BrightdeskFormsPictures.ready(form);
     renderToolbar();
   }
 
@@ -66,6 +67,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
         question.statements.map(statement => [statement, ...question.options.map(() => '○')])
       );
     if (question.type === 'rating') return make('p', { text: '☆  '.repeat(question.levels) });
+    if (question.type === 'nps') return make('p', { text: `${question.low}   ${window.BrightdeskFormsService.SCORES.join('   ')}   ${question.high}` });
     if (question.type === 'file') return make('p', { text: 'Attach your files to this page.' });
     if (!question.options) return make('p', { text: '_'.repeat(60) });
     const mark = { choice: '○', 'multi-choice': '☐', ranking: '___' }[question.type];
@@ -80,6 +82,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       const number = question.type === 'section' ? '' : `${window.BrightdeskFormsService.numberOf(form, question.id)}. `;
       page.push(make('h2', { text: `${number}${question.label}${question.required ? ' *' : ''}` }));
       if (question.hint) page.push(make('p', { text: question.hint }));
+      if (question.picture) page.push(window.BrightdeskFormsPictures.image(question.picture, 'forms-print-picture'));
       if (question.type !== 'section') page.push(paperAnswer(question));
     }
     return page;
@@ -87,7 +90,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
 
   function start() {
     const sheet = new CSSStyleSheet();
-    sheet.replaceSync(STYLES);
+    sheet.replaceSync(STYLES + window.BrightdeskFormsChartView.STYLES);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     const panel = $('forms-wrap');
     panel.classList.add('bd-panel');
@@ -101,6 +104,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       add.append(button);
     });
     $('forms-question-list').after(add);
+    look.setUp(panel, ui());
     ['forms-title-input', 'forms-description-input'].forEach(id => $(id).addEventListener('change', () => $('forms-details-form').requestSubmit()));
     // The product opens Responses by itself after a test answer, so the command row follows it.
     new MutationObserver(() => {
@@ -171,7 +175,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
         disabled: !form,
         pressed: tab === 'preview'
       });
-      bar(toolbar, 'plus', 'New form', () => void newForm()).classList.add('is-main');
+      bar(toolbar, 'plus', 'New form', newForm).classList.add('is-main');
       const turn = (id, icon, caption, hint) =>
         bar(toolbar, icon, caption, () => ui().change((service, now) => service.updateForm(now, { [id]: !now[id] })), {
           disabled: !form,
@@ -180,6 +184,22 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
         });
       turn('quiz', 'quiz', 'Quiz', 'Give points for right answers');
       turn('branching', 'branch', 'Branching', 'Send people to another question, depending on their answer');
+      bar(toolbar, 'clock', form?.minutes ? `${form.minutes} min` : 'Time limit', button => look.openTimeMenu(button, ui()), {
+        disabled: !form,
+        pressed: Boolean(form?.minutes),
+        menu: true,
+        hint: 'Time limit: how long people have to fill in the form'
+      });
+      bar(
+        toolbar,
+        'palette',
+        'Theme',
+        () => {
+          look.toggle();
+          renderToolbar();
+        },
+        { disabled: !form, pressed: look.isOpen(), hint: 'Colours and the picture behind the form' }
+      );
       const font = $('forms-font-family');
       if (font && form) {
         frame.choice(toolbar, {

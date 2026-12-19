@@ -154,6 +154,12 @@
     change,
     quietly,
     openTab: setTab,
+    add(form) {
+      forms.push(form);
+      selected = form.id;
+      save();
+      render();
+    },
     read: () => JSON.stringify(forms),
     restore(text) {
       forms = JSON.parse(text);

@@ -12,7 +12,9 @@ window.BrightdeskFormsCards = (() => {
     ['ranking', 'ranking', 'Ranking'],
     ['likert', 'grid', 'Likert'],
     ['file', 'attach', 'File'],
-    ['section', 'section', 'Section']
+    ['section', 'section', 'Section'],
+    // Last, so the number keys for the others stay the same.
+    ['nps', 'score', 'Net Promoter Score']
   ];
   const START = {
     choice: { options: ['Option 1', 'Option 2'] },
@@ -162,6 +164,31 @@ window.BrightdeskFormsCards = (() => {
       return make('div', { className: 'forms-options' }, [...rows, add]);
     }
 
+    /* ---------- a picture with the question ---------- */
+    async function choosePicture({ id }) {
+      const { choose } = window.BrightdeskFormsPictures;
+      try {
+        const picture = await choose();
+        // Another form can be open by the time the picture is there.
+        if (picture && now(id)) set(id, { picture: { ...picture, words: now(id).picture?.words } });
+      } catch (error) {
+        window.BrightdeskFrame.showMessage(error.message);
+      }
+    }
+    function picture({ id, picture: kept }) {
+      const about = words(
+        'picture-words',
+        'What the picture shows',
+        kept.words,
+        (api, current, value) => api.updateQuestion(current, id, { picture: { ...kept, words: value } }),
+        {
+          placeholder: 'Say what the picture shows, for people who cannot see it'
+        }
+      );
+      const remove = press('no-picture', 'Remove picture', 'close', () => set(id, { picture: null }));
+      return make('div', { className: 'forms-card-picture' }, [window.BrightdeskFormsPictures.image(kept), make('div', {}, [about, remove])]);
+    }
+
     /* ---------- what is under the question ---------- */
     function answer(question, index) {
       const { id, type } = question;
@@ -178,6 +205,21 @@ window.BrightdeskFormsCards = (() => {
             text: '☆'.repeat(question.levels)
           })
         ]);
+      if (type === 'nps') {
+        const end = (part, caption) =>
+          words(part, caption, question[part], (api, current, value) => api.updateQuestion(current, id, { [part]: value }), {
+            className: 'forms-option-words',
+            maxLength: 60
+          });
+        return make('div', { className: 'forms-answer' }, [
+          make(
+            'div',
+            { className: 'forms-scores' },
+            service.SCORES.map(text => make('i', { text }))
+          ),
+          make('div', { className: 'forms-score-ends' }, [end('low', 'Words under 0'), end('high', 'Words under 10')])
+        ]);
+      }
       const say =
         {
           date: 'Please choose a date',
@@ -292,7 +334,9 @@ window.BrightdeskFormsCards = (() => {
         return part;
       };
       const step = (caption, drawing, by, off) => button(caption, drawing, () => ui.change((api, current) => api.moveQuestion(current, id, by)), off);
+      const isSection = question.type === 'section';
       return make('div', { className: 'forms-tools' }, [
+        ...(isSection ? [] : [button(question.picture ? 'Change picture' : 'Add picture', 'picture', () => void choosePicture(question))]),
         button('Copy question', 'duplicate', () => ui.change((api, current) => api.copyQuestion(current, id))),
         button('Delete question', 'trash', () => {
           const what = question.type === 'section' ? 'Delete this section heading? Its questions stay.' : 'Delete this question and its saved answers?';
@@ -340,6 +384,7 @@ window.BrightdeskFormsCards = (() => {
         }
       );
       box.append(make('b', { text: isSection ? '' : `${service.numberOf(form, id)}.` }), label, hint);
+      if (question.picture) box.append(picture(question));
       if (!isSection) box.append(answer(question, index));
       const foot = settings(question, index);
       if (foot.childElementCount) box.append(foot);

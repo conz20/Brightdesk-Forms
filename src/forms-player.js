@@ -7,8 +7,21 @@ window.BrightdeskFormsPlayer = (() => {
   let place = 0;
   // After a quiz is sent its marks are shown: the id of that response.
   let marked = null;
+  // When the first answer was given or Start was pressed, and how many minutes there are.
+  let startedAt = 0;
+  let allowed = 0;
+  let ticking = 0;
+
+  const clock = milliseconds => {
+    const seconds = Math.ceil(milliseconds / 1000);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  };
+  const timeLeft = () => Math.max(0, startedAt + allowed * 60000 - Date.now());
 
   function reset(id = null) {
+    clearInterval(ticking);
+    startedAt = 0;
+    allowed = 0;
     formId = id;
     answers = {};
     place = 0;
@@ -34,6 +47,7 @@ window.BrightdeskFormsPlayer = (() => {
     /* ---------- one answer ---------- */
     const shape = () => JSON.stringify(service.pagesOf(form, answers).map(page => page.questions.map(question => question.id)));
     function put(question, value) {
+      startedAt ||= Date.now();
       const before = shape();
       answers[question.id] = value;
       sheet.querySelector(`[data-question="${CSS.escape(question.id)}"] .forms-wrong`)?.remove();
@@ -78,6 +92,18 @@ window.BrightdeskFormsPlayer = (() => {
         return make('label', {}, [box, star]);
       });
       return make('div', { className: 'forms-stars' }, rows);
+    }
+    function scores(question) {
+      const rows = service.SCORES.map(value => {
+        const box = make('input', { type: 'radio', name: question.id, value, checked: answers[question.id] === value });
+        box.setAttribute('aria-label', value === '0' ? `0, ${question.low}` : value === '10' ? `10, ${question.high}` : value);
+        box.addEventListener('change', () => put(question, value));
+        return make('label', {}, [box, value]);
+      });
+      return make('div', { className: 'forms-score' }, [
+        make('div', { className: 'forms-scores' }, rows),
+        make('div', { className: 'forms-score-ends' }, [make('span', { text: question.low }), make('span', { text: question.high })])
+      ]);
     }
     function ranking(question) {
       const order = answers[question.id]?.length ? answers[question.id] : question.options;
@@ -169,6 +195,7 @@ window.BrightdeskFormsPlayer = (() => {
         try {
           service.checkAnswer({ ...question, required: false }, [...given, ...waiting]);
           const kept = await Promise.all(chosen.map(window.BrightdeskFormsFiles.keep));
+          startedAt ||= Date.now();
           answers[question.id] = [...given, ...kept];
         } catch (error) {
           showMessage(error.message);
@@ -206,6 +233,7 @@ window.BrightdeskFormsPlayer = (() => {
       choice: question => choices(question, 'radio'),
       'multi-choice': question => choices(question, 'checkbox'),
       rating: stars,
+      nps: scores,
       ranking,
       likert,
       file: files
@@ -227,6 +255,7 @@ window.BrightdeskFormsPlayer = (() => {
       field.setAttribute('role', 'group');
       field.setAttribute('aria-label', question.label);
       if (question.hint) field.append(make('small', { text: question.hint }));
+      if (question.picture) field.append(window.BrightdeskFormsPictures.image(question.picture));
       field.append((ANSWERS[question.type] || words)(question));
       return field;
     }
@@ -257,6 +286,91 @@ window.BrightdeskFormsPlayer = (() => {
       again();
       sheet.closest('.forms-main').scrollTo(0, 0);
     };
+
+    /* ---------- sending, and the time ---------- */
+    function send(isLate = false) {
+      const isOpen = sheet.offsetParent !== null;
+      const now = ui.current();
+      // Nobody is filling it in: the time ran out behind another part of the window.
+      if (isLate && !isOpen && !Object.keys(answers).length) {
+        reset(form.id);
+        return;
+      }
+      const isFine = question => {
+        try {
+          service.checkAnswer({ ...question, required: false }, answers[question.id]);
+          return true;
+        } catch {
+          return false;
+        }
+      };
+      const given = isLate
+        ? Object.fromEntries(
+            now.questions.filter(question => question.type !== 'section' && isFine(question)).map(question => [question.id, answers[question.id]])
+          )
+        : answers;
+      const spent = startedAt ? (Date.now() - startedAt) / 1000 : 0;
+      const seconds = allowed ? Math.min(spent, allowed * 60) : spent;
+      const id = crypto.randomUUID();
+      clearInterval(ticking);
+      const isSent = ui.change((api, current) => api.submitResponse(current, given, { id, isLate, seconds }));
+      if (!isSent && !isLate) {
+        again();
+        return;
+      }
+      reset(form.id);
+      if (isOpen && now.quiz && isSent) {
+        marked = id;
+        go(0);
+      } else if (isOpen) ui.openTab(isSent ? 'responses' : 'preview');
+      showMessage(isLate ? 'The time is up. The answers were sent.' : 'Response saved on this device');
+    }
+    function tick() {
+      if (ui.current()?.id !== formId) {
+        reset();
+        return;
+      }
+      const left = timeLeft();
+      const box = sheet.querySelector('.forms-clock');
+      if (box) {
+        box.querySelector('b').textContent = clock(left);
+        // Said aloud once, when one minute is left.
+        if (left <= 60000 && !box.classList.contains('is-short')) {
+          box.classList.add('is-short');
+          box.querySelector('span').textContent = 'Less than a minute left';
+        }
+      }
+      if (!left) send(true);
+    }
+    function drawClock() {
+      const left = timeLeft();
+      const isShort = left <= 60000;
+      const say = make('span', { text: isShort ? 'Less than a minute left' : 'Time left' });
+      say.setAttribute('role', 'status');
+      const time = make('b', { text: clock(left) });
+      time.setAttribute('role', 'timer');
+      clearInterval(ticking);
+      ticking = setInterval(tick, 250);
+      return make('div', { className: `forms-clock${isShort ? ' is-short' : ''}` }, [icon('clock', 17), say, time]);
+    }
+    function drawStart() {
+      const minutes = `${form.minutes} ${form.minutes === 1 ? 'minute' : 'minutes'}`;
+      const start = button('Start', 'primary', () => {
+        allowed = form.minutes;
+        startedAt = Date.now();
+        go(0);
+        sheet.querySelector('.forms-preview-field :is(input, textarea, button)')?.focus();
+      });
+      sheet.replaceChildren(
+        make('h3', { className: 'forms-play-title', text: form.title }),
+        ...(form.description ? [make('p', { text: form.description })] : []),
+        make('div', { className: 'forms-clock' }, [
+          icon('clock', 17),
+          make('span', { text: `You have ${minutes}. The time begins when you press Start, and your answers are sent when it is up.` })
+        ]),
+        start
+      );
+    }
 
     /* ---------- marks after a quiz ---------- */
     function drawMarks(response) {
@@ -313,11 +427,15 @@ window.BrightdeskFormsPlayer = (() => {
       sheet.replaceChildren('Add a question before previewing this form.');
       return;
     }
+    if (form.minutes && !allowed) {
+      drawStart();
+      return;
+    }
     const pages = service.pagesOf(form, answers);
     place = Math.min(place, pages.length - 1);
     const page = pages[place];
     const isLast = place === pages.length - 1;
-    const parts = [];
+    const parts = allowed ? [drawClock()] : [];
     if (place === 0)
       parts.push(make('h3', { className: 'forms-play-title', text: form.title }), ...(form.description ? [make('p', { text: form.description })] : []));
     if (page.section) parts.push(make('h3', { text: page.section.label }), ...(page.section.hint ? [make('p', { text: page.section.hint })] : []));
@@ -335,14 +453,7 @@ window.BrightdeskFormsPlayer = (() => {
         go(place + 1);
         return;
       }
-      const id = crypto.randomUUID();
-      if (!ui.change((api, current) => api.submitResponse(current, answers, { id }))) return;
-      reset(form.id);
-      if (form.quiz) {
-        marked = id;
-        go(0);
-      } else ui.openTab('responses');
-      showMessage('Response saved on this device');
+      send();
     };
   }
 

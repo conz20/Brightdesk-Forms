@@ -42,6 +42,7 @@
         { keys: 'Mod+1', does: 'Questions', press: 'Questions' },
         { keys: 'Mod+2', does: 'Responses', press: 'Responses' },
         { keys: 'Mod+3', does: 'Preview', press: 'Preview' },
+        { keys: 'Mod+Shift+H', does: 'Theme', press: 'Theme' },
         { keys: 'Mod+Shift+X', does: 'Export responses', press: 'Export responses' },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
@@ -60,6 +61,7 @@
         { keys: 'Mod+Alt+8', does: 'Add a Likert question', run: () => addKind(8) },
         { keys: 'Mod+Alt+9', does: 'Add a file question', run: () => addKind(9) },
         { keys: 'Mod+Alt+0', does: 'Add a section', run: () => addKind(10) },
+        { keys: 'Mod+Alt+N', does: 'Add a Net Promoter Score question', run: () => addKind(11) },
         { keys: 'Mod+D', does: 'Copy this question', run: () => tool('Copy question') },
         { keys: 'Alt+Shift+ArrowUp', does: 'Move this question up', run: () => tool('Move up') },
         { keys: 'Alt+Shift+ArrowDown', does: 'Move this question down', run: () => tool('Move down') },
