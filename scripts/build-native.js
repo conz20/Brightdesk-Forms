@@ -35,14 +35,14 @@ function getPlatformPlan(platform = process.platform, arch = process.arch) {
   return plan;
 }
 
-function cargoBuild(target) {
+function cargoBuild(target, root = ROOT, manifest = path.join(root, 'rust', 'Cargo.toml')) {
   run('cargo', [
     'build',
-    '--manifest-path', MANIFEST,
+    '--manifest-path', manifest,
     '--package', 'brightdesk-engine',
     '--release',
     ...(target ? ['--target', target] : [])
-  ]);
+  ], { cwd: root });
 }
 
 function buildNative({ platform = process.platform, arch = process.arch, rootDir = ROOT } = {}) {
@@ -77,12 +77,12 @@ function buildNative({ platform = process.platform, arch = process.arch, rootDir
     if (architectureCheck.error || architectureCheck.status !== 0) {
       throw new Error('Could not verify the universal macOS Rust module.');
     }
-    const architectures = new Set(String(architectureCheck.stdout || '').trim().split(/\\s+/));
+    const architectures = new Set(String(architectureCheck.stdout || '').trim().split(/\s+/));
     if (!architectures.has('arm64') || !architectures.has('x86_64')) {
       throw new Error('The Brightdesk Forms Rust module must include both arm64 and x86_64 slices.');
     }
   } else {
-    cargoBuild(plan.target);
+    cargoBuild(plan.target, root, manifest);
     const builtLibrary = libraryPath(plan.target);
     if (!fs.existsSync(builtLibrary)) {
       throw new Error('Rust did not produce the native library: ' + builtLibrary);
@@ -94,7 +94,7 @@ function buildNative({ platform = process.platform, arch = process.arch, rootDir
   if (!stat.isFile() || stat.size < 1024) {
     throw new Error('The Brightdesk Forms native module was not produced correctly.');
   }
-  process.stdout.write('Built Brightdesk Forms Rust CSV engine: ' + destination + '\\n');
+  process.stdout.write('Built Brightdesk Forms Rust CSV engine: ' + destination + '\n');
   return destination;
 }
 
@@ -102,7 +102,7 @@ if (require.main === module) {
   try {
     buildNative();
   } catch (error) {
-    process.stderr.write('Brightdesk Forms native build failed: ' + error.message + '\\n');
+    process.stderr.write('Brightdesk Forms native build failed: ' + error.message + '\n');
     process.exitCode = 1;
   }
 }
