@@ -43,3 +43,7 @@ html.bd-forms .forms-choice-group { display: flex; flex-direction: column; gap: 
 html.bd-forms .forms-choice-group label { display: flex; align-items: center; gap: 9px; }
 html.bd-forms .forms-response-card { margin: 0 0 12px; padding: 13px 16px; color: var(--bd-ink2); background: var(--bd-bar); border: 1px solid var(--bd-rule); border-radius: 5px; }
 html.bd-forms .forms-response-card p { margin: 5px 0; color: var(--bd-ink2); font-size: 13.5px; }
+
+/* Text size chosen for the whole document. Headings keep their proportion to it. */
+html.bd-forms [data-text-size] :is(#forms-description-input, .forms-question-card > input, .forms-answer, .forms-answer *, .forms-preview-field, .forms-preview-field *, .forms-response-card p):not([type="checkbox"], [type="radio"]) { height: auto; font-size: var(--text-size) !important; }
+html.bd-forms [data-text-size] #forms-title-input { height: auto; font-size: calc(var(--text-size) * 1.7) !important; }

@@ -18,9 +18,10 @@ function render(){
  const f=current();$('forms-empty').hidden=!!f;$('forms-detail').hidden=!f;
  if(!f){$('forms-title').textContent='Your forms';$('forms-response-count').textContent='0 responses';if(window.BrightdeskFrame?.isStarted())window.BrightdeskProductWindow.arrange();return;}
  const detail=$('forms-detail');
- detail.style.fontFamily=formsTypography.fontFamilyStack(f.fontFamily);
+ window.BrightdeskDocumentText.paint(detail,{...f,fontFamily:formsTypography.getFormFontFamily(f)},{font:'Form font',size:'Font size'});
+ window.BrightdeskDocumentText.showChoice($('forms-font-size'),f.fontSize);
  const fontSelect=$('forms-font-family');
- if(fontSelect)fontSelect.value=formsTypography.getFormFontFamily(f)||'';
+ if(fontSelect)formsTypography.showFont(fontSelect,f.fontFamily);
  $('forms-title').textContent=f.title;$('forms-description').textContent=f.description||'Build a form and collect responses.';$('forms-response-count').textContent=f.responses.length+' responses';
  $('forms-title-input').value=f.title;$('forms-description-input').value=f.description||'';
  const list=$('forms-question-list');list.innerHTML='';
@@ -70,6 +71,7 @@ $('forms-question-type').addEventListener('change',()=>{$('forms-question-option
 $('forms-response-form').addEventListener('submit',e=>{e.preventDefault();const f=current();if(!f)return;const answers={};f.questions.forEach(q=>{answers[q.id]=q.type==='multi-choice'?[...$('forms-response-form').querySelectorAll('[data-question-id="'+q.id+'"]:checked')].map(c=>c.value):$('forms-response-form').elements.namedItem(q.id)?.value||'';});try{replace(window.BrightdeskFormsService.submitResponse(f,answers));setTab('responses');$('forms-status').textContent='Response saved on this device.';}catch(err){$('forms-status').textContent=err.message;}});
 document.querySelectorAll('[data-forms-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.formsTab)));
 function setupFormsFontSelector(){
+ window.BrightdeskDocumentText.setupSizeMenu($('forms-font-size'),11,size=>{const form=current();if(form)replace({...form,fontSize:size});});
  const select=$('forms-font-family');
  if(!select)return;
  formsTypography.FONT_FAMILIES.forEach(family=>{
