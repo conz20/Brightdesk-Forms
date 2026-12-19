@@ -21,7 +21,14 @@ test('Forms Rust build covers Windows, universal macOS and Linux targets', () =>
 });
 
 test('Forms desktop package stages and unpacks the Rust module', () => {
-  const config = require('../electron-builder.app.config');
+  const previousAppId = process.env.BRIGHTDESK_APP_ID;
+  process.env.BRIGHTDESK_APP_ID = 'forms';
+  const configPath = require.resolve('../electron-builder.app.config');
+  delete require.cache[configPath];
+  const config = require(configPath);
+  if (previousAppId === undefined) delete process.env.BRIGHTDESK_APP_ID;
+  else process.env.BRIGHTDESK_APP_ID = previousAppId;
+  delete require.cache[configPath];
   assert.ok(config.files.includes('native/brightdesk_engine.node'));
   assert.deepEqual(config.asarUnpack, ['native/brightdesk_engine.node']);
   assert.equal(config.extraResources.filter(resource => resource.to === 'speech-model').length, 1);
