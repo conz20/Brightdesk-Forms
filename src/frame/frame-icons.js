@@ -104,6 +104,8 @@
     play: 'M7 4l13 8-13 8z',
     forward: 'M4 4h10v10H4zM10 14v6h10V10h-6',
     backward: 'M10 10h10v10H10zM14 10V4H4v10h6',
+    clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4.500l3 2',
+    score: 'M4 16a8 8 0 0 1 16 0M12 16l3.500-5M3 20h18',
     ranking: 'M11 6h10M11 12h7M11 18h4M6 4v16M3 17l3 3 3-3',
     attach: 'M8 12l6-6a3.500 3.500 0 0 1 5 5l-8 8a5 5 0 0 1-7-7l7-7',
     section: 'M4 3h16v6H4zM4 15h16v6H4zM2 12h3M8 12h3M14 12h3M20 12h2',

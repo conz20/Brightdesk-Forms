@@ -57,6 +57,12 @@ These are configured build targets, not confirmation that a package has passed i
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - **Sections and branching**: split a form into pages, and send people to another question, another section or the end, depending on their answer. Questions that are passed over are never required.
 - **Ranking, Likert and File questions**: put choices in order, rate several statements on one scale, or attach files. Files stay on this device, up to 25 MB each.
+- **Ready-made forms**: New form offers ten templates, such as customer feedback, event registration, a quiz, a team survey and a safety check. Every word can be changed.
+- **Themes**: choose one of eight looks, your own colour, or your own picture behind the form, in light and dark.
+- **Pictures in questions**: add a PNG, JPEG, WebP or GIF picture to a question and say what it shows. Pictures stay on this device and are printed with the form.
+- **Net Promoter Score**: ask for a number from 0 to 10. Responses shows the score from -100 to 100 and who it is made of.
+- **Charts of the answers**: bars, columns, pie or ring for each question. Any chart can be saved as a PNG picture.
+- **Time limits**: give people 1 to 240 minutes. A clock shows the time left, and the answers are sent when it is up. Responses shows how long people took.
 - **Quizzes**: give points, choose the right answers, and see the marks straight after sending. Choices and short answers are marked automatically; long answers wait for you to mark them in Responses.
 - Each choice has its own box, so a choice can contain a comma. Changing the words of a choice keeps the answers already given.
 - Saved responses list the points of a quiz and give each Likert statement its own column.

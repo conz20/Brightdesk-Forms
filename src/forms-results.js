@@ -3,6 +3,7 @@ window.BrightdeskFormsResults = (() => {
   'use strict';
 
   const number = value => value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  const time = seconds => `${Math.floor(seconds / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}`;
 
   function draw(list, form, ui) {
     const { make, icon, showMessage } = window.BrightdeskFrame;
@@ -42,8 +43,41 @@ window.BrightdeskFormsResults = (() => {
       });
       return make('div', { className: 'forms-likert is-counted' }, [make('table', {}, [make('thead', {}, [head]), make('tbody', {}, rows)])]);
     }
+    // Which chart it is, and a button to keep it as a picture.
+    function chart(question, result) {
+      const view = window.BrightdeskFormsChartView;
+      const tools = make('footer');
+      const kinds = window.BrightdeskFormsCharts.kindsFor(question);
+      if (kinds.length) {
+        const pick = make(
+          'select',
+          {},
+          kinds.map(([value, text]) => make('option', { value, text }))
+        );
+        pick.value = window.BrightdeskFormsCharts.kindOf(question);
+        pick.setAttribute('aria-label', `Chart for ${question.label}`);
+        pick.addEventListener('change', () => {
+          ui.change((api, current) => api.updateQuestion(current, question.id, { chart: pick.value }));
+          list.querySelector(`[data-chart="${CSS.escape(question.id)}"] select`)?.focus();
+        });
+        tools.append(pick);
+      }
+      const keep = make('button', { type: 'button', className: 'forms-press', title: 'Save chart as a picture' }, [icon('save', 16)]);
+      keep.setAttribute('aria-label', `Save the chart of ${question.label} as a picture`);
+      keep.addEventListener('click', () =>
+        view.save(question, result, window.BrightdeskFormsThemes.coloursOf(form.theme).accent).then(
+          () => showMessage('Chart saved as a picture'),
+          () => showMessage('The chart could not be saved as a picture.')
+        )
+      );
+      tools.append(keep);
+      const figure = make('figure', { className: 'forms-chart' }, [view.draw(question, result), tools]);
+      figure.dataset.chart = question.id;
+      return figure;
+    }
     function summary(question) {
-      const { answered, average, counts, statements, order } = service.summarise(form, question.id);
+      const result = service.summarise(form, question.id);
+      const { answered, average, counts, statements, order } = result;
       const words = [`${answered} ${answered === 1 ? 'answer' : 'answers'}`];
       if (average !== null) words.push(`average ${average.toLocaleString(undefined, { maximumFractionDigits: 1 })} of ${question.levels}`);
       const box = make('section', { className: 'forms-summary' }, [
@@ -52,17 +86,7 @@ window.BrightdeskFormsResults = (() => {
         }),
         make('p', { text: words.join(', ') })
       ]);
-      const share = total => (answered ? Math.round((total / answered) * 100) : 0);
-      if (counts.length)
-        box.append(
-          bars(
-            counts.map(({ name, total }) => ({
-              name: question.type === 'rating' ? `${name} ★` : name,
-              part: share(total),
-              words: `${total}  (${share(total)}%)`
-            }))
-          )
-        );
+      if (counts.length && answered) box.append(chart(question, result));
       if (statements) box.append(likert(question, statements, answered));
       if (order?.length) {
         // The longer the bar, the nearer the top people put it.
@@ -87,6 +111,15 @@ window.BrightdeskFormsResults = (() => {
         );
       return box;
     }
+    // How long people took, when that is known.
+    function timeSummary() {
+      const timed = form.responses.filter(response => response.seconds);
+      if (!timed.length) return [];
+      const words = [`Average ${time(timed.reduce((sum, response) => sum + response.seconds, 0) / timed.length)} minutes`];
+      const late = timed.filter(response => response.isLate).length;
+      if (late) words.push(`${late} sent when the time was up`);
+      return [make('section', { className: 'forms-summary' }, [make('h3', { text: 'Time to fill in' }), make('p', { text: words.join(', ') })])];
+    }
     function quizSummary() {
       const marks = form.responses.map(response => service.markOf(form, response));
       const waiting = marks.filter(mark => mark.waiting).length;
@@ -108,7 +141,7 @@ window.BrightdeskFormsResults = (() => {
       const when = new Date(response.submittedAt).toLocaleString();
       const card = make('article', { className: 'forms-response-card' }, [
         make('b', {
-          text: `Response ${index + 1} · ${when}${marks?.of ? ` · ${number(marks.got)} of ${number(marks.of)} points` : ''}`
+          text: `Response ${index + 1} · ${when}${marks?.of ? ` · ${number(marks.got)} of ${number(marks.of)} points` : ''}${response.seconds ? ` · ${time(response.seconds)} minutes` : ''}${response.isLate ? ' · time was up' : ''}`
         })
       ]);
       for (const question of service.asked(form)) {
@@ -155,19 +188,21 @@ window.BrightdeskFormsResults = (() => {
       return card;
     }
 
-    list.replaceChildren(...(form.quiz ? quizSummary() : []), ...service.asked(form).map(summary), ...form.responses.map(person));
+    list.replaceChildren(...(form.quiz ? quizSummary() : []), ...timeSummary(), ...service.asked(form).map(summary), ...form.responses.map(person));
   }
 
-  // For a spreadsheet: when it was sent, every answer and, for a quiz, the points.
+  // For a spreadsheet: when it was sent, every answer, the points of a quiz and the time it took.
   function table(form) {
     const service = window.BrightdeskFormsService;
     const marks = form.quiz ? form.responses.map(response => service.markOf(form, response)) : null;
+    const isTimed = form.responses.some(response => response.seconds);
     return [
-      ['Sent', ...service.columnsOf(form), ...(marks ? ['Points', 'Out of'] : [])],
+      ['Sent', ...service.columnsOf(form), ...(marks ? ['Points', 'Out of'] : []), ...(isTimed ? ['Seconds'] : [])],
       ...form.responses.map((response, index) => [
         new Date(response.submittedAt).toLocaleString(),
         ...service.rowOf(form, response),
-        ...(marks ? [marks[index].got, marks[index].of] : [])
+        ...(marks ? [marks[index].got, marks[index].of] : []),
+        ...(isTimed ? [response.seconds ?? ''] : [])
       ])
     ];
   }

@@ -6,7 +6,7 @@
 })(typeof window === 'undefined' ? globalThis : window, () => {
   'use strict';
 
-  const TYPES = new Set(['short-text', 'long-text', 'choice', 'multi-choice', 'date', 'rating', 'ranking', 'likert', 'file', 'section']);
+  const TYPES = new Set(['short-text', 'long-text', 'choice', 'multi-choice', 'date', 'rating', 'ranking', 'likert', 'nps', 'file', 'section']);
   const WITH_OPTIONS = new Set(['choice', 'multi-choice', 'ranking', 'likert']);
   const MEGABYTE = 1024 * 1024;
 
@@ -58,12 +58,31 @@
     next.updatedAt = stamp(opts.now);
     return next;
   }
+  function keep(holder, name, value) {
+    if (value) holder[name] = value;
+    else delete holder[name];
+  }
+  // Pictures are kept next to the forms. A form only holds their name and what they show.
+  function checkPicture({ id, name, words }) {
+    if (typeof id !== 'string' || !id || id.length > 100) throw new Error('This picture could not be used.');
+    const about = String(words ?? '')
+      .trim()
+      .slice(0, 500);
+    return { id, name: String(name ?? '').slice(0, 200), ...(about ? { words: about } : {}) };
+  }
+  function checkTheme({ id, colour, picture }) {
+    if (!/^[a-z]{1,20}$/.test(id) || (colour && !/^#[0-9a-f]{6}$/i.test(colour))) throw new Error('Choose one of the themes.');
+    return { id, ...(colour ? { colour } : {}), ...(picture ? { picture: checkPicture(picture) } : {}) };
+  }
   function updateForm(form, patch = {}, opts = {}) {
     return change(form, opts, next => {
       if (Object.hasOwn(patch, 'title')) next.title = text(patch.title, 'form title');
       if (Object.hasOwn(patch, 'description')) next.description = String(patch.description ?? '');
       if (Object.hasOwn(patch, 'quiz')) next.quiz = patch.quiz === true;
       if (Object.hasOwn(patch, 'branching')) next.branching = patch.branching === true;
+      if (Object.hasOwn(patch, 'theme')) keep(next, 'theme', patch.theme && checkTheme(patch.theme));
+      if (Object.hasOwn(patch, 'minutes'))
+        keep(next, 'minutes', patch.minutes && whole(patch.minutes, 0, 1, 240, 'A time limit has between 1 and 240 minutes.'));
     });
   }
 
@@ -87,6 +106,18 @@
       .trim()
       .slice(0, 1000);
     if (hint) question.hint = hint;
+    if (input.picture) question.picture = checkPicture(input.picture);
+    if (/^(?:bars|columns|pie|ring)$/.test(input.chart || '')) question.chart = input.chart;
+    if (type === 'nps') {
+      question.low =
+        String(input.low ?? '')
+          .trim()
+          .slice(0, 60) || 'Not at all likely';
+      question.high =
+        String(input.high ?? '')
+          .trim()
+          .slice(0, 60) || 'Extremely likely';
+    }
     if (WITH_OPTIONS.has(type)) question.options = listOf(input.options, 'choice');
     if (type === 'likert') question.statements = listOf(input.statements, 'statement');
     if (type === 'rating') question.levels = whole(input.levels, 5, 2, 10, 'A rating needs between 2 and 10 stars.');
@@ -218,6 +249,7 @@
     return value;
   }
   const ratingLevels = question => Array.from({ length: question.levels }, (_, index) => String(index + 1));
+  const SCORES = Array.from({ length: 11 }, (_, index) => String(index));
   const listed = value => (Array.isArray(value) ? value.map(String) : []);
   const CHECKS = {
     'multi-choice'(question, value) {
@@ -263,17 +295,22 @@
     }
     if (question.type === 'choice' && !question.options.includes(answer)) throw new Error(`Choose a valid answer for ${question.label}.`);
     if (question.type === 'rating' && !ratingLevels(question).includes(answer)) throw new Error(`Choose a valid rating for ${question.label}.`);
+    if (question.type === 'nps' && !SCORES.includes(answer)) throw new Error(`Choose a number from 0 to 10 for ${question.label}.`);
     return question.type === 'date' ? validDate(answer) : answer;
   }
   function submitResponse(form, input = {}, opts = {}) {
     if (!asked(form).length) throw new Error('Add at least one question before collecting responses.');
     return change(form, opts, next => {
       const visited = pathOf(next, input).filter(question => question.type !== 'section');
-      const answers = Object.fromEntries(visited.map(question => [question.id, checkAnswer(question, input[question.id])]));
+      // When the time is up, what is there is sent, also when something is missing.
+      const ask = question => (opts.isLate ? { ...question, required: false } : question);
+      const answers = Object.fromEntries(visited.map(question => [question.id, checkAnswer(ask(question), input[question.id])]));
       next.responses.push({
         id: opts.id || makeId('response'),
         answers,
-        submittedAt: stamp(opts.now)
+        submittedAt: stamp(opts.now),
+        ...(opts.seconds > 0 ? { seconds: Math.round(opts.seconds) } : {}),
+        ...(opts.isLate ? { isLate: true } : {})
       });
     });
   }
@@ -305,10 +342,14 @@
       return { answered, average: null, counts: [], order };
     }
     const answers = question.type === 'file' ? [] : given.flat();
-    const names = question.type === 'rating' ? ratingLevels(question) : question.options || [];
+    const names = question.type === 'rating' ? ratingLevels(question) : question.type === 'nps' ? SCORES : question.options || [];
+    // People who say 9 or 10 are happy, 0 to 6 unhappy. The score is the share of the first less the share of the second.
+    const between = (from, to) => answers.filter(value => Number(value) >= from && Number(value) <= to).length;
+    const groups = question.type === 'nps' ? { unhappy: between(0, 6), neutral: between(7, 8), happy: between(9, 10) } : null;
     const isRated = question.type === 'rating' && answers.length > 0;
     return {
       answered,
+      ...(groups ? { groups, score: answered ? Math.round(((groups.happy - groups.unhappy) / answered) * 100) : null } : {}),
       average: isRated ? answers.reduce((sum, value) => sum + Number(value), 0) / answers.length : null,
       counts: names.map(name => ({
         name,
@@ -338,9 +379,11 @@
   const filesIn = forms =>
     forms.flatMap(form => {
       const ids = new Set(form.questions.filter(question => question.type === 'file').map(question => question.id));
-      return form.responses.flatMap(response =>
+      const given = form.responses.flatMap(response =>
         Object.entries(response.answers).flatMap(([id, answer]) => (ids.has(id) && Array.isArray(answer) ? answer.map(file => file.id) : []))
       );
+      const pictures = [...form.questions.map(question => question.picture), form.theme?.picture].filter(Boolean).map(picture => picture.id);
+      return [...given, ...pictures];
     });
 
   /* ---------- quizzes ---------- */
@@ -382,6 +425,7 @@
 
   return Object.freeze({
     WITH_OPTIONS,
+    SCORES,
     createForm,
     updateForm,
     addQuestion,
