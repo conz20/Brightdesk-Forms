@@ -58,7 +58,7 @@ test('CSV export neutralizes spreadsheet formula injection before writing respon
       title: 'Responses',
       rows: [['Formula', 'Command', 'Negative label'], ['=1+1', '+cmd', '-not-a-number']]
     }, filePath);
-    const data = (await fs.readFile(filePath, 'utf8')).replace(/^\\uFEFF/, '');
+    const data = (await fs.readFile(filePath, 'utf8')).replace(/^\uFEFF/, '');
     assert.deepEqual(parseCsv(data), [
       ['Formula', 'Command', 'Negative label'],
       ["'=1+1", "'+cmd", "'-not-a-number"]
