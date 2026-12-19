@@ -9,11 +9,11 @@
 
 <p align="center"><strong>Create forms, surveys and quizzes, then collect responses locally.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Forms/main/src/branding/previews/forms.svg"><img src="src/branding/previews/forms.svg" alt="Brightdesk Forms interface design" width="100%"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Forms/main/src/branding/previews/forms.svg"><img src="src/branding/previews/forms.svg" alt="Brightdesk Forms window with sample content" width="100%"></a></p>
 
-<p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
+<p align="center"><sub>Select the picture to open it full size.</sub></p>
 
-> **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
+> **Drawn from the real product.** This is a vector drawing of the Brightdesk Forms window as it was on 20 December 2026, running from source on Linux with made-up sample content. It is not a verified screenshot of an installed copy.
 
 Brightdesk Forms is a dedicated desktop application within the independent Brightdesk Office Suite. It uses the shared Brightdesk design language and opens directly into Forms.
 
