@@ -22,6 +22,6 @@ test('Rust CSV engine preserves spreadsheet-safe CSV semantics', { skip: !rustEn
       ['Zoë', '=1+1', '+cmd'],
       ['Sam', '-not-a-number', '-12.5']
     ]),
-    "Name,Formula,Command\\r\\nZoë,'=1+1,'+cmd\\r\\nSam,'-not-a-number,-12.5"
+    "Name,Formula,Command\r\nZoë,'=1+1,'+cmd\r\nSam,'-not-a-number,-12.5"
   );
 });
