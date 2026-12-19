@@ -26,8 +26,12 @@ test('accepts the eight bundled font families and five Aptos system-only names',
   }
 });
 
-test('rejects unapproved and unsafe CSS font-family values', () => {
-  for (const value of ['Unknown Font', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
+test('accepts any font on the computer or in the Brightdesk font list, in any language', () => {
+  for (const family of ['Calibri', 'Noto Sans JP', 'Khmer Busra', 'M PLUS 1p', 'メイリオ']) assert.equal(normalizeFontFamily(family), family);
+});
+
+test('rejects unsafe CSS font-family values', () => {
+  for (const value of ['Inter"; color: red', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
     assert.equal(normalizeFontFamily(value), null);
   }
 });
@@ -35,7 +39,7 @@ test('rejects unapproved and unsafe CSS font-family values', () => {
 test('builds a local font stack with Inter fallback', () => {
   assert.equal(fontFamilyStack('Roboto'), '"Roboto", "Inter", system-ui, sans-serif');
   assert.equal(fontFamilyStack('Aptos Display'), '"Aptos Display", "Inter", system-ui, sans-serif');
-  assert.equal(fontFamilyStack('bad value'), '"Inter", system-ui, sans-serif');
+  assert.equal(fontFamilyStack('bad;value'), '"Inter", system-ui, sans-serif');
 });
 
 test('saves a form-wide font preference without changing questions or responses', () => {
@@ -72,8 +76,7 @@ test('Forms loads typography support and applies the saved family to builder and
   assert.ok(html.indexOf('forms-typography.js') < html.indexOf('forms-workspace.js'));
   assert.ok(html.includes('id="forms-font-family"'));
   assert.ok(workspace.includes('formsTypography.setFormFontFamily('));
-  assert.ok(workspace.includes('formsTypography.fontFamilyStack('));
-  assert.ok(workspace.includes("detail.style.fontFamily"));
+  assert.ok(workspace.includes('BrightdeskDocumentText.paint('));
 });
 
 test('Forms README explains per-form typography and the Aptos boundary', () => {
