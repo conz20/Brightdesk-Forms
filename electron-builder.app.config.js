@@ -40,9 +40,13 @@ module.exports = {
   productName: 'Brightdesk ' + appName,
   extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName, desktopName: `org.brightdesk.${appId}.desktop` },
   asar: true,
-  files: ['src/**/*', 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
+  ...(appId === 'forms' ? { asarUnpack: ['native/brightdesk_engine.node'] } : {}),
+  files: ['src/**/*', ...(appId === 'forms' ? ['native/brightdesk_engine.node'] : []), 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
   directories: { output: path.join('release', 'apps', appId) },
-  beforePack: async () => { await require('./scripts/prepare-speech-model').prepareSpeechModel(); },
+  beforePack: async () => {
+    if (appId === 'forms') require('./scripts/build-native').buildNative();
+    await require('./scripts/prepare-speech-model').prepareSpeechModel();
+  },
   extraResources: [{ from: 'release/speech-model', to: 'speech-model', filter: ['**/*'] }],
   publish: [],
   win: {
