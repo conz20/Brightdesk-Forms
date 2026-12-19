@@ -32,6 +32,8 @@
     document.querySelector('.forms-add button')?.click();
   }
 
+  const addKind = place => document.querySelectorAll('.forms-add button')[place - 1]?.click();
+
   const groups = [
     {
       name: 'Forms',
@@ -40,13 +42,20 @@
         { keys: 'Mod+1', does: 'Questions', press: 'Questions' },
         { keys: 'Mod+2', does: 'Responses', press: 'Responses' },
         { keys: 'Mod+3', does: 'Preview', press: 'Preview' },
-        { keys: 'Mod+Shift+X', does: 'Export responses', press: 'Export responses' }
+        { keys: 'Mod+Shift+X', does: 'Export responses', press: 'Export responses' },
+        { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
     },
     {
       name: 'Questions',
       entries: [
         { keys: 'Mod+Enter', does: 'Add a question', run: () => add() },
+        { keys: 'Mod+Alt+1', does: 'Add a choice question', run: () => addKind(1) },
+        { keys: 'Mod+Alt+2', does: 'Add a text question', run: () => addKind(2) },
+        { keys: 'Mod+Alt+3', does: 'Add a long text question', run: () => addKind(3) },
+        { keys: 'Mod+Alt+4', does: 'Add a multiple answers question', run: () => addKind(4) },
+        { keys: 'Mod+Alt+5', does: 'Add a rating question', run: () => addKind(5) },
+        { keys: 'Mod+Alt+6', does: 'Add a date question', run: () => addKind(6) },
         { keys: 'Mod+D', does: 'Copy this question', run: () => tool('Copy question') },
         { keys: 'Alt+Shift+ArrowUp', does: 'Move this question up', run: () => tool('Move up') },
         { keys: 'Alt+Shift+ArrowDown', does: 'Move this question down', run: () => tool('Move down') },
