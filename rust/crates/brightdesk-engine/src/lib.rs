@@ -111,10 +111,7 @@ mod tests {
             vec!["Zoë".to_owned(), "hello, \"world\"\r\nagain".to_owned()],
         ])
         .unwrap();
-        assert_eq!(
-            csv,
-            "Name,Note\r\nZoë,\"hello, \"\"world\"\"\r\nagain\""
-        );
+        assert_eq!(csv, "Name,Note\r\nZoë,\"hello, \"\"world\"\"\r\nagain\"");
     }
 
     #[test]
