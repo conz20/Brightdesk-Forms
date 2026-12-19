@@ -188,11 +188,23 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
           value: font.value,
           choices: [...font.options].map(option => [option.value, option.text]),
           pick: value => {
-            font.value = value;
+            window.BrightdeskFormsTypography.showFont(font, value);
             font.dispatchEvent(new Event('change'));
           }
         });
       }
+      const size = $('forms-font-size');
+      if (size && form)
+        frame.choice(toolbar, {
+          caption: 'Font size',
+          width: 62,
+          value: size.value,
+          choices: [...size.options].map(option => [option.value, option.text]),
+          pick: value => {
+            window.BrightdeskDocumentText.showChoice(size, value);
+            size.dispatchEvent(new Event('change'));
+          }
+        });
       bar(toolbar, 'table', 'Export responses', saveCsv, {
         disabled: !form?.responses.length
       });

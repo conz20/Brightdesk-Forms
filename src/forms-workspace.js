@@ -92,8 +92,10 @@
     $('forms-detail').hidden = form === null;
     if (form) {
       const detail = $('forms-detail');
-      detail.style.fontFamily = formsTypography.fontFamilyStack(form.fontFamily);
-      $('forms-font-family').value = formsTypography.getFormFontFamily(form) || '';
+      const text = { ...form, fontFamily: formsTypography.getFormFontFamily(form) };
+      window.BrightdeskDocumentText.paint(detail, text, { font: 'Form font', size: 'Font size' });
+      window.BrightdeskDocumentText.showChoice($('forms-font-size'), form.fontSize);
+      formsTypography.showFont($('forms-font-family'), form.fontFamily);
       $('forms-title').textContent = form.title;
       $('forms-description').textContent = form.description || 'Build a form and collect responses.';
       $('forms-response-count').textContent = `${form.responses.length} responses`;
@@ -114,6 +116,7 @@
       select.append(option);
     }
     select.addEventListener('change', () => change((_, form) => formsTypography.setFormFontFamily(form, select.value)));
+    window.BrightdeskDocumentText.setupSizeMenu($('forms-font-size'), 11, size => current() && change((_, form) => ({ ...form, fontSize: size })));
   }
 
   $('forms-new-form').addEventListener('submit', event => {
