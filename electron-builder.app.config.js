@@ -41,7 +41,7 @@ module.exports = {
   extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName, desktopName: `org.brightdesk.${appId}.desktop` },
   asar: true,
   ...(appId === 'forms' ? { asarUnpack: ['native/brightdesk_engine.node'] } : {}),
-  files: ['src/**/*', ...(appId === 'forms' ? ['native/brightdesk_engine.node'] : []), 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+  files: ['src/**/*', ...(appId === 'forms' ? ['native/brightdesk_engine.node'] : []), 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md'],
   directories: { output: path.join('release', 'apps', appId) },
   beforePack: async () => {
     if (appId === 'forms') require('./scripts/build-native').buildNative();
