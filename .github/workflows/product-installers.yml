@@ -44,8 +44,13 @@ jobs:
           cache: npm
       - run: npm run lock:verify
       - run: npm ci --no-audit --no-fund
+      - name: Check Rust formatting, unit tests, Clippy and native build
+        run: npm run rust:check
       - run: npm run verify:licenses
-      - run: npm test
+      - name: Run application tests with the Rust engine required
+        env:
+          BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"
+        run: npm test
       - run: npm run release:preflight
       - run: npm audit --audit-level=high
   build:
