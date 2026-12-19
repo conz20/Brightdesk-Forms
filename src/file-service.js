@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { TextDecoder } = require('node:util');
 const appCatalog = require('./app-catalog');
+const rustEngine = require('./rust-engine');
 
 const MAX_PROJECT_BYTES = 50 * 1024 * 1024;
 const MAX_DOCUMENT_TEXT_BYTES = 10 * 1024 * 1024;
@@ -272,6 +273,49 @@ function htmlToBlocks(html) {
   const noTags = stripped.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
   return noTags.split(/\n+/).map(text => text.trim()).filter(Boolean);
 }
+const MAX_CSV_EXPORT_INPUT_BYTES = 50 * 1024 * 1024;
+const MAX_CSV_EXPORT_OUTPUT_BYTES = 100 * 1024 * 1024;
+
+function needsCsvFormulaEscape(value) {
+  const first = value[0];
+  if (first === '=' || first === '+' || first === '@' || first === '\t' || first === '\r') return true;
+  if (first === '-') return !/^-(?:[0-9]|\.)/.test(value);
+  return false;
+}
+
+function encodeCsvFallback(rows) {
+  let cellCount = 0;
+  let inputBytes = 0;
+  const outputRows = rows.map(row => {
+    if (!Array.isArray(row)) throw new TypeError('Each CSV export row must be an array.');
+    return row.map(rawValue => {
+      const value = String(rawValue ?? '');
+      cellCount += 1;
+      inputBytes += Buffer.byteLength(value, 'utf8');
+      if (cellCount > MAX_SHEET_CELLS) throw new Error('The exported response table exceeds the 250,000-cell limit.');
+      if (inputBytes > MAX_CSV_EXPORT_INPUT_BYTES) throw new Error('The response table exceeds the 50 MiB input limit.');
+      const safe = needsCsvFormulaEscape(value) ? "'" + value : value;
+      if (!/[,"\r\n]/.test(safe)) return safe;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    }).join(',');
+  });
+  const output = outputRows.join('\r\n');
+  if (Buffer.byteLength(output, 'utf8') > MAX_CSV_EXPORT_OUTPUT_BYTES) {
+    throw new Error('The exported response CSV exceeds the 100 MiB output limit.');
+  }
+  return output;
+}
+
+function encodeCsvRows(rows) {
+  if (!Array.isArray(rows)) throw new TypeError('The response table must be an array of rows.');
+  const normalizedRows = rows.map(row => {
+    if (!Array.isArray(row)) throw new TypeError('Each CSV export row must be an array.');
+    return row.map(value => String(value ?? ''));
+  });
+  if (rustEngine.available) return rustEngine.encodeCsv(normalizedRows);
+  return encodeCsvFallback(normalizedRows);
+}
+
 async function exportOfficeFile(payload, filePath) {
   const kind = payload.kind;
   const ext = path.extname(filePath).toLowerCase();
@@ -304,7 +348,7 @@ async function exportOfficeFile(payload, filePath) {
     await workbook.xlsx.writeFile(filePath); return;
   }
   if (kind === 'sheets' && ext === '.csv') {
-    const csv = (payload.rows || []).map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = encodeCsvRows(payload.rows || []);
     await fs.writeFile(filePath, '\uFEFF' + csv, 'utf8'); return;
   }
   if (kind === 'slides' && ext === '.pptx') {

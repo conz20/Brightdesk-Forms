@@ -49,6 +49,23 @@ test('Brightdesk project file can be saved and reopened', async () => {
   } finally { await fs.rm(directory, { recursive: true, force: true }); }
 });
 
+test('CSV export neutralizes spreadsheet formula injection before writing responses', async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'brightdesk-csv-safe-'));
+  const filePath = path.join(directory, 'responses.csv');
+  try {
+    await exportOfficeFile({
+      kind: 'sheets',
+      title: 'Responses',
+      rows: [['Formula', 'Command', 'Negative label'], ['=1+1', '+cmd', '-not-a-number']]
+    }, filePath);
+    const data = (await fs.readFile(filePath, 'utf8')).replace(/^\\uFEFF/, '');
+    assert.deepEqual(parseCsv(data), [
+      ['Formula', 'Command', 'Negative label'],
+      ["'=1+1", "'+cmd", "'-not-a-number"]
+    ]);
+  } finally { await fs.rm(directory, { recursive: true, force: true }); }
+});
+
 test('CSV export writes valid quoted cells', async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'brightdesk-csv-'));
   const filePath = path.join(directory, 'test.csv');
