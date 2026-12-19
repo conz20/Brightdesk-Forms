@@ -9,11 +9,11 @@
 
 <p align="center"><strong>Create forms, surveys and quizzes, then collect responses locally.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Forms/main/src/branding/previews/forms.svg"><img src="src/branding/previews/forms.svg" alt="Brightdesk Forms interface design" width="100%"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Forms/main/src/branding/previews/forms.svg"><img src="src/branding/previews/forms.svg" alt="Brightdesk Forms window with sample content" width="100%"></a></p>
 
-<p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
+<p align="center"><sub>Select the picture to open it full size.</sub></p>
 
-> **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
+> **Drawn from the real product.** This is a vector drawing of the Brightdesk Forms window as it was on 20 December 2026, running from source on Linux with made-up sample content. It is not a verified screenshot of an installed copy.
 
 Brightdesk Forms is a dedicated desktop application within the independent Brightdesk Office Suite. It uses the shared Brightdesk design language and opens directly into Forms.
 
@@ -54,6 +54,11 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
+- **Sections and branching**: split a form into pages, and send people to another question, another section or the end, depending on their answer. Questions that are passed over are never required.
+- **Ranking, Likert and File questions**: put choices in order, rate several statements on one scale, or attach files. Files stay on this device, up to 25 MB each.
+- **Quizzes**: give points, choose the right answers, and see the marks straight after sending. Choices and short answers are marked automatically; long answers wait for you to mark them in Responses.
+- Each choice has its own box, so a choice can contain a comma. Changing the words of a choice keeps the answers already given.
+- Saved responses list the points of a quiz and give each Likert statement its own column.
 - **Keyboard shortcuts** to add, copy and move questions and to change between questions, responses and preview, with the whole list under F1.
 - **More keyboard shortcuts**: one for each kind of question and one to email the form, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
@@ -76,7 +81,7 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 Aptos is local-system only. A form's selected family changes local display only; it does not modify response values or embed font files.
 
-**Not included in this first version:** Online publishing, public response links, branching logic, scoring, file attachments, cloud response collection and collaboration.
+**Not included in this first version:** Online publishing, public response links, cloud response collection and collaboration. People fill in a form on this device, with Preview.
 
 ## Shared Brightdesk design standard
 
