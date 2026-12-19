@@ -37,6 +37,7 @@ These are configured build targets, not confirmation that a package has passed i
 
 - Work in the Forms window: Questions, Responses and Preview in one command row, with the form on its own sheet. Add Choice, Text, Long text, Multiple answers and Date questions with one click.
 - Changes to a question are kept when you move on, with no button to press. Responses can be saved as a CSV file.
+- CSV response export uses the local Rust N-API encoder when it is available, with a bounded JavaScript fallback. CSV creation stays on this device; the native module is built and included in the Windows, macOS and Linux desktop packages.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
