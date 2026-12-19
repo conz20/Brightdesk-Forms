@@ -42,6 +42,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
+- **Keyboard shortcuts** to add, copy and move questions and to change between questions, responses and preview, with the whole list under F1.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - Add Rating questions with between 2 and 10 stars.
