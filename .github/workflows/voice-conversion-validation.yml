@@ -28,7 +28,7 @@ jobs:
       - run: npm run verify:licenses
       - run: npm test
       - name: Build Forms with the local RVC CPU runtime
-        run: npm run dist:desktop:linux
+        run: npm run dist:forms:linux
       - run: npm run verify:voice-native
       - name: Verify native resources inside the unpacked app
         run: node scripts/verify-native-voice-runtime.js release/apps/forms/linux-unpacked/resources/native-host
