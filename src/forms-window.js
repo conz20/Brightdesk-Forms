@@ -248,6 +248,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       productName: 'Brightdesk Forms',
       files: false,
       statusFrom: 'forms-status',
+      create: [{ caption: 'New form', drawing: 'new', pick: newForm }],
       exportCaption: 'Save responses as CSV…',
       exportFile: saveCsv,
       read: () => ui().read(),
