@@ -1,8 +1,10 @@
 'use strict';
+const normaliseGitUrl = value => value.replace(/^git\\+ssh:\\/\\/git@github\\.com\\//, 'git+https://github.com/');
+
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),test=require('node:test');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));
 const rev='4c2bb3d5d3c535bce2f1941eb9548388afac7150',dep=`git+https://github.com/conz20/Brightdesk-Voice.git#${rev}`;
-test('Forms pins the shared Voice package revision',()=>{assert.equal(pkg.dependencies['@brightdesk/voice'],dep);assert.equal(lock.packages[''].dependencies['@brightdesk/voice'],dep);assert.equal(lock.packages['node_modules/@brightdesk/voice'].resolved,dep);});
+test('Forms pins the shared Voice package revision',()=>{assert.equal(normaliseGitUrl(pkg.dependencies['@brightdesk/voice']), dep);assert.equal(normaliseGitUrl(lock.packages[''].dependencies['@brightdesk/voice']), dep);assert.equal(normaliseGitUrl(lock.packages['node_modules/@brightdesk/voice'].resolved), dep);});
 test('main owns and disposes the local voice manager',()=>{const s=read('src/main.js');assert.match(s,/createVoiceManagerHost\(/);assert.match(s,/voiceManagerHost\?\.dispose\(\)/);});
 test('preload exposes the dedicated manager launcher',()=>assert.match(read('src/preload.js'),/openVoiceConversion:\s*\(\)\s*=>\s*ipcRenderer\.invoke\('brightdesk:voice-conversion:open-manager'\)/));
 test('Forms sidebar opens the voice manager',()=>{assert.match(read('src/index.html'),/id="manage-voice-conversion"/);assert.match(read('src/app.js'),/window\.brightdesk\.openVoiceConversion\(\)/);});
