@@ -44,7 +44,9 @@ fn append_cell(output: &mut String, value: &str) -> Result<()> {
     }
 
     if output.len() > MAX_CSV_OUTPUT_BYTES {
-        return Err(invalid("The exported response CSV exceeds the 100 MiB output limit."));
+        return Err(invalid(
+            "The exported response CSV exceeds the 100 MiB output limit.",
+        ));
     }
     Ok(())
 }
@@ -56,12 +58,16 @@ fn encode_csv_rows(rows: &[Vec<String>]) -> Result<String> {
     for row in rows {
         cell_count = cell_count.saturating_add(row.len());
         if cell_count > MAX_CSV_CELLS {
-            return Err(invalid("The exported response table exceeds the 250,000-cell limit."));
+            return Err(invalid(
+                "The exported response table exceeds the 250,000-cell limit.",
+            ));
         }
         for value in row {
             input_bytes = input_bytes.saturating_add(value.len());
             if input_bytes > MAX_CSV_INPUT_BYTES {
-                return Err(invalid("The response table exceeds the 50 MiB input limit."));
+                return Err(invalid(
+                    "The response table exceeds the 50 MiB input limit.",
+                ));
             }
         }
     }
