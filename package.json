@@ -86,7 +86,8 @@
     "rust:test": "cargo test --manifest-path rust/Cargo.toml --workspace --locked",
     "benchmark:csv-export": "node scripts/benchmark-csv-export.js",
     "rust:clippy": "cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --locked -- -D warnings",
-    "rust:check": "npm run rust:fmt && npm run rust:test && npm run rust:clippy && npm run native:build"
+    "rust:check": "npm run rust:fmt && npm run rust:test && npm run rust:clippy && npm run native:build",
+    "verify:voice-native": "node scripts/verify-native-voice-runtime.js"
   },
   "dependencies": {
     "docx": "9.16.2",
@@ -97,7 +98,8 @@
     "mammoth": "1.13.0",
     "nspell": "2.1.5",
     "pptxgenjs": "4.0.1",
-    "sherpa-onnx": "2.0.4"
+    "sherpa-onnx": "2.0.4",
+    "@brightdesk/voice": "git+https://github.com/conz20/Brightdesk-Voice.git#d4e58376eee41178a3e6e9a25a738945d897b46d"
   },
   "devDependencies": {
     "electron": "45.8.0",
