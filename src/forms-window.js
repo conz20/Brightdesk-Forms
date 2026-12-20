@@ -190,6 +190,15 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
         menu: true,
         hint: 'Time limit: how long people have to fill in the form'
       });
+      bar(toolbar, 'check', 'Settings', () => window.BrightdeskFormsOptions.openSettings(ui()), {
+        disabled: !form,
+        hint: 'Settings: shuffling, progress bar, start and end dates, thank-you message'
+      });
+      bar(toolbar, 'language', 'Languages', () => window.BrightdeskFormsOptions.openLanguages(ui()), {
+        disabled: !form,
+        pressed: Boolean(form?.languages),
+        hint: 'Offer this form in more than one language'
+      });
       bar(
         toolbar,
         'palette',

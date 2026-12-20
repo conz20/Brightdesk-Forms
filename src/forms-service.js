@@ -30,6 +30,11 @@
     return number;
   }
 
+  // A problem with an answer has a code as well, so it can be said in another language.
+  function refuse(code, words, values = {}) {
+    throw Object.assign(new Error(words), { code, values });
+  }
+
   /* ---------- forms ---------- */
   function createForm(input = {}, opts = {}) {
     const now = stamp(opts.now);
@@ -48,7 +53,8 @@
     return {
       ...form,
       questions: structuredClone(form.questions),
-      responses: structuredClone(form.responses)
+      responses: structuredClone(form.responses),
+      ...(form.words ? { words: structuredClone(form.words) } : {})
     };
   }
   // Makes a copy, changes it and notes the time. A change that is refused leaves the form as it was.
@@ -74,6 +80,15 @@
     if (!/^[a-z]{1,20}$/.test(id) || (colour && !/^#[0-9a-f]{6}$/i.test(colour))) throw new Error('Choose one of the themes.');
     return { id, ...(colour ? { colour } : {}), ...(picture ? { picture: checkPicture(picture) } : {}) };
   }
+  // Times are written the way the clock of this computer shows them.
+  function checkTime(value) {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value) || Number.isNaN(new Date(value).getTime())) throw new Error('Choose a date and a time.');
+    return value;
+  }
+  function stateOf({ opens, closes }, now = new Date()) {
+    if (opens && now < new Date(opens)) return 'early';
+    return closes && now >= new Date(closes) ? 'closed' : 'open';
+  }
   function updateForm(form, patch = {}, opts = {}) {
     return change(form, opts, next => {
       if (Object.hasOwn(patch, 'title')) next.title = text(patch.title, 'form title');
@@ -83,7 +98,70 @@
       if (Object.hasOwn(patch, 'theme')) keep(next, 'theme', patch.theme && checkTheme(patch.theme));
       if (Object.hasOwn(patch, 'minutes'))
         keep(next, 'minutes', patch.minutes && whole(patch.minutes, 0, 1, 240, 'A time limit has between 1 and 240 minutes.'));
+      for (const name of ['shuffle', 'progress']) if (Object.hasOwn(patch, name)) keep(next, name, patch[name] === true);
+      for (const name of ['opens', 'closes']) if (Object.hasOwn(patch, name)) keep(next, name, patch[name] && checkTime(patch[name]));
+      if (next.opens && next.closes && next.closes <= next.opens) throw new Error('The form has to close after it opens.');
+      if (Object.hasOwn(patch, 'thanks'))
+        keep(
+          next,
+          'thanks',
+          String(patch.thanks ?? '')
+            .trim()
+            .slice(0, 2000)
+        );
+      // English needs no mark. The language of the form itself is never one of its translations.
+      if (Object.hasOwn(patch, 'language'))
+        keep(next, 'language', /^[a-z]{2,3}$/.test(patch.language || '') && patch.language !== 'en' ? patch.language : null);
+      if (Object.hasOwn(patch, 'languages')) {
+        const codes = [...new Set((patch.languages || []).filter(code => /^[a-z]{2,3}$/.test(code) && code !== (next.language || 'en')))].slice(0, 20);
+        keep(next, 'languages', codes.length ? codes : null);
+        const words = Object.fromEntries(Object.entries(next.words || {}).filter(([code]) => codes.includes(code)));
+        keep(next, 'words', Object.keys(words).length ? words : null);
+      }
     });
+  }
+
+  /* ---------- limits ---------- */
+  // What each kind of question can be held to. A date has days, everything else has numbers.
+  const LIMITS = { 'short-text': ['number', 'whole', 'length'], 'long-text': ['length'], date: ['date'], 'multi-choice': ['picks'] };
+  function checkLimit(type, limit) {
+    if (!limit || !LIMITS[type]?.includes(limit.kind)) return null;
+    const { kind } = limit;
+    const read = value => {
+      if (isBlank(value)) return undefined;
+      if (kind === 'date') return validDate(String(value));
+      const number = Number(value);
+      if (!Number.isFinite(number)) throw new Error('A limit has to be a number.');
+      if (['length', 'picks'].includes(kind) && (!Number.isInteger(number) || number < 0 || number > 10000))
+        throw new Error('This limit has to be a whole number.');
+      return number;
+    };
+    const [least, most] = [read(limit.least), read(limit.most)];
+    if (least !== undefined && most !== undefined && least > most) throw new Error('The first limit has to be smaller than the second.');
+    if (least === undefined && most === undefined && kind !== 'number' && kind !== 'whole') return null;
+    return { kind, ...(least === undefined ? {} : { least }), ...(most === undefined ? {} : { most }) };
+  }
+  function holdTo({ kind, least, most }, answer, label) {
+    const range = least === undefined ? most : most === undefined ? least : least === most ? least : `${least}–${most}`;
+    const values = { least, most, range };
+    if (kind === 'length') {
+      const { length } = [...answer];
+      if (least !== undefined && length < least) refuse('shorter', `${label}: write at least ${least} characters.`, values);
+      if (most !== undefined && length > most) refuse('longer', `${label}: write no more than ${most} characters.`, values);
+      return;
+    }
+    if (kind === 'picks') {
+      if ((least !== undefined && answer.length < least) || (most !== undefined && answer.length > most)) refuse('picks', `${label}: choose ${range}.`, values);
+      return;
+    }
+    const here = kind === 'date' ? answer : Number(answer.replace(',', '.'));
+    if (kind !== 'date' && !Number.isFinite(here)) refuse('number', `${label} has to be a number.`, values);
+    if (kind === 'whole' && !Number.isInteger(here)) refuse('whole', `${label} has to be a whole number.`, values);
+    const isLow = least !== undefined && here < least;
+    const isHigh = most !== undefined && here > most;
+    if (!isLow && !isHigh) return;
+    if (least !== undefined && most !== undefined) refuse('between', `${label} has to be from ${least} to ${most}.`, values);
+    refuse(isLow ? 'least' : 'most', `${label} has to be ${isLow ? `${least} or more` : `${most} or less`}.`, values);
   }
 
   /* ---------- questions ---------- */
@@ -130,6 +208,18 @@
       if (Object.keys(go).length) question.go = go;
     }
     if (input.next) question.next = String(input.next);
+    const limit = checkLimit(type, input.limit);
+    if (limit) question.limit = limit;
+    if (input.shuffle === true && WITH_OPTIONS.has(type)) question.shuffle = true;
+    if (type === 'choice' || type === 'multi-choice') {
+      const said = Object.entries(input.feedback || {}).flatMap(([option, words]) => {
+        const about = String(words ?? '')
+          .trim()
+          .slice(0, 1000);
+        return about && question.options.includes(option) ? [[option, about]] : [];
+      });
+      if (said.length) question.feedback = Object.fromEntries(said);
+    }
     if (type === 'section') return question;
     const points = Number(input.points || 0);
     if (!Number.isFinite(points) || points < 0 || points > 1000) throw new Error('Points have to be between 0 and 1000.');
@@ -160,6 +250,7 @@
       const before = next.questions[place];
       // The right answer of one kind of question means nothing to another kind.
       const kept = patch.type && patch.type !== before.type && !(WITH_OPTIONS.has(patch.type) && before.options) ? { right: [] } : {};
+      if (patch.type && patch.type !== before.type && !patch.limit) kept.limit = null;
       next.questions[place] = makeQuestion({ ...before, ...kept, ...patch }, id);
     });
   }
@@ -170,6 +261,7 @@
         delete response.answers[id];
         if (response.marks) delete response.marks[id];
       }
+      eachLanguage(next, words => Object.keys(words).forEach(key => key.startsWith(`${id}.`) && delete words[key]));
     });
   }
   function moveQuestion(form, id, by, opts = {}) {
@@ -181,7 +273,11 @@
   function copyQuestion(form, id, opts = {}) {
     return change(form, opts, next => {
       const from = placeOf(next, id);
-      next.questions.splice(from + 1, 0, makeQuestion(next.questions[from], opts.id));
+      const twin = makeQuestion(next.questions[from], opts.id);
+      next.questions.splice(from + 1, 0, twin);
+      eachLanguage(next, words => {
+        for (const [key, value] of Object.entries(words)) if (key.startsWith(`${id}.`)) words[twin.id + key.slice(id.length)] = value;
+      });
     });
   }
   // A choice or statement keeps its answers, its branch and its mark when its words change.
@@ -197,6 +293,16 @@
       question[list][index] = after;
       if (list === 'options' && question.go) question.go = Object.fromEntries(Object.entries(question.go).map(([option, target]) => [swap(option), target]));
       if (list === 'options' && question.right) question.right = question.right.map(swap);
+      if (list === 'options' && question.feedback)
+        question.feedback = Object.fromEntries(Object.entries(question.feedback).map(([option, said]) => [swap(option), said]));
+      eachLanguage(next, words => {
+        for (const part of list === 'options' ? ['options', 'feedback'] : [list]) {
+          const key = `${id}.${part}.${before}`;
+          if (!Object.hasOwn(words, key)) continue;
+          words[`${id}.${part}.${after}`] = words[key];
+          delete words[key];
+        }
+      });
       for (const { answers } of next.responses) {
         const answer = answers[id];
         if (typeof answer === 'string') answers[id] = swap(answer);
@@ -239,13 +345,39 @@
     }
     return pages.filter(page => page.questions.length || page.section?.hint);
   }
+  // The same seed always gives the same order, so nothing moves while somebody fills in the form.
+  function shuffled(list, seed) {
+    let state = 2166136261;
+    for (const sign of String(seed)) state = Math.imul(state ^ sign.codePointAt(0), 16777619);
+    const random = () => {
+      state = (state + 0x6d2b79f5) | 0;
+      let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+      mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+      return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+    };
+    const next = [...list];
+    for (let at = next.length - 1; at > 0; at -= 1) {
+      const other = Math.floor(random() * (at + 1));
+      [next[at], next[other]] = [next[other], next[at]];
+    }
+    return next;
+  }
+  // Questions change places inside their own section. With branches they stay put, because a branch goes forwards.
+  const pagesFor = (form, answers, seed) =>
+    pagesOf(form, answers).map((page, index) =>
+      form.shuffle && !form.branching ? { ...page, questions: shuffled(page.questions, `${seed} ${index}`) } : page
+    );
+  function progressOf(form, answers = {}) {
+    const way = pathOf(form, answers).filter(question => question.type !== 'section');
+    return way.length ? Math.round((way.filter(question => !isBlank(answers[question.id])).length / way.length) * 100) : 0;
+  }
   const asked = form => form.questions.filter(question => question.type !== 'section');
   const numberOf = (form, id) => asked(form).findIndex(question => question.id === id) + 1;
 
   /* ---------- answers ---------- */
   function validDate(value) {
     const date = new Date(`${value}T00:00:00.000Z`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) throw new Error('Enter a valid date.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) refuse('date', 'Enter a valid date.');
     return value;
   }
   const ratingLevels = question => Array.from({ length: question.levels }, (_, index) => String(index + 1));
@@ -268,7 +400,7 @@
       const answer = {};
       for (const statement of question.statements) {
         const chosen = value && Object.hasOwn(value, statement) ? String(value[statement]) : '';
-        if (!chosen && question.required) throw new Error(`${question.label}: ${statement} is required.`);
+        if (!chosen && question.required) refuse('required', `${question.label}: ${statement} is required.`);
         if (chosen && !question.options.includes(chosen)) throw new Error(`Choose a valid answer for ${question.label}.`);
         if (chosen) answer[statement] = chosen;
       }
@@ -290,16 +422,20 @@
   function checkAnswer(question, value) {
     const answer = CHECKS[question.type] ? CHECKS[question.type](question, value) : String(value ?? '').trim();
     if (isBlank(answer)) {
-      if (question.required) throw new Error(`${question.label} is required.`);
+      if (question.required) refuse('required', `${question.label} is required.`);
       return answer;
     }
     if (question.type === 'choice' && !question.options.includes(answer)) throw new Error(`Choose a valid answer for ${question.label}.`);
     if (question.type === 'rating' && !ratingLevels(question).includes(answer)) throw new Error(`Choose a valid rating for ${question.label}.`);
     if (question.type === 'nps' && !SCORES.includes(answer)) throw new Error(`Choose a number from 0 to 10 for ${question.label}.`);
-    return question.type === 'date' ? validDate(answer) : answer;
+    if (question.type === 'date') validDate(answer);
+    if (question.limit) holdTo(question.limit, answer, question.label);
+    return answer;
   }
   function submitResponse(form, input = {}, opts = {}) {
     if (!asked(form).length) throw new Error('Add at least one question before collecting responses.');
+    const state = opts.isLate ? 'open' : stateOf(form, opts.now ? new Date(opts.now) : new Date());
+    if (state !== 'open') refuse(state, state === 'early' ? 'This form is not open yet.' : 'This form is closed.');
     return change(form, opts, next => {
       const visited = pathOf(next, input).filter(question => question.type !== 'section');
       // When the time is up, what is there is sent, also when something is missing.
@@ -310,7 +446,8 @@
         answers,
         submittedAt: stamp(opts.now),
         ...(opts.seconds > 0 ? { seconds: Math.round(opts.seconds) } : {}),
-        ...(opts.isLate ? { isLate: true } : {})
+        ...(opts.isLate ? { isLate: true } : {}),
+        ...(opts.language && next.languages?.includes(opts.language) ? { language: opts.language } : {})
       });
     });
   }
@@ -386,7 +523,63 @@
       return [...given, ...pictures];
     });
 
+  /* ---------- languages ---------- */
+  // Words in another language are kept under the place they belong to, such as "title" or "q1.options.Yes".
+  // The answers themselves stay in the words of the form, so every language is counted together.
+  function eachLanguage(form, action) {
+    Object.values(form.words || {}).forEach(action);
+  }
+  const keyOf = (question, part, name) => `${question.id}.${part}${name === undefined ? '' : `.${name}`}`;
+  function wordsIn(form, code) {
+    const words = form.words?.[code] || {};
+    return {
+      form: part => words[part] || form[part] || '',
+      of: (question, part, name) =>
+        words[keyOf(question, part, name)] || (name === undefined ? question[part] || '' : part === 'feedback' ? question.feedback?.[name] || '' : name)
+    };
+  }
+  function linesToTranslate(form) {
+    const lines = ['title', 'description', 'thanks']
+      .filter(part => form[part])
+      .map(part => ({ key: part, text: form[part], about: { title: 'Title', description: 'Description', thanks: 'Thank-you message' }[part] }));
+    for (const question of form.questions) {
+      const about = question.type === 'section' ? 'Section' : `Question ${numberOf(form, question.id)}`;
+      const add = (part, text, name) => text && lines.push({ key: keyOf(question, part, name), text, about, id: question.id });
+      add('label', question.label);
+      add('hint', question.hint);
+      (question.statements || []).forEach(statement => add('statements', statement, statement));
+      (question.options || []).forEach(option => add('options', option, option));
+      add('low', question.low);
+      add('high', question.high);
+      if (form.quiz) {
+        add('note', question.note);
+        Object.entries(question.feedback || {}).forEach(([option, said]) => add('feedback', said, option));
+      }
+    }
+    return lines;
+  }
+  function translate(form, code, key, value, opts = {}) {
+    if (!form.languages?.includes(code)) throw new Error('Add this language to the form first.');
+    return change(form, opts, next => {
+      const words = { ...next.words?.[code] };
+      keep(
+        words,
+        key,
+        String(value ?? '')
+          .trim()
+          .slice(0, 2000)
+      );
+      next.words = { ...next.words, [code]: words };
+    });
+  }
+  function translated(form, code) {
+    const lines = linesToTranslate(form);
+    return { done: lines.filter(line => form.words?.[code]?.[line.key]).length, of: lines.length };
+  }
+
   /* ---------- quizzes ---------- */
+  // What is said about each choice a person made.
+  const feedbackFor = (question, answer) => [answer ?? []].flat().flatMap(option => (question.feedback?.[option] ? [[option, question.feedback[option]]] : []));
   // Points for one answer, or null when a person still has to read it.
   function pointsFor(question, answer, mark) {
     if (mark !== undefined) return mark;
@@ -436,6 +629,16 @@
     renameOption,
     pathOf,
     pagesOf,
+    pagesFor,
+    shuffled,
+    progressOf,
+    stateOf,
+    LIMITS,
+    wordsIn,
+    linesToTranslate,
+    translate,
+    translated,
+    feedbackFor,
     asked,
     numberOf,
     checkAnswer,

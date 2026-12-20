@@ -132,6 +132,20 @@ window.BrightdeskFormsCards = (() => {
               })
             )
           );
+        if (canBeRight) {
+          const said = question.feedback?.[option] || '';
+          const box = words(
+            `feedback-${place}`,
+            `Feedback for ${option}`,
+            said,
+            (api, current, value) => {
+              const { options: all, feedback } = current.questions.find(item => item.id === id);
+              return api.updateQuestion(current, id, { feedback: { ...feedback, [all[place]]: value } });
+            },
+            { className: `forms-feedback${said ? ' is-filled' : ''}`, maxLength: 1000, placeholder: 'Feedback for people who choose this' }
+          );
+          row.append(box);
+        }
         row.append(
           press(
             `remove-${name}-${place}`,
@@ -264,6 +278,12 @@ window.BrightdeskFormsCards = (() => {
         const required = named('required', 'Required', make('input', { type: 'checkbox', checked: question.required }));
         required.addEventListener('change', () => set(id, { required: required.checked }));
         foot.append(make('label', {}, [required, 'Required']));
+        if (service.WITH_OPTIONS.has(type)) {
+          const shuffle = named('shuffle', 'Shuffle', make('input', { type: 'checkbox', checked: question.shuffle === true }));
+          shuffle.addEventListener('change', () => set(id, { shuffle: shuffle.checked }));
+          foot.append(make('label', {}, [shuffle, type === 'likert' ? 'Shuffle statements' : 'Shuffle choices']));
+        }
+        foot.append(...window.BrightdeskFormsOptions.limits(question, named, patch => set(id, patch)));
       }
       const numbers = (from, to, words) => Array.from({ length: to - from + 1 }, (_, at) => [String(at + from), words(at + from)]);
       if (type === 'rating')

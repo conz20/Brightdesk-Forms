@@ -230,7 +230,32 @@ window.BrightdeskFormsChartView = (() => {
     };
   }
 
+  // The words that come back most in written answers. The larger a word, the more people used it.
+  const isCloud = question => ['short-text', 'long-text'].includes(question.type);
+  const pen = document.createElement('canvas').getContext('2d');
+  function cloud(rows, paint) {
+    const font = paint === SCREEN ? getComputedStyle(document.body).fontFamily : 'Arial, Liberation Sans, sans-serif';
+    const measure = (text, size) => {
+      pen.font = `600 ${size}px ${font}`;
+      return pen.measureText(text).width;
+    };
+    const { placed, height } = window.BrightdeskFormsCloud.place(rows, { width: WIDTH, measure });
+    const most = rows[0].total;
+    const parts = placed.map(({ name, total, size, x, y, width: wide, height: high }) =>
+      shape('g', {}, [
+        hint(`${name}: ${total}`),
+        words(name, x + wide / 2, y + high * 0.78, total === most ? paint.main : total * 2 > most ? paint.ink : paint.quiet, {
+          'font-size': size,
+          'font-weight': 600,
+          'text-anchor': 'middle'
+        })
+      ])
+    );
+    return { height, parts };
+  }
+
   function plan(question, summary, paint) {
+    if (isCloud(question)) return cloud(summary.counts, paint);
     const rows = summary.counts.map(({ name, total }) => ({
       name: question.type === 'rating' ? `${name} of ${question.levels}` : name,
       total
@@ -244,7 +269,7 @@ window.BrightdeskFormsChartView = (() => {
   function draw(question, summary) {
     const { height, parts } = plan(question, summary, SCREEN);
     const picture = shape('svg', { viewBox: `0 0 ${WIDTH} ${height}`, role: 'img' }, parts);
-    const all = summary.counts.map(row => said(row, summary.answered)).join(', ');
+    const all = summary.counts.map(row => (isCloud(question) ? `${row.name}: ${row.total}` : said(row, summary.answered))).join(', ');
     picture.setAttribute('aria-label', question.type === 'nps' ? `Score ${summary.score}. ${all}` : all);
     return picture;
   }
