@@ -44,6 +44,8 @@
         { keys: 'Mod+3', does: 'Preview', press: 'Preview' },
         { keys: 'Mod+Shift+H', does: 'Theme', press: 'Theme' },
         { keys: 'Mod+Shift+X', does: 'Export responses', press: 'Export responses' },
+        { keys: 'Mod+Shift+S', does: 'Form settings', press: 'Settings' },
+        { keys: 'Mod+Shift+L', does: 'Languages', press: 'Languages' },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
     },

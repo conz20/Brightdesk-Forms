@@ -110,6 +110,8 @@ window.BrightdeskFormsLook = (() => {
     refresh = () => {
       if (pane.isOpen('theme')) drawPane(part, ui);
     };
+    // The pane also closes with its own cross, and then the Theme button has to let go.
+    new MutationObserver(() => renderToolbar()).observe(part.closest('.bd-pane'), { attributes: true, attributeFilter: ['hidden'] });
     new MutationObserver(refresh).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['class']
@@ -175,9 +177,18 @@ window.BrightdeskFormsLook = (() => {
       button.addEventListener('dblclick', () => (name.value.trim() ? button.form.requestSubmit() : name.focus()));
       return button;
     });
+    const fromWord = make('button', { type: 'button', className: 'forms-template' }, [
+      make('i', { className: 'forms-look-picture is-blank' }, [icon('page', 26)]),
+      make('b', { text: 'From a Word file…' }),
+      make('small', { text: 'Finds the questions and their choices' })
+    ]);
+    fromWord.addEventListener('click', () => {
+      box.close();
+      void window.BrightdeskFormsOptions.fromWord(ui, done);
+    });
     const box = dialog({
       title: 'New form',
-      content: [make('label', {}, ['Name', name]), make('div', { className: 'forms-templates' }, cards)],
+      content: [make('label', {}, ['Name', name]), make('div', { className: 'forms-templates' }, [cards[0], fromWord, ...cards.slice(1)])],
       action: 'Create',
       onAction: () => {
         const title = name.value.trim();
