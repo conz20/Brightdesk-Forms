@@ -64,6 +64,13 @@ These are configured build targets, not confirmation that a package has passed i
 - **Charts of the answers**: bars, columns, pie or ring for each question. Any chart can be saved as a PNG picture.
 - **Time limits**: give people 1 to 240 minutes. A clock shows the time left, and the answers are sent when it is up. Responses shows how long people took.
 - **Quizzes**: give points, choose the right answers, and see the marks straight after sending. Choices and short answers are marked automatically; long answers wait for you to mark them in Responses.
+- **Form settings**: shuffle the questions, show a progress bar, choose when the form opens and closes, and write your own thank-you message. After sending, people see that message, with a button to fill in the form again.
+- **Shuffled choices**: give each person the choices of a question, or the statements of a Likert question, in another order. Answers are counted as usual. Questions stay in their own section, and keep their order when branching is on.
+- **Limits on answers**: ask for a number, a whole number, a length, dates in a range, or how many choices people may tick.
+- **Feedback for each quiz answer**: write what people read when they choose an answer. It appears with their marks.
+- **Word cloud**: Responses shows the words that come back most in written answers. It can be saved as a PNG picture.
+- **A form from a Word file**: New form can read a .docx file. It finds numbered questions, their choices, points and right answers, and shows what it found before anything is made. Pictures and tables in the file are not brought over.
+- **More than one language**: offer a form in up to 20 languages. The buttons and messages are ready; you write the questions. The ready wording has not been checked by native speakers yet. Answers in every language are counted together.
 - Each choice has its own box, so a choice can contain a comma. Changing the words of a choice keeps the answers already given.
 - Saved responses list the points of a quiz and give each Likert statement its own column.
 - **Keyboard shortcuts** to add, copy and move questions and to change between questions, responses and preview, with the whole list under F1.

@@ -87,6 +87,10 @@ window.BrightdeskFormsResults = (() => {
         make('p', { text: words.join(', ') })
       ]);
       if (counts.length && answered) box.append(chart(question, result));
+      if (['short-text', 'long-text'].includes(question.type)) {
+        const said = window.BrightdeskFormsCloud.count(form.responses.map(response => response.answers[question.id]));
+        if (said.length) box.append(chart(question, { ...result, counts: said }));
+      }
       if (statements) box.append(likert(question, statements, answered));
       if (order?.length) {
         // The longer the bar, the nearer the top people put it.
@@ -141,7 +145,7 @@ window.BrightdeskFormsResults = (() => {
       const when = new Date(response.submittedAt).toLocaleString();
       const card = make('article', { className: 'forms-response-card' }, [
         make('b', {
-          text: `Response ${index + 1} · ${when}${marks?.of ? ` · ${number(marks.got)} of ${number(marks.of)} points` : ''}${response.seconds ? ` · ${time(response.seconds)} minutes` : ''}${response.isLate ? ' · time was up' : ''}`
+          text: `Response ${index + 1} · ${when}${marks?.of ? ` · ${number(marks.got)} of ${number(marks.of)} points` : ''}${response.seconds ? ` · ${time(response.seconds)} minutes` : ''}${response.isLate ? ' · time was up' : ''}${response.language ? ` · ${window.BrightdeskFormsPhrases.nameOf(response.language)}` : ''}`
         })
       ]);
       for (const question of service.asked(form)) {
@@ -196,13 +200,16 @@ window.BrightdeskFormsResults = (() => {
     const service = window.BrightdeskFormsService;
     const marks = form.quiz ? form.responses.map(response => service.markOf(form, response)) : null;
     const isTimed = form.responses.some(response => response.seconds);
+    const isSpoken = form.responses.some(response => response.language);
+    const spoken = response => window.BrightdeskFormsPhrases.nameOf(response.language || form.language || 'en');
     return [
-      ['Sent', ...service.columnsOf(form), ...(marks ? ['Points', 'Out of'] : []), ...(isTimed ? ['Seconds'] : [])],
+      ['Sent', ...service.columnsOf(form), ...(marks ? ['Points', 'Out of'] : []), ...(isTimed ? ['Seconds'] : []), ...(isSpoken ? ['Language'] : [])],
       ...form.responses.map((response, index) => [
         new Date(response.submittedAt).toLocaleString(),
         ...service.rowOf(form, response),
         ...(marks ? [marks[index].got, marks[index].of] : []),
-        ...(isTimed ? [response.seconds ?? ''] : [])
+        ...(isTimed ? [response.seconds ?? ''] : []),
+        ...(isSpoken ? [spoken(response)] : [])
       ])
     ];
   }
