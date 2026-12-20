@@ -161,7 +161,7 @@ window.BrightdeskFormsLook = (() => {
     });
     const cards = [{ id: null, name: 'Blank form', about: 'Start with an empty sheet' }, ...templates.LIST].map(item => {
       const drawing = item.id
-        ? small(themes.coloursOf({ id: item.theme }, isDark))
+        ? Object.assign(window.BrightdeskTemplateGallery.small(item.id), { className: 'forms-look-picture' })
         : make('i', { className: 'forms-look-picture is-blank' }, [icon('plus', 26)]);
       const button = make('button', { type: 'button', className: 'forms-template' }, [
         drawing,

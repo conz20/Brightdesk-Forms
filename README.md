@@ -58,6 +58,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Sections and branching**: split a form into pages, and send people to another question, another section or the end, depending on their answer. Questions that are passed over are never required.
 - **Ranking, Likert and File questions**: put choices in order, rate several statements on one scale, or attach files. Files stay on this device, up to 25 MB each.
 - **Ready-made forms**: New form offers ten templates, such as customer feedback, event registration, a quiz, a team survey and a safety check. Every word can be changed.
+- **Templates with real pictures**: 10 ready-made forms (customer feedback, event registration, a party invitation, a quiz, a team survey, a course evaluation, an order form, contact details, a safety check and a vote) on the Home and New pages. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Forms itself, in light and dark, so they show what opens. They come with the product and work offline.
 - **Themes**: choose one of eight looks, your own colour, or your own picture behind the form, in light and dark.
 - **Pictures in questions**: add a PNG, JPEG, WebP or GIF picture to a question and say what it shows. Pictures stay on this device and are printed with the form.
 - **Net Promoter Score**: ask for a number from 0 to 10. Responses shows the score from -100 to 100 and who it is made of.

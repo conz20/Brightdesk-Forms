@@ -1,0 +1,42 @@
+{
+  "customers": {
+    "made": "844b1e47e518a84c",
+    "pictures": 1
+  },
+  "event": {
+    "made": "5ff6c1114bd60506",
+    "pictures": 1
+  },
+  "party": {
+    "made": "a0d3dfee6d6099b0",
+    "pictures": 1
+  },
+  "quiz": {
+    "made": "a0028dfd450a8ca5",
+    "pictures": 1
+  },
+  "team": {
+    "made": "433984225074d091",
+    "pictures": 1
+  },
+  "course": {
+    "made": "9e4902aeaa2d42b0",
+    "pictures": 1
+  },
+  "order": {
+    "made": "c181fd4ed5940914",
+    "pictures": 1
+  },
+  "contact": {
+    "made": "73a2a81d339ae8fd",
+    "pictures": 1
+  },
+  "safety": {
+    "made": "fed6b37393aba684",
+    "pictures": 1
+  },
+  "lunch": {
+    "made": "9d863b14d2c15755",
+    "pictures": 1
+  }
+}

@@ -124,6 +124,15 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       files: false,
       statusFrom: 'forms-status',
       create: [{ caption: 'New form', drawing: 'new', pick: newForm }],
+      templates: {
+        items: window.BrightdeskFormsTemplates.items,
+        open: id => {
+          ui().add(window.BrightdeskFormsTemplates.build(window.BrightdeskFormsService, id));
+          openTab('questions');
+        },
+        shape: '4 / 3',
+        width: 220
+      },
       exportCaption: 'Save responses as CSV…',
       exportFile: saveCsv,
       read: () => ui().read(),
