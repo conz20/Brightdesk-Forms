@@ -89,6 +89,13 @@ jobs:
           components: rustfmt, clippy
       - name: Add Cargo tools to PATH
         run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+      - name: Install CMake and Ninja
+        run: python -m pip install --upgrade cmake ninja
+      - name: Install Linux audio build headers
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pkg-config libasound2-dev
       - run: npm run dist:product:${{ matrix.platform }}
       - name: Verify the Rust engine inside the packaged program
         run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
