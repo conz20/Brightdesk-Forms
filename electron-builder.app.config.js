@@ -55,7 +55,7 @@ module.exports = {
   ],
   publish: [],
   win: {
-    icon: 'src/branding/icons/forms.svg',
+    icon: 'installer/icons/icon.ico',
     target: ['nsis'],
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
   },
@@ -69,7 +69,7 @@ module.exports = {
     license: 'TERMS_AND_CONDITIONS.txt'
   },
   mac: {
-    icon: 'src/branding/icons/forms.svg',
+    icon: 'installer/icons/icon.icns',
     target: ['dmg', 'pkg', 'zip'],
     category: 'public.app-category.productivity',
     extendInfo: { NSMicrophoneUsageDescription: 'Brightdesk accesses the microphone only after you explicitly start dictation or local voice conversion.' },
@@ -82,7 +82,7 @@ module.exports = {
     installLocation: '/Applications'
   },
   linux: {
-    icon: 'src/branding/icons/forms.svg',
+    icon: 'installer/icons/linux',
     syncDesktopName: true,
     target: ['AppImage', 'deb'],
     category: 'Office',
