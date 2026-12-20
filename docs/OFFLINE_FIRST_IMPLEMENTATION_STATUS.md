@@ -44,3 +44,17 @@ Required outcome:
 Record repository, full commit SHA, product version, OS/version/architecture, network isolation method, test procedure, result, benchmark and CI/report link. Use synthetic responses only; never store customer content or local private paths in logs.
 
 Documentation or generic CI alone does not satisfy product verification.
+
+## Packaged Rust evidence, 20 December 2026
+
+Commit `14aa6a19a2b7af372a8d6db392ca82e6b37bb1b2`, Node.js 26.14.0, Rust 1.100.1, Electron 45.8.0, GitHub-hosted runners.
+
+| Build | Result | Rust inside the packaged program |
+| --- | --- | --- |
+| [Build win desktop installer](https://github.com/conz20/Brightdesk-Forms/actions/runs/50556082825/job/155996953158) | success | Loaded and gave the right answer (win32 x64) |
+| [Build linux desktop installer](https://github.com/conz20/Brightdesk-Forms/actions/runs/50556082825/job/155996953112) | success | Loaded and gave the right answer (linux x64) |
+| [Build mac desktop installer](https://github.com/conz20/Brightdesk-Forms/actions/runs/50556082825/job/155996953087) | success | Loaded and gave the right answer (darwin arm64) |
+
+Benchmark on Linux x64 (two cores): Response export, JavaScript against Rust: 1,000 responses 0.92 and 0.30 ms; 10,000 responses 6.88 and 4.53 ms; 25,000 responses 19.78 and 8.83 ms. Same file, byte for byte.
+
+**Not shown by these builds:** running the installer itself, upgrading, removing, and the offline and reconnection tests in section 8 of the contract.
