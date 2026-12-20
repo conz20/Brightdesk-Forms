@@ -76,7 +76,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Keyboard shortcuts** to add, copy and move questions and to change between questions, responses and preview, with the whole list under F1.
 - **More keyboard shortcuts**: one for each kind of question and one to email the form, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
-- Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+- Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux. The font boxes change with the rest of the window.
 - Add Rating questions with between 2 and 10 stars.
 - Copy a question, or move it up or down, with the small buttons above it.
 - Responses start with a summary of each question: how many people answered, the share for each choice, and the average for a rating.
