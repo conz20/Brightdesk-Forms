@@ -25,7 +25,8 @@ The Forms window, with its toolbar, menus, panes, pop-up windows and File area, 
 - Form names, questions, choices, hints and responses stay as you typed them, even a question called "Required" or a choice that says "Agree".
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
-- **Still in English:** the questions and choices of the ready-made forms, longer button tips and most messages.
+- Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Forms shows in a small window, such as "Delete this response?". A name inside a message, such as a form, a language or an error from the computer, stays as it was written.
+- **Still in English:** the questions and choices of the ready-made forms, longer button tips, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
 
 The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
