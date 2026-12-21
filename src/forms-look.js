@@ -160,9 +160,7 @@ window.BrightdeskFormsLook = (() => {
       isOwnName = name.value.trim() !== '';
     });
     const cards = [{ id: null, name: 'Blank form', about: 'Start with an empty sheet' }, ...templates.LIST].map(item => {
-      const drawing = item.id
-        ? Object.assign(window.BrightdeskTemplateGallery.small(item.id), { className: 'forms-look-picture' })
-        : make('i', { className: 'forms-look-picture is-blank' }, [icon('plus', 26)]);
+      const drawing = Object.assign(window.BrightdeskTemplateGallery.small(item.id || 'blank'), { className: 'forms-look-picture' });
       const button = make('button', { type: 'button', className: 'forms-template' }, [
         drawing,
         make('b', { text: item.name }),
