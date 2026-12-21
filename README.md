@@ -17,6 +17,19 @@
 
 Brightdesk Forms is a dedicated desktop application within the independent Brightdesk Office Suite. It uses the shared Brightdesk design language and opens directly into Forms.
 
+## Languages
+
+The Forms window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 16 languages: English (Australia), Arabic, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+
+- The first time it opens, Forms uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
+- Form names, questions, choices, hints and responses stay as you typed them, even a question called "Required" or a choice that says "Agree".
+- Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
+- **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
+- **Still in English:** the questions and choices of the ready-made forms, longer button tips and most messages.
+- In Arabic the window runs from right to left.
+
+The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
+
 ## Fonts and text sizes
 
 The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each form. They apply to the questions, the preview and the responses, and are saved with the form.
