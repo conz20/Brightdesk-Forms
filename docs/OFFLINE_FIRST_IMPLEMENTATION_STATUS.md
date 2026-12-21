@@ -63,10 +63,11 @@ Benchmark on Linux x64 (two cores): Response export, JavaScript against Rust: 1,
 
 | System | Result |
 | --- | --- |
-| Windows Server 2025 x64, installer, commit `092d7a7`, [GitHub job 156147024412](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156147024412) | Passed |
-| Linux x64, deb and AppImage, commit `092d7a7`, [GitHub job 156147024382](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156147024382) | Passed |
-| macOS arm64, disk image and package, commit `092d7a7`, [GitHub job 156147024326](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156147024326) | Passed |
+| Windows Server 2025 x64, installer, commit `4024b18`, [GitHub job 156181388588](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156181388588) | Passed |
+| macOS arm64, disk image and package, commit `4024b18`, [GitHub job 156181388644](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156181388644) | Passed |
+| Linux x64, deb and AppImage, commit `4024b18`, [GitHub job 156181388598](https://github.com/conz20/Brightdesk-Forms/actions/jobs/156181388598) | Passed |
 | Later merges of `main`, on Linux x64 from the source | Full test suite, required Rust and offline use passed; the installers are built and tested again in the pull request |
+| macOS on Intel processors | Outstanding: GitHub's free Macs are Apple silicon; the universal build is not yet run on an Intel Mac |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 
