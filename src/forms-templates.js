@@ -354,6 +354,50 @@
         },
         long('What should we do differently next time?')
       ]
+    },
+    // Its things to borrow come from the studio handbook in WordCraft (MIT, see THIRD_PARTY_NOTICES.md).
+    {
+      id: 'booking',
+      name: 'Equipment booking',
+      about: 'Who needs what, on which day and for how long',
+      group: 'Work',
+      more: 'Let people in a studio, a club or a team book the things they share.',
+      inside: ['What to book', 'Day, time and how long', 'The rules in one line'],
+      words: 'reservation borrow studio tools club artcraft wordcraft',
+      theme: 'lagoon',
+      description: 'Please book the kiln at least 48 hours before. Clean as you go.',
+      questions: [
+        short('Your name', must),
+        choice('What would you like to book?', ['Etching press', 'Kiln', 'Large-format printer', 'Light table'], must),
+        date('Which day?', must),
+        choice('When?', ['Morning', 'Afternoon', 'Evening'], must),
+        choice('Have you used it before?', ['Yes', 'No, please show me']),
+        long('Anything we should know?')
+      ]
+    },
+    {
+      id: 'market-research',
+      name: 'Market research',
+      about: 'What people buy, why, and what they would pay',
+      group: 'Business',
+      more: 'Ask people about a product before you make it: what they use now, what annoys them and what a better one is worth.',
+      inside: ['What people use today', 'Agree or disagree with four statements', 'What a fair price is'],
+      words: 'survey customers product price research',
+      theme: 'grape',
+      description: 'There are no wrong answers. This takes about three minutes.',
+      questions: [
+        choice('How often do you buy coffee to take away?', ['Every day', 'A few times a week', 'A few times a month', 'Almost never'], must),
+        many('What matters most to you?', ['Taste', 'Price', 'Speed', 'Close to me', 'Less waste']),
+        {
+          type: 'likert',
+          label: 'How much do you agree?',
+          statements: ['I would bring my own cup', 'I like to try new kinds', 'I order ahead when I can', 'I pay more for better coffee'],
+          options: AGREE,
+          required: true
+        },
+        choice('What is a fair price for a cup?', ['Under $4', '$4 to $5', '$5 to $6', 'More than $6']),
+        long('What would make you change your usual place?')
+      ]
     }
   ];
 
