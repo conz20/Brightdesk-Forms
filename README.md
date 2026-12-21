@@ -231,6 +231,19 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 `scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
 
+## Offline acceptance
+
+`tests/offline-acceptance.e2e.test.js` opens the real Forms three times with the network turned off, each time with a new, empty profile. `tests/offline/network-recorder.js` blocks every connection the main process or any window tries to make, and writes each attempt down. Brightdesk Notes, Pages, Sheets, Decks and Database use the same recorder. The steps specific to Forms are in `tests/offline/product-steps.js`. They create a form, edit its description, and check that the reopened form shows both. The test checks that:
+
+- the first-start agreement, a new form and installing a bundled language pack all work without a connection;
+- editing still saves while an update check fails, and the check can be tried again without restarting;
+- after closing and reopening, the form and its details are still there;
+- no request carries the forms, and nothing tries to reach anywhere except the official update locations. In the current run, Forms made no network attempts at all.
+
+It needs a display, so `npm test` skips it. Run it with `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline` on Windows or macOS; on Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Forms, and keeps the evidence for 30 days.
+
+The test runs Forms from source. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are. Collecting and exporting responses offline still needs its own check.
+
 ## Local dependency folder
 
 The `.gitignore` file keeps the locally installed `node_modules/` folder out of the repository, so dependency installs never show up as untracked changes.
