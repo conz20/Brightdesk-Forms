@@ -36,6 +36,10 @@
       id: 'customers',
       name: 'Customer feedback',
       about: 'How people liked your shop or service',
+      group: 'Business',
+      more: 'Find out what customers think of your shop or service, and what would make them come back.',
+      inside: ['How likely they are to recommend you, from 0 to 10', 'Stars for the service', 'What they liked, and room for ideas'],
+      words: 'satisfaction nps review',
       theme: 'ocean',
       description: 'Thank you for visiting us. This takes about two minutes.',
       questions: [
@@ -53,6 +57,10 @@
       id: 'event',
       name: 'Event registration',
       about: 'Who is coming, and what they need',
+      group: 'Events',
+      more: 'Let people sign up for a meeting, a class or an open day, and know what to prepare.',
+      inside: ['Name and how to reach them', 'Morning, afternoon or the whole day', 'Food and other needs'],
+      words: 'sign up conference workshop',
       theme: 'sun',
       description: 'Tell us that you are coming, so that we can save you a place.',
       questions: [
@@ -70,6 +78,10 @@
       id: 'party',
       name: 'Party invitation',
       about: 'A quick yes or no from your guests',
+      group: 'Events',
+      more: 'A quick yes or no from your guests. Who cannot come is done after one question.',
+      inside: ['Yes, no or maybe', 'How many people come along', 'What everyone brings'],
+      words: 'birthday rsvp guests',
       theme: 'berry',
       description: 'We would love to see you.',
       branching: true,
@@ -87,6 +99,10 @@
       id: 'quiz',
       name: 'Quiz',
       about: 'Questions with points that mark themselves',
+      group: 'School',
+      more: 'Test what people know. The form marks itself and shows the points at the end.',
+      inside: ['Four questions with points and right answers', 'A time limit of 10 minutes', 'Points at the end'],
+      words: 'test exam points',
       theme: 'grape',
       description: 'Choose the best answer. You see your points at the end.',
       quiz: true,
@@ -105,6 +121,10 @@
       id: 'team',
       name: 'Team survey',
       about: 'How people feel at work',
+      group: 'Work',
+      more: 'Ask your team how work is going, and find out what matters most to them.',
+      inside: ['Agree or disagree with four statements', 'Stars for how happy people are', 'Put things in order of importance'],
+      words: 'employee staff engagement',
       theme: 'forest',
       description: 'Your honest answers help us to make work better.',
       questions: [
@@ -128,6 +148,10 @@
       id: 'course',
       name: 'Course evaluation',
       about: 'What people learned, and how it was taught',
+      group: 'School',
+      more: 'Learn what worked in a course or a training day and what to change next time.',
+      inside: ['Three statements about the course', 'Stars for the teaching', 'Too easy, just right or too difficult'],
+      words: 'training teacher feedback',
       theme: 'lagoon',
       description: 'Tell us about the course.',
       questions: [
@@ -148,6 +172,10 @@
       id: 'order',
       name: 'Order form',
       about: 'What someone wants, and where it goes',
+      group: 'Business',
+      more: 'Take orders on paper or on this computer: what, how many and where it goes.',
+      inside: ['Item, size and number', 'Name and address', 'The day it is needed'],
+      words: 'shop sales request',
       theme: 'coral',
       description: 'Fill in one form for each order.',
       questions: [
@@ -165,6 +193,10 @@
       id: 'contact',
       name: 'Contact details',
       about: 'Names, addresses and phone numbers',
+      group: 'Work',
+      more: 'Collect names, addresses and phone numbers in the same way every time.',
+      inside: ['First and last name', 'Phone, email and address', 'How people like to be reached'],
+      words: 'address details',
       theme: 'paper',
       description: '',
       questions: [
@@ -180,6 +212,10 @@
       id: 'safety',
       name: 'Safety check',
       about: 'Go round the building and tick things off',
+      group: 'Work',
+      more: 'Walk round the building with a checklist and write down what needs mending.',
+      inside: ['Exits, extinguishers and the first aid box', 'Space for up to five photos', 'What has to be done'],
+      words: 'inspection checklist',
       theme: 'sun',
       description: 'Walk round and answer each question. Add a photo of anything that needs mending.',
       questions: [
@@ -196,6 +232,10 @@
       id: 'lunch',
       name: 'Vote on lunch',
       about: 'A small vote for a group',
+      group: 'Events',
+      more: 'Let a group decide quickly. Change the choices and use it for any vote.',
+      inside: ['One vote for each person', 'Days in order of preference'],
+      words: 'poll vote food',
       theme: 'forest',
       description: 'One vote each.',
       questions: [
@@ -226,7 +266,16 @@
     });
   }
 
+  // What the New page shows. "source" is what a picture is compared with.
+  const items = Object.freeze(TEMPLATES.map(({ id, name, group, more, inside, words }) => ({ id, name, group, about: more, inside, words, pictures: 1 })));
+  const source = id => {
+    const { group, more, inside, words, about, ...rest } = TEMPLATES.find(item => item.id === id);
+    return rest;
+  };
+
   return Object.freeze({
+    items,
+    source,
     LIST: Object.freeze(
       TEMPLATES.map(({ id, name, about, theme, questions }) => ({
         id,

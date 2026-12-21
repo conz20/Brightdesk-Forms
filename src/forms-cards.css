@@ -119,7 +119,7 @@ html.bd-forms .forms-templates { display: grid; grid-template-columns: repeat(au
 html.bd-forms.bd-window .forms-templates .forms-template { display: grid; align-content: start; gap: 3px; height: auto; padding: 7px 7px 10px; text-align: left; background: var(--bd-field); border: 2px solid var(--bd-rule); border-radius: 8px; }
 html.bd-forms.bd-window .forms-templates .forms-template:hover { background: var(--bd-hover); }
 html.bd-forms.bd-window .forms-templates .forms-template[aria-pressed="true"] { border-color: var(--bd-accent2); }
-html.bd-forms .forms-template > .forms-look-picture { height: 78px; margin-bottom: 5px; }
+html.bd-forms .forms-template > .forms-look-picture { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: 5px; object-fit: cover; object-position: top; }
 html.bd-forms .forms-template > b { font-size: 13px; font-weight: 600; }
 html.bd-forms .forms-template > small { color: var(--bd-quiet); font-size: 12px; line-height: 1.35; }
 html.bd-forms .forms-look-picture.is-blank { background: var(--bd-bar); }
