@@ -246,6 +246,158 @@
           options: ['Monday', 'Wednesday', 'Friday']
         }
       ]
+    },
+    {
+      id: 'application',
+      name: 'Job application',
+      about: 'Everything you need to know about someone who applies',
+      group: 'Work',
+      more: 'Ask everyone who applies the same questions, so that you can compare them fairly.',
+      inside: ['Contact details and experience', 'When they can start and work', 'A place for a resume'],
+      words: 'hiring recruitment career employment',
+      theme: 'ocean',
+      description: 'Thank you for your interest in working with us. This takes about ten minutes.',
+      questions: [
+        part('About you', ''),
+        short('Full name', must),
+        short('Phone or email', must),
+        part('The job', ''),
+        choice('Which job is it?', ['Shop', 'Workshop', 'Office'], must),
+        date('When could you start?'),
+        many('Which days can you work?', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']),
+        long('Tell us about your experience', must),
+        long('Why would you like to work here?'),
+        { type: 'file', label: 'Your resume', most: 2, megabytes: 10 }
+      ]
+    },
+    {
+      id: 'leave',
+      name: 'Leave request',
+      about: 'Ask for time off, with dates and a reason',
+      group: 'Work',
+      more: 'One clear way to ask for a holiday or a day off, with dates and who takes over.',
+      inside: ['Kind of leave', 'First and last day', 'Who does the work meanwhile'],
+      words: 'holiday vacation time off absence',
+      theme: 'lagoon',
+      description: 'Please ask at least two weeks before a holiday.',
+      questions: [
+        short('Your name', must),
+        choice('What kind of leave?', ['Holiday', 'Family', 'Study', 'Without pay', 'Something else'], must),
+        date('First day away', must),
+        date('Last day away', must),
+        short('Who takes over your work?'),
+        long('Is there anything else we should know?')
+      ]
+    },
+    {
+      id: 'help',
+      name: 'Help request',
+      about: 'What is broken, where, and how urgent it is',
+      group: 'Work',
+      more: 'Let people report a problem with a computer, a machine or a room, with a photo.',
+      inside: ['What is wrong and where', 'How urgent it is', 'Space for photos'],
+      words: 'it support repair maintenance ticket problem',
+      theme: 'grape',
+      description: 'Tell us what is wrong. We look at every request the same day.',
+      questions: [
+        short('Your name', must),
+        choice('What is it about?', ['Computer', 'Phone or internet', 'Machine', 'Room or building'], must),
+        short('Where is it?', { ...must, hint: 'For example: workshop, second bench' }),
+        long('What happens?', must),
+        choice('How urgent is it?', ['I cannot work', 'It slows me down', 'It can wait'], must),
+        { type: 'file', label: 'Photos', most: 3, megabytes: 10 }
+      ]
+    },
+    {
+      id: 'volunteer',
+      name: 'Volunteer sign-up',
+      about: 'Who can help, when, and with what',
+      group: 'Events',
+      more: 'Find helpers for a school, a club or a festival, and see who can do what.',
+      inside: ['Days and times', 'What people like to do', 'Someone to call in an emergency'],
+      words: 'helpers charity club school community',
+      theme: 'coral',
+      description: 'Every hour helps. Thank you for giving us some of yours.',
+      questions: [
+        short('Your name', must),
+        short('Phone', must),
+        many('When can you help?', ['Friday evening', 'Saturday morning', 'Saturday afternoon', 'Sunday'], must),
+        many('What would you like to do?', ['Set up and clean up', 'Food and drinks', 'Welcome guests', 'Look after children', 'Drive']),
+        choice('Have you helped before?', ['Yes', 'No, this is my first time']),
+        short('Who should we call in an emergency?')
+      ]
+    },
+    {
+      id: 'after-event',
+      name: 'Event feedback',
+      about: 'How your guests liked the day',
+      group: 'Events',
+      more: 'Ask your guests right after an event, while they still remember it.',
+      inside: ['Stars for the whole day', 'Agree or disagree with four statements', 'Ideas for next time'],
+      words: 'conference workshop survey review',
+      theme: 'berry',
+      description: 'You were there. Tell us how it was.',
+      questions: [
+        stars('How was the event?', must),
+        {
+          type: 'likert',
+          label: 'How much do you agree?',
+          statements: ['It was easy to find', 'The program was interesting', 'The food was good', 'I met new people'],
+          options: AGREE,
+          required: true
+        },
+        choice('How long was it?', ['Too short', 'Just right', 'Too long']),
+        {
+          type: 'nps',
+          label: 'How likely are you to come again?',
+          required: true
+        },
+        long('What should we do differently next time?')
+      ]
+    },
+    // Its things to borrow come from the studio handbook in WordCraft (MIT, see THIRD_PARTY_NOTICES.md).
+    {
+      id: 'booking',
+      name: 'Equipment booking',
+      about: 'Who needs what, on which day and for how long',
+      group: 'Work',
+      more: 'Let people in a studio, a club or a team book the things they share.',
+      inside: ['What to book', 'Day, time and how long', 'The rules in one line'],
+      words: 'reservation borrow studio tools club artcraft wordcraft',
+      theme: 'lagoon',
+      description: 'Please book the kiln at least 48 hours before. Clean as you go.',
+      questions: [
+        short('Your name', must),
+        choice('What would you like to book?', ['Etching press', 'Kiln', 'Large-format printer', 'Light table'], must),
+        date('Which day?', must),
+        choice('When?', ['Morning', 'Afternoon', 'Evening'], must),
+        choice('Have you used it before?', ['Yes', 'No, please show me']),
+        long('Anything we should know?')
+      ]
+    },
+    {
+      id: 'market-research',
+      name: 'Market research',
+      about: 'What people buy, why, and what they would pay',
+      group: 'Business',
+      more: 'Ask people about a product before you make it: what they use now, what annoys them and what a better one is worth.',
+      inside: ['What people use today', 'Agree or disagree with four statements', 'What a fair price is'],
+      words: 'survey customers product price research',
+      theme: 'grape',
+      description: 'There are no wrong answers. This takes about three minutes.',
+      questions: [
+        choice('How often do you buy coffee to take away?', ['Every day', 'A few times a week', 'A few times a month', 'Almost never'], must),
+        many('What matters most to you?', ['Taste', 'Price', 'Speed', 'Close to me', 'Less waste']),
+        {
+          type: 'likert',
+          label: 'How much do you agree?',
+          statements: ['I would bring my own cup', 'I like to try new kinds', 'I order ahead when I can', 'I pay more for better coffee'],
+          options: AGREE,
+          required: true
+        },
+        choice('What is a fair price for a cup?', ['Under $4', '$4 to $5', '$5 to $6', 'More than $6']),
+        long('What would make you change your usual place?')
+      ]
     }
   ];
 
