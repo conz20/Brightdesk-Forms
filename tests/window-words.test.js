@@ -46,6 +46,30 @@ test('numbers and shortcuts are kept when a word is translated', () => {
   assert.equal(say('New form (Ctrl+N)'), 'Neues Formular (Ctrl+N)');
 });
 
+test('messages are translated, and names in them stay as they were written', () => {
+  const say = translatorFor('de-DE');
+  assert.equal(say('Response saved on this device'), 'Antwort auf diesem Gerät gespeichert');
+  assert.equal(say('Could not save forms: disk full'), 'Formulare konnten nicht gespeichert werden: disk full');
+  assert.equal(say('Click in a question first'), 'Klicken Sie zuerst in eine Frage');
+  assert.equal(say('Nothing to undo'), 'Nichts rückgängig zu machen');
+  assert.equal(say('Brightdesk 0.2.0 is available. Download the update when you are ready.'), 'Brightdesk 0.2.0 ist verfügbar. Laden Sie das Update herunter, wann es Ihnen passt.');
+});
+
+test('the computer’s own small windows ask in the chosen language', () => {
+  const asked = [];
+  const window = { confirm: message => { asked.push(message); return true; } };
+  const document = { querySelectorAll: () => [], body: {} };
+  class MutationObserver { observe() {} disconnect() {} }
+  vm.runInNewContext(read('window-words.js'), { window, document, WeakMap, Set, MutationObserver });
+  const question = 'Delete this response?';
+  assert.equal(window.confirm(question), true);
+  window.BrightdeskWindowWords.setWords(wordsOf('ja-JP'));
+  window.confirm(question);
+  window.BrightdeskWindowWords.setWords({});
+  window.confirm(question);
+  assert.deepEqual(asked, [question, 'この回答を削除しますか?', question]);
+});
+
 test('words that are not from the window stay as they are', () => {
   const say = translatorFor('de-DE');
   for (const own of ['Holiday plans', 'Table of the week', 'constructor', 'toString']) assert.equal(say(own), own);
