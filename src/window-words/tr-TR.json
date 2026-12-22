@@ -391,5 +391,7 @@
   "Fit sheet on one page": "Sayfayı bir kâğıda sığdır",
   "Shrink it to one page": "Tek sayfaya küçült",
   "Fit all columns on one page": "Tüm sütunları bir sayfaya sığdır",
-  "Shrink it to one page wide": "Bir sayfa genişliğine küçült"
+  "Shrink it to one page wide": "Bir sayfa genişliğine küçült",
+  "Form from a Word file": "Word dosyasından form",
+  "Save chart as a picture": "Grafiği resim olarak kaydet"
 }

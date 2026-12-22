@@ -391,5 +391,7 @@
   "Fit sheet on one page": "शीट को एक पेज पर फ़िट करें",
   "Shrink it to one page": "इसे एक पेज तक छोटा करें",
   "Fit all columns on one page": "सभी कॉलम एक पेज पर फ़िट करें",
-  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें"
+  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें",
+  "Form from a Word file": "Word फ़ाइल से फ़ॉर्म",
+  "Save chart as a picture": "चार्ट को चित्र के रूप में सहेजें"
 }
