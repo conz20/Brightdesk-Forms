@@ -113,3 +113,22 @@ test('a button that the window translated keeps its own English name', () => {
   assert.equal(window.BrightdeskWindowWords.nameOf(button), 'Data');
 });
 
+
+test('every tip written in the Forms window has a word in every language', () => {
+  assert.equal(translatorFor('de-DE')('Save chart as a picture'), 'Diagramm als Bild speichern');
+  // Ready-made content and stored names are not window words.
+  const otherFiles = new Set(['forms-templates.js']);
+  const notWords = new Set([]);
+  const tips = new Set();
+  for (const file of fs.readdirSync(src).filter(name => /^forms-/.test(name) && name.endsWith('.js') && !otherFiles.has(name))) {
+    for (const match of read(file).matchAll(/\b(?:hint|title|tip):\s*'((?:[^'\\]|\\.)+)'/g)) {
+      const text = match[1].replace(/\\'/g, "'").replace(/ \((?:Ctrl|Alt|Shift|F\d)[^)]*\)$/, '');
+      if (/[a-z]/.test(text) && !notWords.has(text)) tips.add(text);
+    }
+  }
+  assert.ok(tips.size > 10, `only ${tips.size} tips found`);
+  for (const { code } of translated) {
+    const words = wordsOf(code);
+    assert.deepEqual([...tips].filter(tip => !Object.hasOwn(words, tip)), [], code);
+  }
+});
