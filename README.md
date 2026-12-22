@@ -27,6 +27,7 @@ The Forms window, with its toolbar, menus, panes, pop-up windows and File area, 
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Forms shows in a small window, such as "Delete this response?". A name inside a message, such as a form, a language or an error from the computer, stays as it was written.
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
+- The start page is translated too: every template's name, group, description and list of what is inside. The words inside forms made from a template stay as they are.
 - **Still in English:** the questions and choices of the ready-made forms, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
 
