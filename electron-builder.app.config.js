@@ -40,9 +40,11 @@ module.exports = {
   productName: 'Brightdesk ' + appName,
   extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName, desktopName: `org.brightdesk.${appId}.desktop` },
   asar: true,
-  files: ['src/**/*', 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
+  ...(appId === 'forms' ? { asarUnpack: ['native/brightdesk_engine.node'] } : {}),
+  files: ['src/**/*', ...(appId === 'forms' ? ['native/brightdesk_engine.node'] : []), 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
   directories: { output: path.join('release', 'apps', appId) },
   beforePack: async () => {
+    if (appId === 'forms') require('./scripts/build-native').buildNative();
     await require('./scripts/prepare-speech-model').prepareSpeechModel();
     const { prepareNativeHost } = require('@brightdesk/voice/prepare-native-host');
     const directory = path.resolve(__dirname, 'release/voice-native-host');
@@ -84,7 +86,9 @@ module.exports = {
     license: 'TERMS_AND_CONDITIONS.txt',
     welcome: 'installer/mac-welcome.txt',
     conclusion: 'installer/mac-conclusion.txt',
-    installLocation: '/Applications'
+    installLocation: '/Applications',
+    // Otherwise macOS may put it over a copy it finds elsewhere, such as in Downloads, and leave Applications empty.
+    isRelocatable: false
   },
   linux: {
     icon: 'installer/icons/linux',

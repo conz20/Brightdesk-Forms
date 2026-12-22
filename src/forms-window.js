@@ -54,9 +54,22 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
     renderToolbar();
   }
 
-  const saveCsv = () => {
+  const saveCsv = async () => {
     const form = ui().current();
-    if (form) frame.saveCsv(`${form.title} responses`, window.BrightdeskFormsResults.table(form));
+    if (!form) return;
+    const title = `${form.title} responses`;
+    const rows = window.BrightdeskFormsResults.table(form);
+    if (!window.brightdesk?.saveResponses) {
+      frame.saveCsv(title, rows);
+      return;
+    }
+    try {
+      const result = await window.brightdesk.saveResponses({ title, rows });
+      if (!result.canceled) frame.showMessage('Responses saved');
+    } catch (error) {
+      console.error('The responses could not be saved.', error);
+      frame.showMessage('The responses could not be saved. Your form is unchanged.');
+    }
   };
 
   // Paper has room for a written answer, and every choice with a box to tick.

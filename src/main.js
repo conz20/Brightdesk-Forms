@@ -19,6 +19,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const fs = require('node:fs/promises');
 const { openOfficeFile, exportOfficeFile, cleanFileName, ensureExtension } = require('./file-service');
+const { saveResponses } = require('./response-export');
 const { BUILTIN_LANGUAGES, validateLanguagePack, validateWindowWords, getBuiltinLanguage } = require('./language-service');
 const { DictionaryService } = require('./dictionary-service');
 const { createVoiceManagerHost } = require('@brightdesk/voice/electron/voice-manager');
@@ -298,6 +299,10 @@ ipcMain.handle('file:export', async (event, payload) => {
   const filePath = ensureExtension(result.filePath, filters[0]?.extensions?.[0]);
   await exportOfficeFile(payload, filePath);
   return { canceled: false, filePath };
+});
+ipcMain.handle('forms:save-responses', async (event, request) => {
+  if (!senderIsMain(event)) throw new Error('Invalid sender.');
+  return saveResponses(request, choices => dialog.showSaveDialog(mainWindow, choices));
 });
 ipcMain.handle('project:save', async (event, project) => {
   if (!senderIsMain(event)) throw new Error('Invalid sender.');
