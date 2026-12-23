@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "Wer helfen kann, wann und womit",
   "How your guests liked the day": "Wie Ihren Gästen der Tag gefallen hat",
   "Who needs what, on which day and for how long": "Wer was braucht, an welchem Tag und wie lange",
-  "What people buy, why, and what they would pay": "Was Menschen kaufen, warum und was sie zahlen würden"
+  "What people buy, why, and what they would pay": "Was Menschen kaufen, warum und was sie zahlen würden",
+  "Print blank form": "Leeres Formular drucken",
+  "Print all responses": "Alle Antworten drucken",
+  "Each person on a new page": "Jede Person auf einer neuen Seite",
+  "Print responses as a table": "Antworten als Tabelle drucken",
+  "Fit width": "Breite anpassen",
+  "Show the whole width": "Die ganze Breite zeigen",
+  "Not taking jobs": "Nimmt keine Aufträge an",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gesendet, aber der Drucker ist angehalten. Er druckt, sobald er wieder startet.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gesendet, aber der Drucker ist offline. Er druckt, sobald er wieder da ist."
 }

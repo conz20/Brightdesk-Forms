@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "Kim, ne zaman ve neyle yardım edebilir",
   "How your guests liked the day": "Konuklarınız günü nasıl buldu",
   "Who needs what, on which day and for how long": "Kimin neye, hangi gün ve ne kadar süreyle ihtiyacı var",
-  "What people buy, why, and what they would pay": "İnsanlar ne alıyor, neden ve ne kadar öderler"
+  "What people buy, why, and what they would pay": "İnsanlar ne alıyor, neden ve ne kadar öderler",
+  "Print blank form": "Boş formu yazdır",
+  "Print all responses": "Tüm yanıtları yazdır",
+  "Each person on a new page": "Her kişi yeni bir sayfada",
+  "Print responses as a table": "Yanıtları tablo olarak yazdır",
+  "Fit width": "Genişliğe sığdır",
+  "Show the whole width": "Tüm genişliği göster",
+  "Not taking jobs": "İş kabul etmiyor",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gönderildi, ancak yazıcı duraklatılmış. Yeniden başlayınca yazdıracak.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gönderildi, ancak yazıcı çevrimdışı. Geri gelince yazdıracak."
 }

@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "誰が、いつ、何を手伝えるか",
   "How your guests liked the day": "ゲストがその日をどう感じたか",
   "Who needs what, on which day and for how long": "誰が何を、どの日に、どれだけ必要か",
-  "What people buy, why, and what they would pay": "人が何を買い、なぜ買い、いくら払うか"
+  "What people buy, why, and what they would pay": "人が何を買い、なぜ買い、いくら払うか",
+  "Print blank form": "空のフォームを印刷",
+  "Print all responses": "すべての回答を印刷",
+  "Each person on a new page": "1人ずつ新しいページに",
+  "Print responses as a table": "回答を表で印刷",
+  "Fit width": "幅に合わせる",
+  "Show the whole width": "幅全体を表示",
+  "Not taking jobs": "ジョブを受け付けていません",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "送信しましたが、プリンターは一時停止中です。再開すると印刷されます。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "送信しましたが、プリンターはオフラインです。戻ると印刷されます。"
 }

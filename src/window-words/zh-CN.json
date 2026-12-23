@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "谁能帮忙、什么时间以及帮什么",
   "How your guests liked the day": "宾客对这一天的感受",
   "Who needs what, on which day and for how long": "谁需要什么、哪一天以及需要多久",
-  "What people buy, why, and what they would pay": "人们买什么、为什么以及愿意付多少"
+  "What people buy, why, and what they would pay": "人们买什么、为什么以及愿意付多少",
+  "Print blank form": "打印空白表单",
+  "Print all responses": "打印所有回复",
+  "Each person on a new page": "每人另起一页",
+  "Print responses as a table": "以表格打印回复",
+  "Fit width": "适合宽度",
+  "Show the whole width": "显示整个宽度",
+  "Not taking jobs": "不接受任务",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已发送，但打印机已暂停。恢复后会打印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已发送，但打印机处于离线状态。重新上线后会打印。"
 }

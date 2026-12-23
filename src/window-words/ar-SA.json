@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "من يستطيع المساعدة، ومتى، وفي ماذا",
   "How your guests liked the day": "كيف وجد ضيوفك اليوم",
   "Who needs what, on which day and for how long": "من يحتاج إلى ماذا، وفي أي يوم، ولكم من الوقت",
-  "What people buy, why, and what they would pay": "ما يشتريه الناس ولماذا وكم سيدفعون"
+  "What people buy, why, and what they would pay": "ما يشتريه الناس ولماذا وكم سيدفعون",
+  "Print blank form": "طباعة النموذج الفارغ",
+  "Print all responses": "طباعة كل الردود",
+  "Each person on a new page": "كل شخص في صفحة جديدة",
+  "Print responses as a table": "طباعة الردود في جدول",
+  "Fit width": "ملاءمة العرض",
+  "Show the whole width": "إظهار العرض كاملاً",
+  "Not taking jobs": "لا تقبل المهام",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "أُرسلت، لكن الطابعة متوقفة مؤقتًا. ستطبع عند استئنافها.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "أُرسلت، لكن الطابعة غير متصلة. ستطبع عند عودتها."
 }

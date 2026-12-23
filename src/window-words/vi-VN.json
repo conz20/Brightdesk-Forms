@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "Ai có thể giúp, khi nào và việc gì",
   "How your guests liked the day": "Khách của bạn thấy ngày hôm đó thế nào",
   "Who needs what, on which day and for how long": "Ai cần gì, vào ngày nào và trong bao lâu",
-  "What people buy, why, and what they would pay": "Mọi người mua gì, vì sao và sẵn sàng trả bao nhiêu"
+  "What people buy, why, and what they would pay": "Mọi người mua gì, vì sao và sẵn sàng trả bao nhiêu",
+  "Print blank form": "In biểu mẫu trống",
+  "Print all responses": "In tất cả câu trả lời",
+  "Each person on a new page": "Mỗi người trên một trang mới",
+  "Print responses as a table": "In câu trả lời dạng bảng",
+  "Fit width": "Vừa chiều rộng",
+  "Show the whole width": "Hiện toàn bộ chiều rộng",
+  "Not taking jobs": "Không nhận lệnh in",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Đã gửi, nhưng máy in đang tạm dừng. Máy sẽ in khi hoạt động lại.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Đã gửi, nhưng máy in đang ngoại tuyến. Máy sẽ in khi kết nối lại."
 }

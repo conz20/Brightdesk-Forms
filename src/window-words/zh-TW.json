@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "誰能幫忙、什麼時間以及幫什麼",
   "How your guests liked the day": "賓客對這一天的感受",
   "Who needs what, on which day and for how long": "誰需要什麼、哪一天以及需要多久",
-  "What people buy, why, and what they would pay": "大家買什麼、為什麼以及願意付多少"
+  "What people buy, why, and what they would pay": "大家買什麼、為什麼以及願意付多少",
+  "Print blank form": "列印空白表單",
+  "Print all responses": "列印所有回覆",
+  "Each person on a new page": "每人另起一頁",
+  "Print responses as a table": "以表格列印回覆",
+  "Fit width": "符合寬度",
+  "Show the whole width": "顯示整個寬度",
+  "Not taking jobs": "不接受工作",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已傳送，但印表機已暫停。恢復後會列印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已傳送，但印表機已離線。重新上線後會列印。"
 }

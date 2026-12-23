@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "Кто может помочь, когда и с чем",
   "How your guests liked the day": "Как гостям понравился день",
   "Who needs what, on which day and for how long": "Кому что нужно, в какой день и на сколько",
-  "What people buy, why, and what they would pay": "Что люди покупают, почему и сколько готовы заплатить"
+  "What people buy, why, and what they would pay": "Что люди покупают, почему и сколько готовы заплатить",
+  "Print blank form": "Печатать пустую форму",
+  "Print all responses": "Печатать все ответы",
+  "Each person on a new page": "Каждый человек на новой странице",
+  "Print responses as a table": "Печатать ответы таблицей",
+  "Fit width": "По ширине",
+  "Show the whole width": "Показать всю ширину",
+  "Not taking jobs": "Не принимает задания",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Отправлено, но принтер приостановлен. Печать начнётся, когда он возобновит работу.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Отправлено, но принтер не в сети. Печать начнётся, когда он снова появится."
 }

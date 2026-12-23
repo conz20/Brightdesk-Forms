@@ -464,5 +464,14 @@
   "Who can help, when, and with what": "कौन मदद कर सकता है, कब, और किसमें",
   "How your guests liked the day": "आपके मेहमानों को दिन कैसा लगा",
   "Who needs what, on which day and for how long": "किसे क्या चाहिए, किस दिन और कितनी देर के लिए",
-  "What people buy, why, and what they would pay": "लोग क्या खरीदते हैं, क्यों, और कितना देंगे"
+  "What people buy, why, and what they would pay": "लोग क्या खरीदते हैं, क्यों, और कितना देंगे",
+  "Print blank form": "खाली फ़ॉर्म प्रिंट करें",
+  "Print all responses": "सभी जवाब प्रिंट करें",
+  "Each person on a new page": "हर व्यक्ति नए पेज पर",
+  "Print responses as a table": "जवाब तालिका के रूप में प्रिंट करें",
+  "Fit width": "चौड़ाई में फ़िट करें",
+  "Show the whole width": "पूरी चौड़ाई दिखाएँ",
+  "Not taking jobs": "काम नहीं ले रहा",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "भेज दिया, पर प्रिंटर रुका हुआ है। फिर शुरू होने पर प्रिंट होगा।",
+  "Sent, but the printer is offline. It prints when the printer is back.": "भेज दिया, पर प्रिंटर ऑफ़लाइन है। वापस आने पर प्रिंट होगा।"
 }
