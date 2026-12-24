@@ -93,7 +93,10 @@
     if (form) {
       const detail = $('forms-detail');
       const text = { ...form, fontFamily: formsTypography.getFormFontFamily(form) };
-      window.BrightdeskDocumentText.paint(detail, text, { font: 'Form font', size: 'Font size' });
+      window.BrightdeskDocumentText.paint(detail, text);
+      // The menus in the ribbon show the same font and size, in every language.
+      window.BrightdeskDocumentText.showChoice(document.querySelector('#toolbar select[data-font-menu="font"]'), text.fontFamily);
+      window.BrightdeskDocumentText.showChoice(document.querySelector('#toolbar select[data-font-menu="size"]'), form.fontSize);
       window.BrightdeskDocumentText.showChoice($('forms-font-size'), form.fontSize);
       formsTypography.showFont($('forms-font-family'), form.fontFamily);
       $('forms-title').textContent = form.title;
