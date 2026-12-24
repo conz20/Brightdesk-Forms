@@ -254,7 +254,22 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 It needs a display, so `npm test` skips it. Run it with `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline` on Windows or macOS; on Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Forms, and keeps the evidence for 30 days.
 
-The test runs Forms from source. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are. Collecting and exporting responses offline still needs its own check.
+The test runs Forms from source.
+
+### Offline acceptance on the installed program
+
+`scripts/verify-installed-acceptance.js` runs the cases of the Brightdesk offline-first test matrix on the program the installer puts in place. `scripts/verify-installer.js` calls it for every installed form (Windows installer, macOS disk image and package, Linux deb package and AppImage), and the installer workflow keeps a report of every case for 30 days (the `Brightdesk-Forms-offline-evidence-<platform>` files of each run). The internet is replaced by a stand-in that refuses requests, or later lets a secure connection begin and hangs up, and keeps the first bytes of each request. Every form, question, answer, file name and folder carries a unique marker word. It checks:
+
+- OF-003: a form is made through the New form window and described; a required text question, a choice question with its own choices and a file question are added, and the questions are reordered; Submit with the required answer missing is refused with the product's own message; three responses are collected in Preview, the first with a local file; the responses are listed and one is deleted; the table that "Save responses as CSV" writes has every answer and the file name;
+- dictation: the bundled speech model starts, processes one second of generated sound and stops without any network request. Synthetic sound gives no words, so speech recognition itself is not verified (the test computers have no microphone);
+- OF-004: the local file comes in through the File question's real file field and is kept on this device; the questions of a Word document are found by Forms' own reader and become a form. Choosing the .docx opens the system's Open window and writing the CSV file opens the system's Save window, which an unattended test cannot answer, so those two steps are **not run**. Forms has no search;
+- OF-005: with Forms' own write to local storage stopped on purpose, the product says it could not save, the stored forms stay exactly the last good ones, the change stays on screen, and the next save stores everything. After a sudden stop and a restart, both forms, their responses and the attached file are still there. The CSV writer's own interruption is reached only through the Save window, so here it is covered by `tests/response-export.test.js` from the source;
+- OF-007 and OF-008: an optional font download and the update check fail cleanly offline while the form description still saves; after reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Forms offers no online language-resource download, so that part is **not run**;
+- OF-010: the marker words, the attachment's name and words and the customer folders appear in no request, and only the update and Brightdesk-Fonts addresses are asked for;
+- OF-011: bundled fonts and language packs work offline, the form font is set to Roboto and its letters load from this computer, and a language that is not provided gives only its own message. Spelling is recorded as a **gap** on Windows and Linux, because no dictionary comes with this build (see "Spelling dictionaries and the network"), and as **not run** on macOS, whose own checker this check cannot read;
+- OF-012: a form with only the fields of the first storage format opens with its response and takes a new one. Forms has one storage format and no migration, so a migration is **not run**.
+
+`tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and that the Word document the check uses is read into questions and choices by Forms' own reader. The update check is not yet configured in these builds, so a real update feed failing has not been tested, and the offline-first status stays **In progress**.
 
 ## Local dependency folder
 
