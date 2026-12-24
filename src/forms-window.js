@@ -241,6 +241,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       );
       const font = $('forms-font-family');
       if (font && form) {
+        // The shared font list finds these two by this name, because their labels change with the language.
         frame.choice(toolbar, {
           caption: 'Form font',
           width: 150,
@@ -250,7 +251,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
             window.BrightdeskFormsTypography.showFont(font, value);
             font.dispatchEvent(new Event('change'));
           }
-        });
+        }).dataset.fontMenu = 'font';
       }
       const size = $('forms-font-size');
       if (size && form)
@@ -263,7 +264,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
             window.BrightdeskDocumentText.showChoice(size, value);
             size.dispatchEvent(new Event('change'));
           }
-        });
+        }).dataset.fontMenu = 'size';
       bar(toolbar, 'table', 'Export responses', saveCsv, {
         disabled: !form?.responses.length
       });
