@@ -47,3 +47,7 @@ html.bd-forms .forms-response-card p { margin: 5px 0; color: var(--bd-ink2); fon
 /* Text size chosen for the whole document. Headings keep their proportion to it. */
 html.bd-forms [data-text-size] :is(#forms-description-input, .forms-question-card > input, .forms-question-card .forms-option-words, .forms-preview-field, .forms-preview-field *, .forms-response-card p):not([type="checkbox"], [type="radio"]) { height: auto; font-size: var(--text-size) !important; }
 html.bd-forms [data-text-size] #forms-title-input { height: auto; font-size: calc(var(--text-size) * 1.7) !important; }
+
+/* Arabic: words start next to their icon from the right too, and Back points back. */
+html.bd-forms[dir="rtl"] :is(.bd-file-row, .bd-print-box, .bd-print-menu button, .bd-tpl-card) { text-align: right; }
+html.bd-forms[dir="rtl"] .bd-file-rail > button[aria-label]:first-child svg { transform: scaleX(-1); }
