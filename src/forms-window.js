@@ -153,6 +153,14 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
           ui().add(window.BrightdeskFormsTemplates.build(window.BrightdeskFormsService, id));
           openTab('questions');
         },
+        own: window.brightdesk.templates && {
+          list: () => window.brightdesk.templates.list(),
+          import: () => window.brightdesk.templates.import(),
+          open: id => window.BrightdeskFormsOptions.fromWord(ui(), () => openTab('questions'), () => window.brightdesk.templates.open(id)),
+          preview: id => window.brightdesk.templates.preview(id),
+          remove: id => window.brightdesk.templates.remove(id),
+          findOnline: () => window.brightdesk.templates.findOnline()
+        },
         shape: '4 / 3',
         width: 220
       },
