@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "اس فونٹ کا پیش منظر دیکھنے اور اسے آف لائن استعمال کرنے کے لیے ڈاؤن لوڈ کریں۔ آپ اسے ڈاؤن لوڈ کیے بغیر آن لائن بھی استعمال کر سکتے ہیں، لیکن ہر بار لوڈ ہونے میں کچھ وقت لگتا ہے۔",
   "{name} is not on this computer. It is available from {name2}.": "{name} اس کمپیوٹر پر نہیں ہے۔ یہ {name2} سے دستیاب ہے۔",
   "The official font source could not be reached. Fonts already on this computer still work.": "سرکاری فونٹ ماخذ تک رسائی نہیں ہو سکی۔ اس کمپیوٹر پر پہلے سے موجود فونٹس اب بھی کام کرتے ہیں۔",
-  "System Fonts": "سسٹم فونٹس"
+  "System Fonts": "سسٹم فونٹس",
+  "Stays on this computer": "اسی کمپیوٹر پر رہتا ہے",
+  "Dictation language": "املا کی زبان"
 }

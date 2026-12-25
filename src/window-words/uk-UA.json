@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Завантажте цей шрифт, щоб переглянути його й використовувати офлайн. Можна також використовувати його онлайн без завантаження, але щоразу він завантажуватиметься деякий час.",
   "{name} is not on this computer. It is available from {name2}.": "Шрифту {name} немає на цьому комп'ютері. Його можна отримати в {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Не вдалося з'єднатися з офіційним джерелом шрифтів. Шрифти, які вже є на цьому комп'ютері, і далі працюють.",
-  "System Fonts": "Системні шрифти"
+  "System Fonts": "Системні шрифти",
+  "Stays on this computer": "Залишається на цьому комп’ютері",
+  "Dictation language": "Мова диктування"
 }

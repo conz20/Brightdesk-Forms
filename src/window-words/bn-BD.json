@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "প্রিভিউ দেখতে এবং অফলাইনে ব্যবহার করতে এই ফন্টটি ডাউনলোড করুন। ডাউনলোড না করে অনলাইনেও এটি ব্যবহার করতে পারেন, তবে প্রতিবার লোড হতে কিছুটা সময় লাগে।",
   "{name} is not on this computer. It is available from {name2}.": "{name} এই কম্পিউটারে নেই। এটি {name2} থেকে পাওয়া যায়।",
   "The official font source could not be reached. Fonts already on this computer still work.": "অফিশিয়াল ফন্ট উৎসে পৌঁছানো যায়নি। এই কম্পিউটারে আগে থেকে থাকা ফন্টগুলো এখনও কাজ করে।",
-  "System Fonts": "সিস্টেম ফন্ট"
+  "System Fonts": "সিস্টেম ফন্ট",
+  "Stays on this computer": "এই কম্পিউটারেই থাকে",
+  "Dictation language": "শ্রুতিলিখনের ভাষা"
 }

@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Stáhněte si toto písmo, abyste si ho mohli prohlédnout a používat offline. Můžete ho také používat online bez stažení, ale pokaždé se chvíli načítá.",
   "{name} is not on this computer. It is available from {name2}.": "Písmo {name} není v tomto počítači. Je k dispozici od {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Oficiální zdroj písem není dostupný. Písma, která už jsou v tomto počítači, fungují dál.",
-  "System Fonts": "Systémová písma"
+  "System Fonts": "Systémová písma",
+  "Stays on this computer": "Zůstává v tomto počítači",
+  "Dictation language": "Jazyk diktování"
 }

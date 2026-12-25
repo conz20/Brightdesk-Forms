@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "இந்த எழுத்துருவை முன்னோட்டமிடவும் ஆஃப்லைனில் பயன்படுத்தவும் பதிவிறக்கவும். பதிவிறக்காமல் ஆன்லைனிலும் பயன்படுத்தலாம், ஆனால் ஒவ்வொரு முறையும் ஏற்ற சிறிது நேரம் ஆகும்.",
   "{name} is not on this computer. It is available from {name2}.": "{name} இந்தக் கணினியில் இல்லை. இது {name2}-இலிருந்து கிடைக்கும்.",
   "The official font source could not be reached. Fonts already on this computer still work.": "அதிகாரப்பூர்வ எழுத்துரு மூலத்தை அணுக முடியவில்லை. இந்தக் கணினியில் ஏற்கெனவே உள்ள எழுத்துருக்கள் தொடர்ந்து செயல்படும்.",
-  "System Fonts": "கணினி எழுத்துருக்கள்"
+  "System Fonts": "கணினி எழுத்துருக்கள்",
+  "Stays on this computer": "இந்தக் கணினியிலேயே இருக்கும்",
+  "Dictation language": "சொல்வதை எழுதும் மொழி"
 }

@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Muat turun fon ini untuk pratonton dan gunakannya di luar talian. Anda juga boleh menggunakannya dalam talian tanpa memuat turun, tetapi ia mengambil sedikit masa untuk dimuatkan setiap kali.",
   "{name} is not on this computer. It is available from {name2}.": "{name} tiada pada komputer ini. Ia boleh didapati daripada {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Sumber fon rasmi tidak dapat dihubungi. Fon yang sudah ada pada komputer ini masih berfungsi.",
-  "System Fonts": "Fon Sistem"
+  "System Fonts": "Fon Sistem",
+  "Stays on this computer": "Kekal di komputer ini",
+  "Dictation language": "Bahasa imlak"
 }

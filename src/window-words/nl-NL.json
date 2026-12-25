@@ -622,5 +622,7 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Download dit lettertype om het te bekijken en offline te gebruiken. Je kunt het ook online gebruiken zonder te downloaden, maar dan duurt het elke keer even voordat het geladen is.",
   "{name} is not on this computer. It is available from {name2}.": "{name} staat niet op deze computer. Het is verkrijgbaar via {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "De officiële bron van lettertypen is niet bereikbaar. Lettertypen die al op deze computer staan, werken nog steeds.",
-  "System Fonts": "Systeemlettertypen"
+  "System Fonts": "Systeemlettertypen",
+  "Stays on this computer": "Blijft op deze computer",
+  "Dictation language": "Dicteertaal"
 }
