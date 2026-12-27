@@ -28,6 +28,7 @@ The Forms window, with its toolbar, menus, panes, pop-up windows and File area, 
 - Form names, questions, choices, hints and responses stay as you typed them, even a question called "Required" or a choice that says "Agree".
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
+- The template-import words (such as "Your templates" and "Import a template…") are now in all 33 translated languages. The 18 that lacked them use the same wording as Brightdesk Database.
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Forms shows in a small window, such as "Delete this response?". A name inside a message, such as a form, a language or an error from the computer, stays as it was written.
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside forms made from a template stay as they are.
