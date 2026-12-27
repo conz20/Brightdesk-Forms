@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "Шрифту {name} немає на цьому комп'ютері. Його можна отримати в {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Не вдалося з'єднатися з офіційним джерелом шрифтів. Шрифти, які вже є на цьому комп'ютері, і далі працюють.",
   "System Fonts": "Системні шрифти",
-  "Stays on this computer": "Залишається на цьому комп’ютері",
-  "Dictation language": "Мова диктування",
   "Your templates": "Ваші шаблони",
   "Import a template…": "Імпортувати шаблон…",
   "Find templates online": "Знайти шаблони в інтернеті",
@@ -641,5 +639,7 @@
   "Remove from your templates": "Вилучити з ваших шаблонів",
   "Your templates are kept on this device and work without the internet.": "Ваші шаблони зберігаються на цьому пристрої та працюють без інтернету.",
   "Your template": "Ваш шаблон",
-  "Remove this template? The file you downloaded is not changed.": "Вилучити цей шаблон? Завантажений файл не зміниться."
+  "Remove this template? The file you downloaded is not changed.": "Вилучити цей шаблон? Завантажений файл не зміниться.",
+  "Stays on this computer": "Залишається на цьому комп’ютері",
+  "Dictation language": "Мова диктування"
 }

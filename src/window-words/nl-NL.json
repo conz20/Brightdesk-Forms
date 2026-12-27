@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} staat niet op deze computer. Het is verkrijgbaar via {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "De officiële bron van lettertypen is niet bereikbaar. Lettertypen die al op deze computer staan, werken nog steeds.",
   "System Fonts": "Systeemlettertypen",
-  "Stays on this computer": "Blijft op deze computer",
-  "Dictation language": "Dicteertaal",
   "Your templates": "Je sjablonen",
   "Import a template…": "Een sjabloon importeren…",
   "Find templates online": "Online sjablonen zoeken",
@@ -641,5 +639,7 @@
   "Remove from your templates": "Verwijderen uit je sjablonen",
   "Your templates are kept on this device and work without the internet.": "Je sjablonen worden op dit apparaat bewaard en werken zonder internet.",
   "Your template": "Je sjabloon",
-  "Remove this template? The file you downloaded is not changed.": "Dit sjabloon verwijderen? Het bestand dat je hebt gedownload, wordt niet gewijzigd."
+  "Remove this template? The file you downloaded is not changed.": "Dit sjabloon verwijderen? Het bestand dat je hebt gedownload, wordt niet gewijzigd.",
+  "Stays on this computer": "Blijft op deze computer",
+  "Dictation language": "Dicteertaal"
 }

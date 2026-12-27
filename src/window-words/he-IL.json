@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} לא נמצא במחשב זה. הוא זמין מ-{name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "לא ניתן היה להגיע למקור הגופנים הרשמי. גופנים שכבר נמצאים במחשב זה עדיין פועלים.",
   "System Fonts": "גופני מערכת",
-  "Stays on this computer": "נשאר במחשב הזה",
-  "Dictation language": "שפת ההכתבה",
   "Your templates": "התבניות שלך",
   "Import a template…": "ייבוא תבנית…",
   "Find templates online": "חיפוש תבניות באינטרנט",
@@ -641,5 +639,7 @@
   "Remove from your templates": "הסר מהתבניות שלך",
   "Your templates are kept on this device and work without the internet.": "התבניות שלך נשמרות במכשיר זה ופועלות ללא אינטרנט.",
   "Your template": "התבנית שלך",
-  "Remove this template? The file you downloaded is not changed.": "להסיר את התבנית הזו? הקובץ שהורדתם לא ישתנה."
+  "Remove this template? The file you downloaded is not changed.": "להסיר את התבנית הזו? הקובץ שהורדתם לא ישתנה.",
+  "Stays on this computer": "נשאר במחשב הזה",
+  "Dictation language": "שפת ההכתבה"
 }

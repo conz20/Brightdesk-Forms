@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} এই কম্পিউটারে নেই। এটি {name2} থেকে পাওয়া যায়।",
   "The official font source could not be reached. Fonts already on this computer still work.": "অফিশিয়াল ফন্ট উৎসে পৌঁছানো যায়নি। এই কম্পিউটারে আগে থেকে থাকা ফন্টগুলো এখনও কাজ করে।",
   "System Fonts": "সিস্টেম ফন্ট",
-  "Stays on this computer": "এই কম্পিউটারেই থাকে",
-  "Dictation language": "শ্রুতিলিখনের ভাষা",
   "Your templates": "আপনার টেমপ্লেটসমূহ",
   "Import a template…": "একটি টেমপ্লেট ইমপোর্ট করুন…",
   "Find templates online": "অনলাইনে টেমপ্লেট খুঁজুন",
@@ -641,5 +639,7 @@
   "Remove from your templates": "আপনার টেমপ্লেট থেকে সরান",
   "Your templates are kept on this device and work without the internet.": "আপনার টেমপ্লেটগুলো এই ডিভাইসে রাখা হয় এবং ইন্টারনেট ছাড়াই কাজ করে।",
   "Your template": "আপনার টেমপ্লেট",
-  "Remove this template? The file you downloaded is not changed.": "এই টেমপ্লেটটি সরাবেন? আপনার ডাউনলোড করা ফাইলটি বদলাবে না।"
+  "Remove this template? The file you downloaded is not changed.": "এই টেমপ্লেটটি সরাবেন? আপনার ডাউনলোড করা ফাইলটি বদলাবে না।",
+  "Stays on this computer": "এই কম্পিউটারেই থাকে",
+  "Dictation language": "শ্রুতিলিখনের ভাষা"
 }

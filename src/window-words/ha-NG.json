@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} ba ya a wannan kwamfuta. Ana samunsa daga {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Ba a iya isa ga tushen font na hukuma ba. Font da ke wannan kwamfuta suna aiki har yanzu.",
   "System Fonts": "Font na tsarin",
-  "Stays on this computer": "Yana zama a kan wannan kwamfuta",
-  "Dictation language": "Harshen shifta",
   "Your templates": "Samfuranku",
   "Import a template…": "Shigo da samfuri…",
   "Find templates online": "Nemo samfura a intanet",
@@ -641,5 +639,7 @@
   "Remove from your templates": "Cire daga samfuranku",
   "Your templates are kept on this device and work without the internet.": "Ana ajiye samfuranku a wannan na'ura kuma suna aiki ba tare da intanet ba.",
   "Your template": "Samfurinku",
-  "Remove this template? The file you downloaded is not changed.": "A cire wannan samfuri? Fayil ɗin da kuka sauke ba zai canza ba."
+  "Remove this template? The file you downloaded is not changed.": "A cire wannan samfuri? Fayil ɗin da kuka sauke ba zai canza ba.",
+  "Stays on this computer": "Yana zama a kan wannan kwamfuta",
+  "Dictation language": "Harshen shifta"
 }

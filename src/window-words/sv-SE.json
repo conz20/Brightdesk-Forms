@@ -623,8 +623,6 @@
   "{name} is not on this computer. It is available from {name2}.": "{name} finns inte på den här datorn. Det kan hämtas från {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Det gick inte att nå den officiella teckensnittskällan. Teckensnitt som redan finns på den här datorn fungerar fortfarande.",
   "System Fonts": "Systemteckensnitt",
-  "Stays on this computer": "Stannar på den här datorn",
-  "Dictation language": "Dikteringsspråk",
   "Your templates": "Dina mallar",
   "Import a template…": "Importera en mall…",
   "Find templates online": "Hitta mallar online",
@@ -641,5 +639,7 @@
   "Remove from your templates": "Ta bort från dina mallar",
   "Your templates are kept on this device and work without the internet.": "Dina mallar sparas på den här enheten och fungerar utan internet.",
   "Your template": "Din mall",
-  "Remove this template? The file you downloaded is not changed.": "Vill du ta bort den här mallen? Filen du laddade ned ändras inte."
+  "Remove this template? The file you downloaded is not changed.": "Vill du ta bort den här mallen? Filen du laddade ned ändras inte.",
+  "Stays on this computer": "Stannar på den här datorn",
+  "Dictation language": "Dikteringsspråk"
 }
