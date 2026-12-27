@@ -483,6 +483,8 @@
   "Category": "Kategorie",
   "Save a PDF, then open your email program so you can attach it": "Ein PDF speichern und dann Ihr E-Mail-Programm öffnen, um es anzuhängen",
   "Stop dictating": "Diktat beenden",
+  "Stays on this computer": "Bleibt auf diesem Computer",
+  "Dictation language": "Diktiersprache",
   "Save PDF": "PDF speichern",
   "Copies:": "Exemplare:",
   "Makes a file you can keep or send": "Datei zum Behalten oder Senden",
@@ -648,7 +650,5 @@
   "Remove from your templates": "Aus Ihren Vorlagen entfernen",
   "Your templates are kept on this device and work without the internet.": "Ihre Vorlagen bleiben auf diesem Gerät und funktionieren ohne Internet.",
   "Your template": "Ihre Vorlage",
-  "Remove this template? The file you downloaded is not changed.": "Diese Vorlage entfernen? Die heruntergeladene Datei bleibt unverändert.",
-  "Stays on this computer": "Bleibt auf diesem Computer",
-  "Dictation language": "Diktiersprache"
+  "Remove this template? The file you downloaded is not changed.": "Diese Vorlage entfernen? Die heruntergeladene Datei bleibt unverändert."
 }

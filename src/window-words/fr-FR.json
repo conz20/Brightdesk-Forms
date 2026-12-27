@@ -483,6 +483,8 @@
   "Category": "Catégorie",
   "Save a PDF, then open your email program so you can attach it": "Enregistrer un PDF, puis ouvrir votre messagerie pour le joindre",
   "Stop dictating": "Arrêter la dictée",
+  "Stays on this computer": "Reste sur cet ordinateur",
+  "Dictation language": "Langue de la dictée",
   "Save PDF": "Enregistrer le PDF",
   "Copies:": "Copies :",
   "Makes a file you can keep or send": "Un fichier à garder ou envoyer",
@@ -648,7 +650,5 @@
   "Remove from your templates": "Retirer de vos modèles",
   "Your templates are kept on this device and work without the internet.": "Vos modèles restent sur cet appareil et fonctionnent sans internet.",
   "Your template": "Votre modèle",
-  "Remove this template? The file you downloaded is not changed.": "Retirer ce modèle ? Le fichier que vous avez téléchargé n’est pas modifié.",
-  "Stays on this computer": "Reste sur cet ordinateur",
-  "Dictation language": "Langue de la dictée"
+  "Remove this template? The file you downloaded is not changed.": "Retirer ce modèle ? Le fichier que vous avez téléchargé n’est pas modifié."
 }

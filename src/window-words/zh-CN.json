@@ -483,6 +483,8 @@
   "Category": "类别",
   "Save a PDF, then open your email program so you can attach it": "保存为 PDF，然后打开你的电子邮件程序以便附加",
   "Stop dictating": "停止听写",
+  "Stays on this computer": "仅保留在此计算机上",
+  "Dictation language": "听写语言",
   "Save PDF": "保存 PDF",
   "Copies:": "份数：",
   "Makes a file you can keep or send": "生成可以保留或发送的文件",
@@ -648,7 +650,5 @@
   "Remove from your templates": "从你的模板中移除",
   "Your templates are kept on this device and work without the internet.": "你的模板保存在这台设备上，无需联网即可使用。",
   "Your template": "你的模板",
-  "Remove this template? The file you downloaded is not changed.": "要移除此模板吗？你下载的文件不会改变。",
-  "Stays on this computer": "仅保留在此计算机上",
-  "Dictation language": "听写语言"
+  "Remove this template? The file you downloaded is not changed.": "要移除此模板吗？你下载的文件不会改变。"
 }

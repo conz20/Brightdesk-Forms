@@ -483,6 +483,8 @@
   "Category": "Kategori",
   "Save a PDF, then open your email program so you can attach it": "Bir PDF kaydedin, sonra eklemek için e-posta programınızı açın",
   "Stop dictating": "Dikteyi durdur",
+  "Stays on this computer": "Bu bilgisayarda kalır",
+  "Dictation language": "Dikte dili",
   "Save PDF": "PDF'yi kaydet",
   "Copies:": "Kopya sayısı:",
   "Makes a file you can keep or send": "Saklanacak/gönderilecek dosya",
@@ -648,7 +650,5 @@
   "Remove from your templates": "Şablonlarınızdan kaldır",
   "Your templates are kept on this device and work without the internet.": "Şablonlarınız bu cihazda saklanır ve internet olmadan çalışır.",
   "Your template": "Şablonunuz",
-  "Remove this template? The file you downloaded is not changed.": "Bu şablon kaldırılsın mı? İndirdiğiniz dosya değişmez.",
-  "Stays on this computer": "Bu bilgisayarda kalır",
-  "Dictation language": "Dikte dili"
+  "Remove this template? The file you downloaded is not changed.": "Bu şablon kaldırılsın mı? İndirdiğiniz dosya değişmez."
 }
