@@ -35,7 +35,7 @@ The Forms window, with its toolbar, menus, panes, pop-up windows and File area, 
 - **Still in English:** the questions and choices of the ready-made forms, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
 
-The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
+The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing, and when a word is in a file twice.
 
 Brightdesk Forms is connected to [Brightdesk-Localization](https://github.com/conz20/Brightdesk-Localization), which holds the wording of every Brightdesk product. New words added here reach it each day by themselves. Corrections from translators come back with `npm run words:update`, which changes only `src/window-words/`; run `npm test` afterwards and open a pull request. This is a developer step: the installed product already contains its words and needs no internet for them.
 
