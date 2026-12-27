@@ -622,5 +622,22 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "প্রিভিউ দেখতে এবং অফলাইনে ব্যবহার করতে এই ফন্টটি ডাউনলোড করুন। ডাউনলোড না করে অনলাইনেও এটি ব্যবহার করতে পারেন, তবে প্রতিবার লোড হতে কিছুটা সময় লাগে।",
   "{name} is not on this computer. It is available from {name2}.": "{name} এই কম্পিউটারে নেই। এটি {name2} থেকে পাওয়া যায়।",
   "The official font source could not be reached. Fonts already on this computer still work.": "অফিশিয়াল ফন্ট উৎসে পৌঁছানো যায়নি। এই কম্পিউটারে আগে থেকে থাকা ফন্টগুলো এখনও কাজ করে।",
-  "System Fonts": "সিস্টেম ফন্ট"
+  "System Fonts": "সিস্টেম ফন্ট",
+  "Your templates": "আপনার টেমপ্লেট",
+  "Import a template…": "টেমপ্লেট আমদানি করুন…",
+  "Find templates online": "অনলাইনে টেমপ্লেট খুঁজুন",
+  "Opens template websites in your web browser. Download one there, then import it here.": "আপনার ওয়েব ব্রাউজারে টেমপ্লেটের ওয়েবসাইট খোলে। সেখান থেকে একটি ডাউনলোড করে এখানে আমদানি করুন।",
+  "Templates you import appear here. They are kept on this device and work without the internet.": "আপনার আমদানি করা টেমপ্লেট এখানে দেখা যাবে। সেগুলো এই ডিভাইসে থাকে এবং ইন্টারনেট ছাড়াই কাজ করে।",
+  "Template imported": "টেমপ্লেট আমদানি হয়েছে",
+  "This file was not imported.": "এই ফাইলটি আমদানি হয়নি।",
+  "Getting the preview ready…": "প্রিভিউ তৈরি হচ্ছে…",
+  "Imported from {file}": "{file} থেকে আমদানি করা",
+  "Checked for safety when it was imported, including by {scanner}.": "আমদানির সময় নিরাপত্তা পরীক্ষা করা হয়েছে, {scanner} দিয়েও।",
+  "Checked for safety when it was imported. No virus scanner on this computer could check it as well.": "আমদানির সময় নিরাপত্তা পরীক্ষা করা হয়েছে। এই কম্পিউটারের কোনো ভাইরাস স্ক্যানার এটি বাড়তি পরীক্ষা করতে পারেনি।",
+  "What Brightdesk changed": "Brightdesk যা বদলেছে",
+  "What may look different": "যা আলাদা দেখাতে পারে",
+  "Remove from your templates": "আপনার টেমপ্লেট থেকে সরান",
+  "Your templates are kept on this device and work without the internet.": "আপনার টেমপ্লেটগুলো এই ডিভাইসে থাকে এবং ইন্টারনেট ছাড়াই কাজ করে।",
+  "Your template": "আপনার নিজের টেমপ্লেট",
+  "Remove this template? The file you downloaded is not changed.": "এই টেমপ্লেটটি সরাবেন? আপনার ডাউনলোড করা ফাইলটি বদলাবে না।"
 }

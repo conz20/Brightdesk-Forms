@@ -622,5 +622,22 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "اس فونٹ کا پیش منظر دیکھنے اور اسے آف لائن استعمال کرنے کے لیے ڈاؤن لوڈ کریں۔ آپ اسے ڈاؤن لوڈ کیے بغیر آن لائن بھی استعمال کر سکتے ہیں، لیکن ہر بار لوڈ ہونے میں کچھ وقت لگتا ہے۔",
   "{name} is not on this computer. It is available from {name2}.": "{name} اس کمپیوٹر پر نہیں ہے۔ یہ {name2} سے دستیاب ہے۔",
   "The official font source could not be reached. Fonts already on this computer still work.": "سرکاری فونٹ ماخذ تک رسائی نہیں ہو سکی۔ اس کمپیوٹر پر پہلے سے موجود فونٹس اب بھی کام کرتے ہیں۔",
-  "System Fonts": "سسٹم فونٹس"
+  "System Fonts": "سسٹم فونٹس",
+  "Your templates": "آپ کے سانچے",
+  "Import a template…": "سانچہ درآمد کریں…",
+  "Find templates online": "آن لائن سانچے تلاش کریں",
+  "Opens template websites in your web browser. Download one there, then import it here.": "آپ کے ویب براؤزر میں سانچوں کی ویب سائٹس کھولتا ہے۔ وہاں سے ایک ڈاؤن لوڈ کریں، پھر اسے یہاں درآمد کریں۔",
+  "Templates you import appear here. They are kept on this device and work without the internet.": "آپ کے درآمد کردہ سانچے یہاں نظر آتے ہیں۔ وہ اس ڈیوائس پر رہتے ہیں اور انٹرنیٹ کے بغیر کام کرتے ہیں۔",
+  "Template imported": "سانچہ درآمد ہو گیا",
+  "This file was not imported.": "یہ فائل درآمد نہیں ہوئی۔",
+  "Getting the preview ready…": "پیش منظر تیار ہو رہا ہے…",
+  "Imported from {file}": "{file} سے درآمد شدہ",
+  "Checked for safety when it was imported, including by {scanner}.": "درآمد کے وقت حفاظت کی جانچ کی گئی، {scanner} سے بھی۔",
+  "Checked for safety when it was imported. No virus scanner on this computer could check it as well.": "درآمد کے وقت حفاظت کی جانچ کی گئی۔ اس کمپیوٹر پر کوئی وائرس اسکینر اس کی مزید جانچ نہ کر سکا۔",
+  "What Brightdesk changed": "Brightdesk نے کیا بدلا",
+  "What may look different": "کیا مختلف نظر آ سکتا ہے",
+  "Remove from your templates": "اپنے سانچوں سے ہٹائیں",
+  "Your templates are kept on this device and work without the internet.": "آپ کے سانچے اس ڈیوائس پر رہتے ہیں اور انٹرنیٹ کے بغیر کام کرتے ہیں۔",
+  "Your template": "آپ کا سانچہ",
+  "Remove this template? The file you downloaded is not changed.": "یہ سانچہ ہٹائیں؟ آپ کی ڈاؤن لوڈ کردہ فائل نہیں بدلے گی۔"
 }
