@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "اس فونٹ کا پیش منظر دیکھنے اور اسے آف لائن استعمال کرنے کے لیے ڈاؤن لوڈ کریں۔ آپ اسے ڈاؤن لوڈ کیے بغیر آن لائن بھی استعمال کر سکتے ہیں، لیکن ہر بار لوڈ ہونے میں کچھ وقت لگتا ہے۔",
   "{name} is not on this computer. It is available from {name2}.": "{name} اس کمپیوٹر پر نہیں ہے۔ یہ {name2} سے دستیاب ہے۔",
   "The official font source could not be reached. Fonts already on this computer still work.": "سرکاری فونٹ ماخذ تک رسائی نہیں ہو سکی۔ اس کمپیوٹر پر پہلے سے موجود فونٹس اب بھی کام کرتے ہیں۔",
-  "System Fonts": "سسٹم فونٹس"
+  "System Fonts": "سسٹم فونٹس",
+  "Typing font": "ٹائپنگ فونٹ",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "نئی تحریر کا فونٹ جو آپ ٹائپ کرتے ہیں۔ اس کمپیوٹر پر پہلے سے موجود فونٹ دکھائے جاتے ہیں۔ دوسرے مفت فونٹ منتخب کرنے پر فونٹ کی فہرست سے ڈاؤن لوڈ کیے جا سکتے ہیں۔",
+  "Brightdesk’s usual font": "Brightdesk کا معمول کا فونٹ",
+  "Use this computer’s language": "اس کمپیوٹر کی زبان استعمال کریں",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "مینو، ہجے، املا اور ٹائپنگ فونٹ اس کمپیوٹر کی زبان اور علاقے کے مطابق طے ہوتے ہیں۔ اگر آپ ان میں سے کوئی بدلیں تو آپ کا انتخاب برقرار رہتا ہے۔",
+  "Menus are shown in English because there is no translation for {name} yet.": "مینو انگریزی میں دکھائے جا رہے ہیں کیونکہ {name} کا ترجمہ ابھی موجود نہیں ہے۔",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "{name} میں املا ابھی آف لائن دستیاب نہیں ہے۔ املا اب بھی انگریزی لکھتا ہے۔",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔"
 }

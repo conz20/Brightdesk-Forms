@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "இந்த எழுத்துருவை முன்னோட்டமிடவும் ஆஃப்லைனில் பயன்படுத்தவும் பதிவிறக்கவும். பதிவிறக்காமல் ஆன்லைனிலும் பயன்படுத்தலாம், ஆனால் ஒவ்வொரு முறையும் ஏற்ற சிறிது நேரம் ஆகும்.",
   "{name} is not on this computer. It is available from {name2}.": "{name} இந்தக் கணினியில் இல்லை. இது {name2}-இலிருந்து கிடைக்கும்.",
   "The official font source could not be reached. Fonts already on this computer still work.": "அதிகாரப்பூர்வ எழுத்துரு மூலத்தை அணுக முடியவில்லை. இந்தக் கணினியில் ஏற்கெனவே உள்ள எழுத்துருக்கள் தொடர்ந்து செயல்படும்.",
-  "System Fonts": "கணினி எழுத்துருக்கள்"
+  "System Fonts": "கணினி எழுத்துருக்கள்",
+  "Typing font": "தட்டச்சு எழுத்துரு",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "நீங்கள் தட்டச்சு செய்யும் புதிய உரைக்கான எழுத்துரு. இந்தக் கணினியில் ஏற்கெனவே உள்ள எழுத்துருக்கள் பட்டியலிடப்படும். மற்ற இலவச எழுத்துருக்களைத் தேர்ந்தெடுக்கும்போது எழுத்துருப் பட்டியலிலிருந்து பதிவிறக்கலாம்.",
+  "Brightdesk’s usual font": "Brightdesk-இன் வழக்கமான எழுத்துரு",
+  "Use this computer’s language": "இந்தக் கணினியின் மொழியைப் பயன்படுத்து",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "பட்டிகள், எழுத்துப்பிழைச் சரிபார்ப்பு, குரல் தட்டச்சு, தட்டச்சு எழுத்துரு ஆகியவை இந்தக் கணினியின் மொழி மற்றும் பகுதிக்கு ஏற்ப அமைக்கப்படும். இவற்றில் எதையாவது மாற்றினால் உங்கள் தேர்வு வைக்கப்படும்.",
+  "Menus are shown in English because there is no translation for {name} yet.": "{name} மொழிபெயர்ப்பு இன்னும் இல்லாததால் பட்டிகள் ஆங்கிலத்தில் காட்டப்படுகின்றன.",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "{name} மொழியில் குரல் தட்டச்சு இன்னும் இணையமின்றிக் கிடைக்கவில்லை. குரல் தட்டச்சு இன்னும் ஆங்கிலத்தில் எழுதுகிறது.",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} மொழிக்கான இலவச எழுத்துருக்கள் எழுத்துருப் பட்டியலில் உள்ளன, எடுத்துக்காட்டாக {name2}. நீங்கள் தேர்ந்தெடுத்தால் மட்டுமே எழுத்துரு பதிவிறக்கப்படும்."
 }

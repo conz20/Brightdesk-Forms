@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Ladda ned det här teckensnittet för att förhandsgranska det och använda det offline. Du kan också använda det online utan att ladda ned det, men då tar det en stund att läsa in varje gång.",
   "{name} is not on this computer. It is available from {name2}.": "{name} finns inte på den här datorn. Det kan hämtas från {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "Det gick inte att nå den officiella teckensnittskällan. Teckensnitt som redan finns på den här datorn fungerar fortfarande.",
-  "System Fonts": "Systemteckensnitt"
+  "System Fonts": "Systemteckensnitt",
+  "Typing font": "Teckensnitt för skrivning",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "Teckensnittet för ny text som du skriver. Teckensnitt som redan finns på den här datorn visas. Andra kostnadsfria teckensnitt kan laddas ned från teckensnittslistan när du väljer dem.",
+  "Brightdesk’s usual font": "Brightdesks vanliga teckensnitt",
+  "Use this computer’s language": "Använd den här datorns språk",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menyer, stavning, diktering och teckensnittet för skrivning ställs in efter den här datorns språk och region. Om du ändrar något av dem behålls ditt val.",
+  "Menus are shown in English because there is no translation for {name} yet.": "Menyerna visas på engelska eftersom det ännu inte finns någon översättning till {name}.",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "Diktering på {name} är ännu inte tillgänglig offline. Dikteringen skriver fortfarande engelska.",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostnadsfria teckensnitt för {name} finns i teckensnittslistan, till exempel {name2}. Ett teckensnitt laddas bara ned när du väljer det."
 }

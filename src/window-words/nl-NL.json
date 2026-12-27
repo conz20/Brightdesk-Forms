@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Download dit lettertype om het te bekijken en offline te gebruiken. Je kunt het ook online gebruiken zonder te downloaden, maar dan duurt het elke keer even voordat het geladen is.",
   "{name} is not on this computer. It is available from {name2}.": "{name} staat niet op deze computer. Het is verkrijgbaar via {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "De officiële bron van lettertypen is niet bereikbaar. Lettertypen die al op deze computer staan, werken nog steeds.",
-  "System Fonts": "Systeemlettertypen"
+  "System Fonts": "Systeemlettertypen",
+  "Typing font": "Lettertype voor typen",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "Het lettertype voor nieuwe tekst die je typt. Lettertypen die al op deze computer staan, worden getoond. Andere gratis lettertypen kun je downloaden uit de lettertypenlijst wanneer je ze kiest.",
+  "Brightdesk’s usual font": "Gebruikelijk lettertype van Brightdesk",
+  "Use this computer’s language": "De taal van deze computer gebruiken",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menu’s, spelling, dicteren en het lettertype voor typen worden ingesteld op de taal en regio van deze computer. Als je er een wijzigt, blijft je keuze bewaard.",
+  "Menus are shown in English because there is no translation for {name} yet.": "De menu’s staan in het Engels omdat er nog geen vertaling voor {name} is.",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "Dicteren in het {name} is nog niet offline beschikbaar. Dicteren typt nog steeds Engels.",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis lettertypen voor {name} staan in de lettertypenlijst, bijvoorbeeld {name2}. Een lettertype wordt alleen gedownload als je het kiest."
 }

@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "ቅድመ-ዕይታውን ለማየት እና ከመስመር ውጭ ለመጠቀም ይህን ቅርጸ ቁምፊ ያውርዱ። ሳያወርዱትም በመስመር ላይ መጠቀም ይችላሉ፤ ነገር ግን በእያንዳንዱ ጊዜ ለመጫን ትንሽ ጊዜ ይወስዳል።",
   "{name} is not on this computer. It is available from {name2}.": "{name} በዚህ ኮምፒውተር ላይ የለም። ከ{name2} ይገኛል።",
   "The official font source could not be reached. Fonts already on this computer still work.": "ኦፊሴላዊው የቅርጸ ቁምፊ ምንጭ ሊደረስበት አልቻለም። በዚህ ኮምፒውተር ላይ ያሉ ቅርጸ ቁምፊዎች አሁንም ይሰራሉ።",
-  "System Fonts": "የሥርዓት ቅርጸ ቁምፊዎች"
+  "System Fonts": "የሥርዓት ቅርጸ ቁምፊዎች",
+  "Typing font": "የመተየቢያ ፊደል",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "ለሚተይቡት አዲስ ጽሑፍ የሚውል ፊደል። በዚህ ኮምፒውተር ላይ ያሉ ፊደላት ተዘርዝረዋል። ሌሎች ነፃ ፊደላትን ሲመርጧቸው ከፊደል ዝርዝሩ ማውረድ ይቻላል።",
+  "Brightdesk’s usual font": "የBrightdesk የተለመደ ፊደል",
+  "Use this computer’s language": "የዚህን ኮምፒውተር ቋንቋ ተጠቀም",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "ምናሌዎች፣ ፊደል ማረሚያ፣ በድምጽ መጻፍ እና የመተየቢያ ፊደል ከዚህ ኮምፒውተር ቋንቋ እና ክልል ይዘጋጃሉ። አንዱን ከቀየሩ ምርጫዎ ይቀመጣል።",
+  "Menus are shown in English because there is no translation for {name} yet.": "ለ{name} ገና ትርጉም ስለሌለ ምናሌዎች በእንግሊዝኛ ይታያሉ።",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "በ{name} በድምጽ መጻፍ ገና ከመስመር ውጭ አይገኝም። በድምጽ መጻፍ አሁንም እንግሊዝኛ ይጽፋል።",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ለ{name} ነፃ ፊደላት በፊደል ዝርዝሩ ውስጥ አሉ፤ ለምሳሌ {name2}። ፊደል የሚወርደው ሲመርጡት ብቻ ነው።"
 }

@@ -622,5 +622,13 @@
   "Download this font to preview it and use it offline. You can also use it online without downloading it, but it takes a moment to load each time.": "Gba fọ́ǹtì yìí sílẹ̀ láti wò ó ṣáájú kí o sì lò ó láìsí íńtánẹ́ẹ̀tì. O tún lè lò ó lórí íńtánẹ́ẹ̀tì láìgbà á sílẹ̀, ṣùgbọ́n ó máa ń gba ìṣẹ́jú díẹ̀ láti ṣí ní ìgbà kọ̀ọ̀kan.",
   "{name} is not on this computer. It is available from {name2}.": "{name} kò sí lórí kọ̀mpútà yìí. Ó wà láti ọ̀dọ̀ {name2}.",
   "The official font source could not be reached. Fonts already on this computer still work.": "A kò lè dé orísun fọ́ǹtì ìjọba. Àwọn fọ́ǹtì tí ó ti wà lórí kọ̀mpútà yìí ṣì ń ṣiṣẹ́.",
-  "System Fonts": "Àwọn fọ́ǹtì ètò"
+  "System Fonts": "Àwọn fọ́ǹtì ètò",
+  "Typing font": "Fọ́ǹtì títẹ̀",
+  "The font for new text you type. Fonts already on this computer are listed. Other free fonts can be downloaded from the font list when you choose them.": "Fọ́ǹtì fún ọ̀rọ̀ tuntun tí o tẹ̀. A ṣe àkójọ àwọn fọ́ǹtì tí ó ti wà lórí kọ̀ǹpútà yìí. A lè ṣe ìgbàsílẹ̀ àwọn fọ́ǹtì ọ̀fẹ́ mìíràn láti inú àkójọ fọ́ǹtì nígbà tí o bá yàn wọ́n.",
+  "Brightdesk’s usual font": "Fọ́ǹtì Brightdesk tó wọ́pọ̀",
+  "Use this computer’s language": "Lo èdè kọ̀ǹpútà yìí",
+  "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "A ṣètò àwọn àkójọ àṣàyàn, àyẹ̀wò sípẹ́lì, kíkọ pẹ̀lú ohùn àti fọ́ǹtì títẹ̀ láti èdè àti agbègbè kọ̀ǹpútà yìí. Bí o bá yí èyíkéyìí padà, a ó pa àṣàyàn rẹ mọ́.",
+  "Menus are shown in English because there is no translation for {name} yet.": "Àwọn àkójọ àṣàyàn wà ní Gẹ̀ẹ́sì nítorí kò tíì sí ìtumọ̀ fún {name}.",
+  "Dictation in {name} is not available offline yet. Dictation still types English.": "Kíkọ pẹ̀lú ohùn ní {name} kò tíì wà láìsí íntánẹ́ẹ̀tì. Kíkọ pẹ̀lú ohùn ṣì ń kọ Gẹ̀ẹ́sì.",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Àwọn fọ́ǹtì ọ̀fẹ́ fún {name} wà nínú àkójọ fọ́ǹtì, fún àpẹẹrẹ {name2}. A máa ń ṣe ìgbàsílẹ̀ fọ́ǹtì nígbà tí o bá yàn án nìkan."
 }
