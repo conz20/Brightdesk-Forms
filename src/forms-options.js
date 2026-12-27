@@ -174,10 +174,11 @@ window.BrightdeskFormsOptions = (() => {
   }
 
   /* ---------- a form from a Word file ---------- */
-  async function fromWord(ui, done) {
+  // `load` gives the file: the one chosen, or an imported template.
+  async function fromWord(ui, done, load = () => window.brightdesk.openFile()) {
     let made = null;
     try {
-      const file = await window.brightdesk.openFile();
+      const file = await load();
       if (!file) return;
       if (file.kind !== 'pages' || typeof file.html !== 'string') throw new Error('Choose a Word file (.docx).');
       made = window.BrightdeskFormsWord.read(file.html);

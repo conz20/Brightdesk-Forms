@@ -87,9 +87,7 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
     return make('p', { text: question.options.map(option => `${mark}  ${option}`).join('\n') });
   }
 
-  function printed() {
-    const form = ui().current();
-    if (!form) return [make('h1', { text: 'Forms' })];
+  function blankForm(form) {
     const page = [make('h1', { text: form.title }), make('p', { text: form.description || '' })];
     for (const question of form.questions) {
       const number = question.type === 'section' ? '' : `${window.BrightdeskFormsService.numberOf(form, question.id)}. `;
@@ -130,6 +128,18 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
       attributes: true,
       attributeFilter: ['class']
     });
+    const service = window.BrightdeskFormsService;
+    const printing = window.BrightdeskFormsPrint.create({
+      make,
+      printTable: frame.printTable,
+      current: () => ui().current(),
+      blank: blankForm,
+      asked: service.asked,
+      answerText: service.answerText,
+      table: window.BrightdeskFormsResults.table,
+      markOf: service.markOf,
+      isOnResponses: () => tab === 'responses'
+    });
     frame.start({
       id: 'forms',
       layout: 'bar',
@@ -142,6 +152,14 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
         open: id => {
           ui().add(window.BrightdeskFormsTemplates.build(window.BrightdeskFormsService, id));
           openTab('questions');
+        },
+        own: window.brightdesk.templates && {
+          list: () => window.brightdesk.templates.list(),
+          import: () => window.brightdesk.templates.import(),
+          open: id => window.BrightdeskFormsOptions.fromWord(ui(), () => openTab('questions'), () => window.brightdesk.templates.open(id)),
+          preview: id => window.brightdesk.templates.preview(id),
+          remove: id => window.brightdesk.templates.remove(id),
+          findOnline: () => window.brightdesk.templates.findOnline()
         },
         shape: '4 / 3',
         width: 220
@@ -167,7 +185,9 @@ html.bd-forms .forms-summary small { color: var(--bd-ink2); font-size: 12.5px; }
           .filter(Boolean)
           .join('\n\n');
       },
-      printed,
+      scopes: printing.scopes,
+      chooseScope: printing.choose,
+      printed: printing.printed,
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
       openTab: () => {},
