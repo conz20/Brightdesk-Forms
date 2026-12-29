@@ -222,6 +222,10 @@ The Electron main process validates the configured product ID against the shared
 `npm test` uses Node.js 24's built-in automatic test discovery (`node --test`). It runs discovered test files under `tests/`, including newly added regression tests, without maintaining a manually curated file list. Platform-specific installer acceptance must still be run on the relevant native operating system; a macOS test run does not verify Windows or Linux installer behaviour.
 
 
+### Product folder tests and build output
+
+`npm run repositories:prepare` and its tests copy the repository into product folders. They leave out `rust/target` and the built `native/*.node`, which git never keeps. After `npm run rust:check` the Rust build folder is about 270 MB, and copying it ten times made the tests run past the 15-minute CI limit on 28 December 2026. The Pages check now prepares only the Pages folder (`appIds: ['pages']`).
+
 ## Local image preview fallbacks
 
 App Centre preview cards now use a shared Brightdesk placeholder when a local preview image cannot be loaded. The browser component, stylesheet and eight original SVG placeholder files are bundled locally under `src/vendor/brightdesk-design-system/`; they do not use a CDN, remote image service or runtime network request. The `UPSTREAM.json` file records the exact Design System source commit and file hashes. The fallback is for unavailable preview media and is not a verified product screenshot.
@@ -278,7 +282,7 @@ The test runs Forms from source.
 - OF-005: with Forms' own write to local storage stopped on purpose, the product says it could not save, the stored forms stay exactly the last good ones, the change stays on screen, and the next save stores everything. After a sudden stop and a restart, both forms, their responses and the attached file are still there. The CSV writer's own interruption is reached only through the Save window, so here it is covered by `tests/response-export.test.js` from the source;
 - OF-007 and OF-008: an optional font download and the update check fail cleanly offline while the form description still saves; after reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Forms offers no online language-resource download, so that part is **not run**;
 - OF-010: the marker words, the attachment's name and words and the customer folders appear in no request, and only the update and Brightdesk-Fonts addresses are asked for;
-- OF-011: bundled fonts and language packs work offline, the form font is set to Roboto and its letters load from this computer, and a language that is not provided gives only its own message. Spelling is recorded as a **gap** on Windows and Linux, because no dictionary comes with this build (see "Spelling dictionaries and the network"), and as **not run** on macOS, whose own checker this check cannot read;
+- OF-011: bundled fonts and language packs work offline, the form font is set to Roboto and its letters load from this computer, and a language that is not provided gives only its own message. A wrong word typed in a text box gets a correction from the right-click menu;
 - OF-012: a form with only the fields of the first storage format opens with its response and takes a new one. Forms has one storage format and no migration, so a migration is **not run**.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and that the Word document the check uses is read into questions and choices by Forms' own reader. The update check is not yet configured in these builds, so a real update feed failing has not been tested, and the offline-first status stays **In progress**.
@@ -297,7 +301,11 @@ The `.gitignore` file keeps the locally installed `node_modules/` folder out of 
 
 ### Spelling dictionaries and the network
 
-On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. The automatic red underlines therefore no longer appear there. Spelling can be checked only with a dictionary installed through Brightdesk, and no Brightdesk dictionary pack has been released yet. macOS keeps its own spell checker.
+On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Forms in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
+
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. Linux does not check other languages. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+
+The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). They are made from SCOWL. Their licences are beside them.
 
 ### Saved work after a sudden stop
 
