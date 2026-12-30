@@ -352,3 +352,7 @@ Forms can check for official Brightdesk updates when an internet connection is a
 ## When the Mac checks run
 
 Windows and Linux checks run on every change to Brightdesk Forms. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+
+## Stage 1 support-layer measurement
+
+A temporary workflow on the isolated branch `stage1/forms-csv-export-baseline-2026-12-31` runs the existing synthetic CSV-response export benchmark with the pinned Node.js and Rust toolchains. It measures JavaScript and Rust output parity and timings only. It does not change the Forms product runtime, dependencies, customer data or release configuration. The measurement is for Stage 1 comparison; it does not authorise a production integration or a release change.
