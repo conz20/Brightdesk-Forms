@@ -356,3 +356,7 @@ Windows and Linux checks run on every change to Brightdesk Forms. The Mac checks
 ### Dependency security note
 
 The build-time `js-yaml` dependency is locked to patched version `4.3.3` to address GHSA-2xrw-5p2q-h55j. Electron Builder remains pinned at `26.18.1`. This is a dependency and lockfile security update only; it does not change the product UI, customer data formats or application workflows.
+
+### Response CSV interrupted-write protection
+
+The response CSV exporter uses the shared flushed, atomic safe-save helper. Its tests stop the actual export handler at file creation, partial write, flush and rename, verify that the previously exported CSV remains byte-for-byte intact with no leftover temporary file, then confirm the next export succeeds. The Export responses button and CSV format are unchanged.
