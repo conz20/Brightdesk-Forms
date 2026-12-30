@@ -261,6 +261,8 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 The installer builder uses `tar` 8.1.6, the first version with fixes for the high-severity `tar` notices of December 2026. `tar` is a build tool only and is not part of the installed app.
 
+Saving and exporting never write into the old file. `src/safe-save.js` writes a complete new file beside it, flushes it to the disk and only then gives it the old file's name, so a save that stops half-way leaves the last saved file whole.
+
 ## Offline acceptance
 
 `tests/offline-acceptance.e2e.test.js` opens the real Forms three times with the network turned off, each time with a new, empty profile. `tests/offline/network-recorder.js` blocks every connection the main process or any window tries to make, and writes each attempt down. Brightdesk Notes, Pages, Sheets, Decks and Database use the same recorder. The steps specific to Forms are in `tests/offline/product-steps.js`. They create a form, edit its description, and check that the reopened form shows both. The test checks that:
