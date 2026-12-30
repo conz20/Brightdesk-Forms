@@ -9,7 +9,9 @@
 //   OF-003 build and edit a form, refuse an answer that breaks a rule, collect responses (with a local file),
 //          view and delete responses, build the response table for export, dictation with the bundled speech model
 //   OF-004 a local file comes in through the real file field of a File question; a Word document's questions are
-//          read by Forms' own reader and become a form; the response table is made locally
+//          read by Forms' own reader and become a form; the response table is made locally; a Word file is chosen
+//          in the system's Open window (New form > From a Word file) and becomes a form, and the responses are
+//          written to a CSV file through File > Export and the system's Save window
 //   OF-005 a save that fails at Forms' own write to local storage keeps the last good forms and the change on
 //          screen, and the next save stores everything
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
@@ -53,6 +55,78 @@ function wordHtml(marker) {
   ].join('');
 }
 
+// Answers the system's Open and Save windows inside the program's main process, as a person would, with the files this
+// check chose. It runs there through Node's inspector (--inspect), so nothing in Brightdesk Forms is changed for the
+// test. Each chosen file answers one window, in order; any other window is cancelled. Every window asked for is noted,
+// so the check sees which windows Forms really opened.
+function answerSystemWindows(electron, chosen) {
+  const { dialog } = electron;
+  const store = (globalThis.brightdeskTestWindows ||= { own: { save: dialog.showSaveDialog, open: dialog.showOpenDialog } });
+  store.asked = [];
+  const queue = { save: [...(chosen?.save || [])], open: [...(chosen?.open || [])] };
+  const reply = kind => async (...given) => {
+    const options = given.length > 1 ? given[given.length - 1] || {} : given[0] || {};
+    const file = queue[kind].shift() || null;
+    store.asked.push({
+      kind,
+      title: String(options.title || ''),
+      defaultPath: String(options.defaultPath || ''),
+      extensions: (options.filters || []).flatMap(filter => filter.extensions || []),
+      answered: file
+    });
+    if (!file) return kind === 'save' ? { canceled: true } : { canceled: true, filePaths: [] };
+    return kind === 'save' ? { canceled: false, filePath: file } : { canceled: false, filePaths: [file] };
+  };
+  dialog.showSaveDialog = reply('save');
+  dialog.showOpenDialog = reply('open');
+  return true;
+}
+
+// Puts the program's own Open and Save windows back.
+function restoreSystemWindows(electron) {
+  const store = globalThis.brightdeskTestWindows;
+  if (!store) return false;
+  electron.dialog.showSaveDialog = store.own.save;
+  electron.dialog.showOpenDialog = store.own.open;
+  return true;
+}
+
+const inMain = action => `value => (${action})(process.mainModule.require('electron'), value)`;
+
+// Reads a CSV file as Forms writes it (UTF-8 with a byte-order mark) into rows of cells.
+function readCsv(bytes) {
+  const text = bytes.toString('utf8').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        cell += '"';
+        i += 1;
+      } else if (char === '"') quoted = false;
+      else cell += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i += 1;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else cell += char;
+  }
+  if (cell || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
 class Cases {
   constructor() {
     this.results = [];
@@ -83,7 +157,8 @@ class Cases {
 // Accepts the Terms when the program asks for them (Linux packages do on first launch) and opens the work window.
 async function openProduct(program, profile, internet) {
   const port = await freePort();
-  const child = start(program, profile, port, internet.port);
+  const mainPort = await freePort();
+  const child = start(program, profile, port, internet.port, [`--inspect=127.0.0.1:${mainPort}`]);
   const first = await Page.open(port, /(terms|index)\.html/i);
   // The window is listed before its page has loaded, so wait for its own address.
   const address = await until('the first window to load', async () => {
@@ -111,6 +186,7 @@ async function openProduct(program, profile, internet) {
     () => page.run("() => document.readyState === 'complete' && !!window.BrightdeskFormsUI && !!window.BrightdeskFrame?.isStarted?.() && !!document.getElementById('forms-wrap')"),
     60
   );
+  page.mainPort = mainPort;
   await pause(1500);
   await leaveHome(page);
   return { child, page };
@@ -129,6 +205,40 @@ const press = (page, selector, what = selector) =>
       return true;
     }`, selector)
   );
+
+// Clicks a visible button whose words contain the text, inside the given part of the window.
+const pressContaining = (page, within, words) =>
+  until(`a button with "${words}"`, () =>
+    page.run(`(within, words) => {
+      const button = [...document.querySelectorAll(within + ' button')].find(item => item.getClientRects().length && !item.disabled && item.textContent.includes(words));
+      if (!button) return false;
+      button.click();
+      return true;
+    }`, within, words)
+  );
+
+// File > the page of the left rail, as a person clicks it.
+async function openFilePage(page, id) {
+  await page.click('File');
+  await until(`the File ${id} page`, () =>
+    page.run(`id => {
+      const rail = document.querySelector('.bd-file-area:not([hidden]) .bd-file-rail button[data-page="' + id + '"]');
+      if (!rail) return false;
+      rail.click();
+      return rail.getAttribute('aria-current') === 'page';
+    }`, id)
+  );
+}
+
+// Leaves the File area with Esc, as a person does, if it is still open.
+const FILE_OPEN = "() => [...document.querySelectorAll('.bd-file-area')].some(area => !area.hidden && area.getClientRects().length > 0)";
+async function closeFileArea(page) {
+  await until('the File area to close', async () => {
+    if (!(await page.run(FILE_OPEN))) return true;
+    await page.press('Escape');
+    return false;
+  }, 15);
+}
 
 const openTab = (page, tab) => press(page, `[data-forms-tab="${tab}"]`, `${tab} tab`);
 
@@ -346,7 +456,83 @@ async function main() {
       await until('the imported form to be kept', async () => (await kept(page)).includes(`${M}-word`), 15);
       await pickForm(page, words.form);
       if ((await current(page)).id !== before) throw new Error('The first form did not open again.');
-      return `the file "${path.basename(attachment)}" came in through the File question's own file field and was kept on this device; the questions of a Word document (${JSON.stringify(made.questions)}) were found by Forms' own reader and became the form "${made.title}"; the response table was made locally (OF-003). Choosing the .docx opens the system's Open window and writing the CSV file opens the system's Save window, which an unattended test cannot answer, so the .docx conversion and the CSV file itself were not run. Forms has no search box.`;
+      return `the file "${path.basename(attachment)}" came in through the File question's own file field and was kept on this device; the questions of a Word document (${JSON.stringify(made.questions)}) were found by Forms' own reader and became the form "${made.title}"; the response table was made locally (OF-003). Choosing a .docx in the system's Open window and writing the CSV file through its Save window are the case "OF-004 Save and Open windows". Forms has no search box.`;
+    });
+
+    await cases.check('OF-004 Save and Open windows', 'Choose a Word file in the Open window to make a form, and save the responses as a CSV file through the Save window', async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Save and Open windows could not be answered.` };
+      }
+      const { exportOfficeFile } = require('../src/file-service');
+      const folder = path.join(work, `Saved ${M}`);
+      fs.mkdirSync(folder, { recursive: true });
+      const docx = path.join(folder, `Questions ${M}.docx`);
+      const csv = path.join(folder, `Responses ${M}.csv`);
+      const wordMarker = `${M}docx`;
+      // A real Word file, written by Forms' own Word writer, as a customer would have one on their computer.
+      await exportOfficeFile({ kind: 'pages', title: `Questions ${M}`, html: wordHtml(wordMarker) }, docx);
+      const asked = [];
+      const windowsAsked = () => main.run('() => globalThis.brightdeskTestWindows.asked');
+      try {
+        // New form > From a Word file…, answered in the system's Open window with the .docx.
+        const before = (await current(page)).id;
+        await main.run(inMain(answerSystemWindows), { open: [docx] });
+        await page.click('New form');
+        await pressContaining(page, '.forms-new-dialog', 'From a Word file');
+        await until("the system's Open window", async () => (await windowsAsked()).length > 0, 20);
+        await until('the questions found in the Word file', () => page.run(`() => {
+          const box = document.querySelector('.forms-from-word');
+          const create = box && [...box.querySelectorAll('button')].find(item => item.textContent.trim() === 'Create');
+          if (!create) return false;
+          create.click();
+          return true;
+        }`), 30);
+        const made = await until('the form made from the Word file', async () => {
+          const form = await current(page);
+          return form.id !== before && form.questions.some(question => question.label.includes(`${wordMarker}-word`)) && form;
+        }, 20);
+        asked.push(...(await windowsAsked()));
+        const labels = made.questions.map(question => [question.type, question.label, question.options || null]);
+        if (labels.length !== 2 || labels[1][0] !== 'choice' || labels[1][2]?.length !== 2) throw new Error(`The Word file did not give the expected questions: ${JSON.stringify(labels)}`);
+        await until('the form from the Word file to be kept', async () => (await kept(page)).includes(`${wordMarker}-word`), 15);
+
+        // Back to the survey with responses; File > Export > Responses as CSV > Save, answered with the CSV file.
+        await pickForm(page, words.form);
+        await main.run(inMain(answerSystemWindows), { save: [csv] });
+        await openFilePage(page, 'export');
+        await pressContaining(page, '.bd-file-area', 'Responses as CSV');
+        await until('the Save button', () => page.run(`() => {
+          const go = document.querySelector('.bd-file-area:not([hidden]) .bd-file-export .bd-print-go');
+          if (!go) return false;
+          go.click();
+          return true;
+        }`), 10);
+        await until("the system's Save window", async () => (await windowsAsked()).length > 0, 20);
+        const rows = await until('the saved CSV file', () => {
+          if (!fs.existsSync(csv)) return false;
+          const table = readCsv(fs.readFileSync(csv));
+          return table.length === 3 && table;
+        }, 30);
+        asked.push(...(await windowsAsked()));
+        await closeFileArea(page);
+        const flat = JSON.stringify(rows);
+        if (![words.choiceQuestion, words.textQuestion, words.fileQuestion, words.answerOne, words.answerTwo, words.choiceA, words.choiceB, path.basename(attachment)].every(word => flat.includes(word)))
+          throw new Error(`The CSV file lost questions or answers: ${flat.slice(0, 400)}`);
+        if (flat.includes(words.answerThree)) throw new Error('The CSV file has the response that was deleted.');
+        const leftOver = fs.readdirSync(folder).filter(name => name.endsWith('.tmp'));
+        if (leftOver.length) throw new Error(`The CSV save left temporary files: ${leftOver.join(', ')}`);
+        const order = asked.map(item => `${item.kind}:${item.answered && path.basename(item.answered)}`).join(', ');
+        if (order !== `open:${path.basename(docx)}, save:${path.basename(csv)}`) throw new Error(`Forms asked for other windows than expected: ${order}`);
+        if (!asked[0].extensions.includes('docx') || !asked[1].extensions.includes('csv')) throw new Error(`The windows offered other file types: ${JSON.stringify(asked)}`);
+        if ((await current(page)).title !== words.form) throw new Error('The survey with responses was not on show after saving the CSV file.');
+        return `in the installed program, New form > From a Word file… opened the system's Open window (file types: ${asked[0].extensions.join(', ')}); the test answered it with "${path.basename(docx)}" (made by Forms' own Word writer) and Forms made the form "${made.title}" with the questions ${JSON.stringify(labels)}. File > Export > Responses as CSV > Save opened the system's Save window (file types: ${asked[1].extensions.join(', ')}; suggested "${asked[1].defaultPath}"); answered with "${path.basename(csv)}" in a folder of its own, Forms wrote a CSV file with a header and ${rows.length - 1} rows holding every answer and the attached file's name, without the deleted response and with no temporary file left. The windows were answered inside the program's main process, reached with --inspect, because an unattended test cannot click them.`;
+      } finally {
+        await main.run(inMain(restoreSystemWindows)).catch(() => {});
+        main.close();
+      }
     });
 
     await cases.check('OF-005', 'A save that fails at its write keeps the last good forms; the change stays and the next save stores it', async () => {
@@ -374,7 +560,7 @@ async function main() {
         const text = await kept(page);
         return text.includes(words.failedSave) && text.includes(words.afterFailure);
       }, 15);
-      return 'with Forms\' own write to local storage stopped, the product said it could not save, the stored forms stayed exactly the last good ones and still read correctly, and the change stayed on screen; the next save stored the change and a new one. The restart after a sudden stop is the reopen case. The CSV writer\'s own interruption (a temporary file, then a move) needs the system Save window in the installed program, so it was not run here.';
+      return 'with Forms\' own write to local storage stopped, the product said it could not save, the stored forms stayed exactly the last good ones and still read correctly, and the change stayed on screen; the next save stored the change and a new one. The restart after a sudden stop is the reopen case. The CSV writer\'s own interruption (a temporary file, then a move) cannot be stopped half way from outside the installed program; "OF-004 Save and Open windows" checks that it writes a whole file and leaves no temporary file.';
     });
 
     await pause(8000);
@@ -550,10 +736,8 @@ async function main() {
 
     cases.record('OF-012 migration', 'Not run', 'Forms keeps one storage format and has no migration code, so there is no earlier schema to move or interrupt.');
     report.notRun = [
-      { id: 'OF-004 export file', reason: 'Writing the CSV file needs the system Save window; the table it writes was checked.' },
-      { id: 'OF-004 Word file conversion', reason: 'Choosing a .docx needs the system Open window; Forms\' own reader of the converted words was checked.' },
       { id: 'OF-004 search', reason: 'Brightdesk Forms has no search.' },
-      { id: 'OF-005 CSV writer interruption', reason: 'The temporary-file-then-move writer is reached only through the system Save window; tests/response-export.test.js covers it from the source.' },
+      { id: 'OF-005 CSV writer interruption', reason: 'The temporary-file-then-move writer cannot be stopped half way from outside the installed program; "OF-004 Save and Open windows" checks that a whole file is written and no temporary file is left, and tests/response-export.test.js stops it half way from the source.' },
       { id: 'OF-007 language-resource download', reason: 'Brightdesk Forms offers no online language-resource download; its language packs are bundled.' },
       { id: 'OF-012 migration', reason: 'Forms has one storage format and no migration.' },
       { id: 'Dictation recognition', reason: 'No microphone on the test computers; synthetic sound gives no words, so recognition itself was not verified.' }
@@ -585,7 +769,7 @@ async function main() {
   console.log(`No offline acceptance case failed on ${label} (${report.platform}).${open.length ? ` Not passed and recorded as such: ${open.join(', ')}.` : ''}`);
 }
 
-module.exports = { findWords, wordHtml, openProduct };
+module.exports = { answerSystemWindows, findWords, openProduct, readCsv, restoreSystemWindows, wordHtml };
 
 if (require.main === module)
   main().then(

@@ -9,7 +9,9 @@ const assert = require('node:assert/strict');
 const net = require('node:net');
 
 const { standInInternet } = require('../scripts/verify-offline-work.js');
-const { findWords, wordHtml } = require('../scripts/verify-installed-acceptance.js');
+const vm = require('node:vm');
+const { answerSystemWindows, findWords, readCsv, restoreSystemWindows, wordHtml } = require('../scripts/verify-installed-acceptance.js');
+const { encodeCsvFile } = require('../src/file-service.js');
 const BrightdeskFormsWord = require('../src/forms-word.js');
 const BrightdeskFormsService = require('../src/forms-service.js');
 
@@ -69,4 +71,64 @@ test('the Word document the check imports becomes a form with its questions and 
   const form = BrightdeskFormsWord.build(BrightdeskFormsService, read);
   assert.equal(form.questions.length, 2);
   assert.equal(BrightdeskFormsService.submitResponse(form, { [form.questions[0].id]: 'Blue', [form.questions[1].id]: `Autumn ${marker}` }).responses.length, 1);
+});
+
+// The check sends these helpers to the program's main process as text, so they must work on their own there.
+// What they make belongs to that other context, so it is compared as plain values.
+const plain = value => JSON.parse(JSON.stringify(value));
+function inFreshMainProcess() {
+  const own = { save: async () => ({ canceled: true, own: 'save' }), open: async () => ({ canceled: true, filePaths: [], own: 'open' }) };
+  const electron = { dialog: { showSaveDialog: own.save, showOpenDialog: own.open } };
+  const context = vm.createContext({});
+  const run = (helper, value) => vm.runInContext(`(${helper})`, context)(electron, value);
+  return { electron, own, run, asked: () => vm.runInContext('globalThis.brightdeskTestWindows.asked', context) };
+}
+
+test('the Open and Save windows are answered in order with the files chosen, and a window nobody expected is cancelled', async () => {
+  const main = inFreshMainProcess();
+  const window = { id: 1 };
+  assert.equal(main.run(answerSystemWindows, { open: ['/work/Questions.docx'], save: ['/work/Responses.csv'] }), true);
+  const { dialog } = main.electron;
+  assert.deepEqual(plain(await dialog.showOpenDialog(window, { properties: ['openFile'], filters: [{ name: 'Office files', extensions: ['docx', 'xlsx'] }] })), { canceled: false, filePaths: ['/work/Questions.docx'] });
+  assert.deepEqual(plain(await dialog.showSaveDialog(window, { defaultPath: 'Survey responses.csv', filters: [{ name: 'CSV', extensions: ['csv'] }] })), { canceled: false, filePath: '/work/Responses.csv' });
+  assert.deepEqual(plain(await dialog.showSaveDialog(window, { title: 'Unexpected' })), { canceled: true });
+  assert.deepEqual(plain(await dialog.showOpenDialog({ title: 'Choose a picture' })), { canceled: true, filePaths: [] });
+  assert.deepEqual(
+    plain(main.asked()).map(item => [item.kind, item.answered, item.extensions.join(',')]),
+    [
+      ['open', '/work/Questions.docx', 'docx,xlsx'],
+      ['save', '/work/Responses.csv', 'csv'],
+      ['save', null, ''],
+      ['open', null, '']
+    ]
+  );
+  assert.equal(main.asked()[1].defaultPath, 'Survey responses.csv');
+  assert.equal(main.asked()[3].title, 'Choose a picture');
+});
+
+test('answering again starts a new list, and the program gets its own windows back afterwards', async () => {
+  const main = inFreshMainProcess();
+  main.run(answerSystemWindows, { save: ['/work/first.csv'] });
+  await main.electron.dialog.showSaveDialog({}, {});
+  main.run(answerSystemWindows, { open: ['/work/first.docx'] });
+  assert.deepEqual(plain(main.asked()), []);
+  assert.deepEqual(plain(await main.electron.dialog.showSaveDialog({}, {})), { canceled: true });
+  assert.equal(main.run(restoreSystemWindows), true);
+  assert.equal(main.electron.dialog.showSaveDialog, main.own.save);
+  assert.equal(main.electron.dialog.showOpenDialog, main.own.open);
+});
+
+test('putting the windows back without having answered them changes nothing', () => {
+  const main = inFreshMainProcess();
+  assert.equal(main.run(restoreSystemWindows), false);
+  assert.equal(main.electron.dialog.showSaveDialog, main.own.save);
+});
+
+test('the CSV file Forms writes is read back cell for cell, with commas, quotes and line breaks', () => {
+  const rows = [
+    ['Submitted', 'Your name', 'Pick, one'],
+    ['2026-12-30', 'Ann "the first"', 'Yes'],
+    ['2026-12-31', 'Two\nlines', 'Ünïcode ✓']
+  ];
+  assert.deepEqual(readCsv(encodeCsvFile(rows)), rows);
 });
