@@ -1,4 +1,4 @@
-name: Stage 1 Forms CSV export baseline
+name: Stage 1 Forms Windows and macOS workload baseline
 
 on:
   push:
@@ -9,34 +9,42 @@ permissions:
   contents: read
 
 concurrency:
-  group: brsl-stage1-forms-baseline
+  group: brsl-brightdesk-forms-win-mac-baseline
   cancel-in-progress: true
 
 jobs:
   benchmark:
-    name: Measure Forms CSV export against its JavaScript fallback
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    name: Measure existing workload on ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: win
+          - runner: macos-latest
+            platform: mac
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
     steps:
       - name: Check out the isolated baseline branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up the pinned Node.js runtime
+      - name: Set up the repository's pinned Node.js runtime
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.1
           cache: npm
-      - name: Verify and install the locked JavaScript dependencies
-        run: |
-          npm run lock:verify
-          npm ci --no-audit --no-fund
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 1.100.1
         with:
           toolchain: 1.100.1
           components: rustfmt, clippy
-      - name: Add Cargo tools to PATH
-        run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
-      - name: Build and test the existing native helper
+      - name: Verify the lockfile and install locked dependencies
+        run: |
+          npm run lock:verify
+          npm ci --no-audit --no-fund
+      - name: Install CMake and Ninja
+        run: python -m pip install --upgrade cmake ninja
+      - name: Build and check the existing native encoder
         run: npm run rust:check
       - name: Run the existing synthetic CSV export benchmark
         run: npm run benchmark:csv-export
