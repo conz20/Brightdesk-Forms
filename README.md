@@ -28,6 +28,7 @@ The Forms window, with its toolbar, menus, panes, pop-up windows and File area, 
 - The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them.
 - Form names, questions, choices, hints and responses stay as you typed them, even a question called "Required" or a choice that says "Agree".
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
+- When a file cannot be opened, a plain reason is shown in the chosen language, such as that the file is damaged or incomplete.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
 - The template-import words (such as "Your templates" and "Import a template…") are now in all 33 translated languages. The 18 that lacked them use the same wording as Brightdesk Database.
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Forms shows in a small window, such as "Delete this response?". A name inside a message, such as a form, a language or an error from the computer, stays as it was written.
