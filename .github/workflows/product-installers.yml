@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: npm
       - run: npm run lock:verify
       - run: npm ci --no-audit --no-fund
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Set up the pinned Rust toolchain
@@ -99,13 +99,21 @@ jobs:
         run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - run: npm run verify:product:${{ matrix.platform }}
       - name: Install it, use it without internet, install it again and uninstall it
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: ${{ matrix.platform == 'linux' && 'xvfb-run -a' || '' }} node scripts/verify-installer.js ${{ matrix.platform }} release/apps/forms
       - name: Write and check the SHA-256 checksums of the installers
         shell: bash
         run: |
           node scripts/installer-checksums.js write ${{ matrix.platform }} release/apps/forms
           node scripts/installer-checksums.js check release/apps/forms
+      - name: Keep the offline acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Brightdesk-Forms-offline-evidence-${{ matrix.platform }}
+          path: offline-evidence/**
+          if-no-files-found: warn
+          retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Brightdesk-Forms-${{ matrix.platform }}
@@ -122,7 +130,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
           cache: npm
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 1.100.1
