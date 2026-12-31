@@ -1,24 +1,16 @@
 'use strict';
 
 // Saves the responses of one form as a CSV file on this computer. Nothing here uses the network.
-const crypto = require('node:crypto');
 const fs = require('node:fs/promises');
-const path = require('node:path');
 const { cleanFileName, encodeCsvFile, ensureExtension } = require('./file-service');
+const { writeFileSafely } = require('./safe-save');
 
-// The file is written beside its final place and then moved, so a save that stops halfway leaves an older file whole.
-async function writeWhole(filePath, data) {
-  const draft = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${crypto.randomUUID()}.tmp`);
-  try {
-    await fs.writeFile(draft, data, { flag: 'wx' });
-    await fs.rename(draft, filePath);
-  } catch (error) {
-    await fs.rm(draft, { force: true });
-    throw error;
-  }
+// Use the same flushed, atomic writer as the other Brightdesk file exports.
+async function writeWhole(filePath, data, io = fs) {
+  await writeFileSafely(filePath, data, io);
 }
 
-async function saveResponses(request, askWhere) {
+async function saveResponses(request, askWhere, io = fs) {
   if (!request || typeof request.title !== 'string' || !Array.isArray(request.rows) || !request.rows.length) {
     throw new Error('A form with a response table is required.');
   }
@@ -28,7 +20,7 @@ async function saveResponses(request, askWhere) {
     filters: [{ name: 'CSV', extensions: ['csv'] }]
   });
   if (answer.canceled || !answer.filePath) return { canceled: true };
-  await writeWhole(ensureExtension(answer.filePath, 'csv'), data);
+  await writeWhole(ensureExtension(answer.filePath, 'csv'), data, io);
   return { canceled: false };
 }
 

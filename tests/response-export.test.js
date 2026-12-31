@@ -72,3 +72,55 @@ test('the Export responses button reaches the Rust export', async () => {
   assert.match(await read('preload.js'), /invoke\('forms:save-responses', request\)/);
   assert.match(await read('main.js'), /handle\('forms:save-responses'[\s\S]{0,120}senderIsMain/);
 });
+
+function stopResponseExportAt(step) {
+  const stopped = Object.assign(new Error(`stopped at ${step}`), { code: 'EIO' });
+  return {
+    ...fs,
+    async open(target, flags, mode) {
+      if (step === 'open' && flags === 'wx') throw stopped;
+      const handle = await fs.open(target, flags, mode);
+      if (flags !== 'wx') return handle;
+      let written = 0;
+      return {
+        async write(buffer, offset, length, position) {
+          if (step === 'write' && written > 0) throw stopped;
+          const size = step === 'write' ? Math.max(1, Math.floor(length / 2)) : length;
+          const result = await handle.write(buffer, offset, size, position);
+          written += result.bytesWritten;
+          return result;
+        },
+        async sync() {
+          if (step === 'sync') throw stopped;
+          return handle.sync();
+        },
+        close: () => handle.close()
+      };
+    },
+    async rename(from, to) {
+      if (step === 'rename') throw stopped;
+      return fs.rename(from, to);
+    }
+  };
+}
+
+test('an interrupted response CSV export keeps the old file whole and a later export succeeds', () => inFolder(async folder => {
+  const filePath = path.join(folder, 'answers.csv');
+  const older = 'The previously exported answers.\n';
+  await fs.writeFile(filePath, older, 'utf8');
+
+  for (const step of ['open', 'write', 'sync', 'rename']) {
+    await assert.rejects(
+      saveResponses({ title: 'Survey', rows }, async () => ({ canceled: false, filePath }), stopResponseExportAt(step)),
+      new RegExp(`stopped at ${step}`)
+    );
+    assert.equal(await fs.readFile(filePath, 'utf8'), older, `the previous CSV remains complete after ${step}`);
+    assert.deepEqual(await fs.readdir(folder), ['answers.csv'], `no partial CSV remains after ${step}`);
+  }
+
+  await saveResponses({ title: 'Survey', rows }, async () => ({ canceled: false, filePath }));
+  const saved = await fs.readFile(filePath, 'utf8');
+  assert.equal(saved[0], '\uFEFF');
+  assert.deepEqual(parseCsv(saved.slice(1))[1], ['20/12/2026', 'Zoë', 'said "yes", twice\r\nthen left', '4']);
+  assert.deepEqual(await fs.readdir(folder), ['answers.csv']);
+}));
