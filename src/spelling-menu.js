@@ -54,6 +54,15 @@
       menu.append(
         choice(caption, () => window.brightdesk.useSpellingMenu({ action })),
       );
+    // In a question card, that question's own choices follow, after a line.
+    const card = document.elementFromPoint(x, y)?.closest(".forms-question-card");
+    const own = card?.questionChoices?.() || [];
+    if (own.length) {
+      const line = document.createElement("hr");
+      line.className = "bd-menu-divider";
+      menu.append(line);
+      for (const { caption, run } of own) menu.append(choice(caption, run));
+    }
     menu.addEventListener("toggle", (event) => {
       if (event.newState === "closed") menu.remove();
     });
