@@ -367,6 +367,24 @@ window.BrightdeskFormsCards = (() => {
       ]);
     }
 
+    // The choices of a question's right-click menu: the same actions as its tools.
+    function questionChoices(question, index) {
+      const { id } = question;
+      const step = by => () => ui.change((api, current) => api.moveQuestion(current, id, by));
+      return [
+        { caption: 'Copy question', run: () => ui.change((api, current) => api.copyQuestion(current, id)) },
+        {
+          caption: 'Delete question',
+          run: () => {
+            const what = question.type === 'section' ? 'Delete this section heading? Its questions stay.' : 'Delete this question and its saved answers?';
+            if (window.confirm(what)) ui.change((api, current) => api.deleteQuestion(current, id));
+          }
+        },
+        ...(index > 0 ? [{ caption: 'Move up', run: step(-1) }] : []),
+        ...(index < form.questions.length - 1 ? [{ caption: 'Move down', run: step(1) }] : [])
+      ];
+    }
+
     function card(question, index) {
       const { id, type } = question;
       const isSection = type === 'section';
@@ -375,6 +393,19 @@ window.BrightdeskFormsCards = (() => {
       });
       box.dataset.id = id;
       box.addEventListener('submit', event => event.preventDefault());
+      box.questionChoices = () => questionChoices(question, index);
+      // A text box keeps its own menu, with these choices added; the rest of the card opens them alone.
+      box.addEventListener('contextmenu', event => {
+        if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        event.preventDefault();
+        const point = { getBoundingClientRect: () => ({ left: event.clientX, bottom: event.clientY }) };
+        window.BrightdeskFrame.menu(
+          point,
+          question.label || (isSection ? 'Section title' : 'Question'),
+          box.questionChoices().map(({ caption, run }) => ({ caption, pick: run })),
+          'forms-question-menu'
+        );
+      });
       const label = words(
         'label',
         isSection ? 'Section title' : 'Question text',
