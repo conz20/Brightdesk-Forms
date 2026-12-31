@@ -53,3 +53,6 @@ html.bd-forms [data-text-size] #forms-title-input { height: auto; font-size: cal
 /* Arabic: words start next to their icon from the right too, and Back points back. */
 html.bd-forms[dir="rtl"] :is(.bd-file-row, .bd-print-box, .bd-print-menu button, .bd-tpl-card) { text-align: right; }
 html.bd-forms[dir="rtl"] .bd-file-rail > button[aria-label]:first-child svg { transform: scaleX(-1); }
+
+/* A line between groups of a menu, such as a question's choices after Cut, Copy and Paste */
+html.bd-forms .bd-menu .bd-menu-divider { height: 1px; margin: 4px 2px; background: var(--bd-rule); border: 0; }
