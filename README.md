@@ -195,7 +195,7 @@ The macOS installer is universal: it runs on Apple-chip and Intel Macs. After th
 
 ## Documentation freshness
 
-The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
+The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals. Dependabot pull requests that only change dependency and workflow files (`package.json`, `package-lock.json`, `Cargo.toml`, `Cargo.lock` and `.github/workflows`) are let through, because Dependabot cannot edit this README; anything else added to them still needs a README update.
 
 
 ## Customer network policy
@@ -233,11 +233,11 @@ App Centre preview cards now use a shared Brightdesk placeholder when a local pr
 
 ## Current development runtime
 
-The Brightdesk Forms development and release-check runtime is **Node.js 26.14.0 LTS**, aligned across package and lock metadata, development setup and GitHub Actions. Customers do not need Node.js installed to use the desktop application.
+The Brightdesk Forms development and release-check runtime is **Node.js 26.15.1 LTS**, aligned across package and lock metadata, development setup and GitHub Actions. Customers do not need Node.js installed to use the desktop application.
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 
 ## Imported Microsoft source code
@@ -259,7 +259,9 @@ The standalone installer uses the native identifiers expected by Brightdesk Suit
 
 `scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
 
-The installer builder uses `tar` 8.1.6, the first version with fixes for the high-severity `tar` notices of December 2026. `tar` is a build tool only and is not part of the installed app.
+The installer builder uses `tar` 8.2.3, which fixes the high-severity `tar` notices of December 2026, including those published late in the month. `tar` is a build tool only and is not part of the installed app.
+
+Saving and exporting never write into the old file. `src/safe-save.js` writes a complete new file beside it, flushes it to the disk and only then gives it the old file's name, so a save that stops half-way leaves the last saved file whole.
 
 ## Offline acceptance
 
@@ -280,7 +282,7 @@ The test runs Forms from source.
 
 - OF-003: a form is made through the New form window and described; a required text question, a choice question with its own choices and a file question are added, and the questions are reordered; Submit with the required answer missing is refused with the product's own message; three responses are collected in Preview, the first with a local file; the responses are listed and one is deleted; the table that "Save responses as CSV" writes has every answer and the file name;
 - dictation: the bundled speech model starts, processes one second of generated sound and stops without any network request. Synthetic sound gives no words, so speech recognition itself is not verified (the test computers have no microphone);
-- OF-004: the local file comes in through the File question's real file field and is kept on this device; the questions of a Word document are found by Forms' own reader and become a form. Choosing the .docx opens the system's Open window and writing the CSV file opens the system's Save window, which an unattended test cannot answer, so those two steps are **not run**. Forms has no search;
+- OF-004: the local file comes in through the File question's real file field and is kept on this device; the questions of a Word document are found by Forms' own reader and become a form. New form > From a Word file… opens the system's Open window, and a Word file made by Forms' own Word writer is chosen there: Forms finds its questions and choices and Create makes the form. Export responses opens the system's Save window, and Forms writes a whole CSV file with every answer and the attached file's name. The check answers those windows with files it chose, inside the program's main process (reached with `--inspect`), because an unattended test cannot click them; nothing in Forms is changed for it. Forms has no search;
 - OF-005: with Forms' own write to local storage stopped on purpose, the product says it could not save, the stored forms stay exactly the last good ones, the change stays on screen, and the next save stores everything. After a sudden stop and a restart, both forms, their responses and the attached file are still there. The CSV writer's own interruption is reached only through the Save window, so here it is covered by `tests/response-export.test.js` from the source;
 - OF-007 and OF-008: an optional font download and the update check fail cleanly offline while the form description still saves; after reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart. Forms offers no online language-resource download, so that part is **not run**;
 - OF-010: the marker words, the attachment's name and words and the customer folders appear in no request, and only the update and Brightdesk-Fonts addresses are asked for;
@@ -326,6 +328,10 @@ The Windows, macOS and Linux installers use the icon files in `installer/icons/`
 The Files page of the Brightdesk Suite lists what was worked on last. For that, `src/recent-work.js` keeps the title and the time of up to 20 changed pieces of work in the folder `Brightdesk Recent Work`, beside this program's own data folder. The work itself is not copied and nothing leaves the computer. Deleted work is taken off the list.
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
+
+### Readable text
+
+The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
 
 ### Mac microphone permission
 
