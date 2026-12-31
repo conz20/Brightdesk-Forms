@@ -31,6 +31,14 @@ test('every language has every word of the window, with the same blanks', () => 
   assert.deepEqual(fs.readdirSync(path.join(src, 'window-words')).sort(), translated.map(language => language.file).sort());
 });
 
+test('every word is in its language file only once', () => {
+  for (const { code, file } of translated) {
+    // JSON.parse quietly keeps the last of two equal words, so the lines are counted instead.
+    const lines = read('window-words', file).split('\n').filter(line => /^ {2}"/.test(line));
+    assert.equal(lines.length, Object.keys(wordsOf(code)).length, code);
+  }
+});
+
 test('the newer languages have every word of the language page', () => {
   for (const { code, file } of translated) {
     const { translations, direction } = JSON.parse(read('languages', file));
