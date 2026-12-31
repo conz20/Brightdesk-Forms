@@ -1,4 +1,6 @@
 /* Brightdesk Forms: the form sheet on its coloured background */
+/* Text that has to stay readable in light and dark mode. */
+html.bd-forms :is(input, textarea)::placeholder { color: var(--bd-quiet); opacity: 1; }
 html.bd-forms :is(#forms-new-form, #forms-status, .forms-heading, .forms-tabs, #forms-add-question-form, #forms-details-form button, #forms-questions-panel ~ * > h3, .forms-font-setting, .forms-question-card button[type="submit"]) { display: none; }
 html.bd-forms .forms-tab { border-radius: 0; }
 html.bd-forms .forms-tab[aria-pressed="true"] { background: none; border-color: transparent; border-bottom: 3px solid var(--bd-accent2); font-weight: 600; }
