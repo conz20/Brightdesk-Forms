@@ -47,7 +47,7 @@ Documentation or generic CI alone does not satisfy product verification.
 
 ## Packaged Rust evidence, 20 December 2026
 
-Commit `14aa6a19a2b7af372a8d6db392ca82e6b37bb1b2`, Node.js 26.14.0, Rust 1.100.1, Electron 45.8.0, GitHub-hosted runners.
+Commit `14aa6a19a2b7af372a8d6db392ca82e6b37bb1b2`, Node.js 26.14.0, Rust 1.101.0, Electron 45.8.0, GitHub-hosted runners.
 
 | Build | Result | Rust inside the packaged program |
 | --- | --- | --- |
