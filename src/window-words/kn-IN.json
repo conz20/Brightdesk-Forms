@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "ಇದರಿಂದ 2,50,000 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಸೆಲ್‌ಗಳಾಗುತ್ತವೆ.",
   "This file has more than 256 sheets.": "ಈ ಫೈಲ್‌ನಲ್ಲಿ 256 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಹಾಳೆಗಳಿವೆ.",
   "This file could not be imported.": "ಈ ಫೈಲ್ ಆಮದು ಮಾಡಲು ಆಗಲಿಲ್ಲ.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} ಗಾಗಿ ಉಚಿತ ಫಾಂಟ್‌ಗಳು ಫಾಂಟ್ ಪಟ್ಟಿಯಲ್ಲಿವೆ, ಉದಾಹರಣೆಗೆ {name2}. ನೀವು ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಮಾತ್ರ ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} ಗಾಗಿ ಉಚಿತ ಫಾಂಟ್‌ಗಳು ಫಾಂಟ್ ಪಟ್ಟಿಯಲ್ಲಿವೆ, ಉದಾಹರಣೆಗೆ {name2}. ನೀವು ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಮಾತ್ರ ಫಾಂಟ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ.",
+  "{name} stopped and needs to restart": "{name} ನಿಂತುಹೋಗಿದೆ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಬೇಕಾಗಿದೆ",
+  "{name} keeps stopping": "{name} ಪದೇ ಪದೇ ನಿಲ್ಲುತ್ತಿದೆ",
+  "Work you have saved is safe.": "ನೀವು ಉಳಿಸಿದ ಕೆಲಸ ಸುರಕ್ಷಿತವಾಗಿದೆ.",
+  "Changes you had not saved may be lost.": "ನೀವು ಉಳಿಸದ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗಬಹುದು.",
+  "If it stops again, close {name}, restart your computer and open it again.": "ಅದು ಮತ್ತೆ ನಿಂತರೆ, {name} ಅನ್ನು ಮುಚ್ಚಿ, ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಅದನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.",
+  "Restart": "ಮರುಪ್ರಾರಂಭಿಸಿ",
+  "Some saved work in {name} was damaged": "{name} ನಲ್ಲಿ ಉಳಿಸಿದ ಕೆಲವು ಕೆಲಸ ಹಾನಿಗೊಂಡಿತ್ತು",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} ಅದನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದಿಲ್ಲದೆ ಪ್ರಾರಂಭವಾಗಿದೆ. ಹಾನಿಗೊಂಡ ಕೆಲಸದ ಪ್ರತಿಯನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ.",
+  "Save the damaged copy as a file": "ಹಾನಿಗೊಂಡ ಪ್ರತಿಯನ್ನು ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ"
 }

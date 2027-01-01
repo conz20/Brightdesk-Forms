@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Wannan zai yi fiye da sel 250,000.",
   "This file has more than 256 sheets.": "Wannan fayil yana da takardu fiye da 256.",
   "This file could not be imported.": "Ba a iya shigo da wannan fayil ba.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Akwai rubutun kyauta na {name} a jerin rubutun, misali {name2}. Ana sauke rubutu ne kawai idan ka zaɓe shi."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Akwai rubutun kyauta na {name} a jerin rubutun, misali {name2}. Ana sauke rubutu ne kawai idan ka zaɓe shi.",
+  "{name} stopped and needs to restart": "{name} ya tsaya kuma yana buƙatar sake farawa",
+  "{name} keeps stopping": "{name} yana ta tsayawa",
+  "Work you have saved is safe.": "Aikin da ka ajiye yana nan lafiya.",
+  "Changes you had not saved may be lost.": "Canje-canjen da ba ka ajiye ba za su iya ɓacewa.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Idan ya sake tsayawa, rufe {name}, sake kunna kwamfutarka sannan ka sake buɗe shi.",
+  "Restart": "Sake farawa",
+  "Some saved work in {name} was damaged": "Wani aikin da aka ajiye a {name} ya lalace",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} bai iya buɗe shi ba, don haka ya fara ba tare da shi ba. An ajiye kwafin aikin da ya lalace a wannan kwamfutar.",
+  "Save the damaged copy as a file": "Ajiye kwafin da ya lalace a matsayin fayil"
 }

@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Получится более 250 000 ячеек.",
   "This file has more than 256 sheets.": "В этом файле больше 256 листов.",
   "This file could not be imported.": "Не удалось импортировать этот файл.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Бесплатные шрифты для языка «{name}» есть в списке шрифтов, например {name2}. Шрифт скачивается только тогда, когда вы его выбираете."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Бесплатные шрифты для языка «{name}» есть в списке шрифтов, например {name2}. Шрифт скачивается только тогда, когда вы его выбираете.",
+  "{name} stopped and needs to restart": "Программа {name} остановилась, и её нужно перезапустить",
+  "{name} keeps stopping": "Программа {name} постоянно останавливается",
+  "Work you have saved is safe.": "Сохранённая работа в безопасности.",
+  "Changes you had not saved may be lost.": "Несохранённые изменения могут быть потеряны.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Если это повторится, закройте {name}, перезагрузите компьютер и откройте программу снова.",
+  "Restart": "Перезапустить",
+  "Some saved work in {name} was damaged": "Часть работы, сохранённой в {name}, была повреждена",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "Программа {name} не смогла открыть её и запустилась без неё. Копия повреждённой работы хранится на этом компьютере.",
+  "Save the damaged copy as a file": "Сохранить повреждённую копию в файл"
 }

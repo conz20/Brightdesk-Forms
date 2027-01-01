@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Hii ingetengeneza visanduku zaidi ya 250,000.",
   "This file has more than 256 sheets.": "Faili hii ina laha zaidi ya 256.",
   "This file could not be imported.": "Faili hii haikuweza kuingizwa.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fonti za bure za {name} ziko kwenye orodha ya fonti, kwa mfano {name2}. Fonti hupakuliwa tu unapoichagua."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fonti za bure za {name} ziko kwenye orodha ya fonti, kwa mfano {name2}. Fonti hupakuliwa tu unapoichagua.",
+  "{name} stopped and needs to restart": "{name} imesimama na inahitaji kuanzishwa upya",
+  "{name} keeps stopping": "{name} inaendelea kusimama",
+  "Work you have saved is safe.": "Kazi uliyohifadhi iko salama.",
+  "Changes you had not saved may be lost.": "Mabadiliko ambayo hukuhifadhi yanaweza kupotea.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Ikisimama tena, funga {name}, uwashe upya kompyuta yako kisha uifungue tena.",
+  "Restart": "Anzisha upya",
+  "Some saved work in {name} was damaged": "Baadhi ya kazi iliyohifadhiwa katika {name} iliharibika",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} haikuweza kuifungua, kwa hiyo imeanza bila kazi hiyo. Nakala ya kazi iliyoharibika imewekwa kwenye kompyuta hii.",
+  "Save the damaged copy as a file": "Hifadhi nakala iliyoharibika kama faili"
 }

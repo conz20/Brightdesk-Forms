@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "இது 250,000 க்கும் அதிகமான கலங்களை உருவாக்கும்.",
   "This file has more than 256 sheets.": "இந்தக் கோப்பில் 256 க்கும் அதிகமான தாள்கள் உள்ளன.",
   "This file could not be imported.": "இந்தக் கோப்பை இறக்குமதி செய்ய முடியவில்லை.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} மொழிக்கான இலவச எழுத்துருக்கள் எழுத்துருப் பட்டியலில் உள்ளன, எடுத்துக்காட்டாக {name2}. நீங்கள் தேர்ந்தெடுத்தால் மட்டுமே எழுத்துரு பதிவிறக்கப்படும்."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} மொழிக்கான இலவச எழுத்துருக்கள் எழுத்துருப் பட்டியலில் உள்ளன, எடுத்துக்காட்டாக {name2}. நீங்கள் தேர்ந்தெடுத்தால் மட்டுமே எழுத்துரு பதிவிறக்கப்படும்.",
+  "{name} stopped and needs to restart": "{name} நின்றுவிட்டது, மீண்டும் தொடங்க வேண்டும்",
+  "{name} keeps stopping": "{name} திரும்பத் திரும்ப நின்றுவிடுகிறது",
+  "Work you have saved is safe.": "நீங்கள் சேமித்த வேலை பாதுகாப்பாக உள்ளது.",
+  "Changes you had not saved may be lost.": "நீங்கள் சேமிக்காத மாற்றங்கள் இழக்கப்படலாம்.",
+  "If it stops again, close {name}, restart your computer and open it again.": "இது மீண்டும் நின்றால், {name} ஐ மூடி, உங்கள் கணினியை மீண்டும் தொடங்கி, அதை மீண்டும் திறக்கவும்.",
+  "Restart": "மீண்டும் தொடங்கு",
+  "Some saved work in {name} was damaged": "{name} இல் சேமித்த சில வேலைகள் சேதமடைந்திருந்தன",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} ஆல் அதைத் திறக்க முடியவில்லை, எனவே அது இல்லாமல் தொடங்கியுள்ளது. சேதமடைந்த வேலையின் நகல் இந்தக் கணினியில் வைக்கப்பட்டுள்ளது.",
+  "Save the damaged copy as a file": "சேதமடைந்த நகலைக் கோப்பாகச் சேமி"
 }

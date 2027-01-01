@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "దీని వల్ల 2,50,000 కంటే ఎక్కువ సెల్‌లు అవుతాయి.",
   "This file has more than 256 sheets.": "ఈ ఫైల్‌లో 256 కంటే ఎక్కువ షీట్‌లు ఉన్నాయి.",
   "This file could not be imported.": "ఈ ఫైల్‌ను దిగుమతి చేయడం సాధ్యం కాలేదు.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} కోసం ఉచిత ఫాంట్‌లు ఫాంట్ జాబితాలో ఉన్నాయి, ఉదాహరణకు {name2}. మీరు ఎంచుకున్నప్పుడు మాత్రమే ఫాంట్ డౌన్‌లోడ్ అవుతుంది."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} కోసం ఉచిత ఫాంట్‌లు ఫాంట్ జాబితాలో ఉన్నాయి, ఉదాహరణకు {name2}. మీరు ఎంచుకున్నప్పుడు మాత్రమే ఫాంట్ డౌన్‌లోడ్ అవుతుంది.",
+  "{name} stopped and needs to restart": "{name} ఆగిపోయింది, దాన్ని మళ్లీ ప్రారంభించాలి",
+  "{name} keeps stopping": "{name} పదేపదే ఆగిపోతోంది",
+  "Work you have saved is safe.": "మీరు సేవ్ చేసిన పని సురక్షితంగా ఉంది.",
+  "Changes you had not saved may be lost.": "మీరు సేవ్ చేయని మార్పులు కోల్పోవచ్చు.",
+  "If it stops again, close {name}, restart your computer and open it again.": "ఇది మళ్లీ ఆగిపోతే, {name}ను మూసివేసి, మీ కంప్యూటర్‌ను పునఃప్రారంభించి, దాన్ని మళ్లీ తెరవండి.",
+  "Restart": "మళ్లీ ప్రారంభించు",
+  "Some saved work in {name} was damaged": "{name}లో సేవ్ చేసిన కొంత పని పాడైంది",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} దాన్ని తెరవలేకపోయింది, కాబట్టి అది లేకుండా ప్రారంభమైంది. పాడైన పని యొక్క కాపీ ఈ కంప్యూటర్‌లో ఉంచబడింది.",
+  "Save the damaged copy as a file": "పాడైన కాపీని ఫైల్‌గా సేవ్ చేయండి"
 }

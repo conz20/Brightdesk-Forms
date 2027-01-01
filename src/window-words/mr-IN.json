@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "यामुळे 2,50,000 पेक्षा जास्त सेल होतील.",
   "This file has more than 256 sheets.": "या फाइलमध्ये 256 पेक्षा जास्त शीट आहेत.",
   "This file could not be imported.": "ही फाइल आयात करता आली नाही.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} साठी मोफत फॉन्ट फॉन्ट सूचीत आहेत, उदाहरणार्थ {name2}. फॉन्ट तुम्ही निवडल्यावरच डाउनलोड होतो."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} साठी मोफत फॉन्ट फॉन्ट सूचीत आहेत, उदाहरणार्थ {name2}. फॉन्ट तुम्ही निवडल्यावरच डाउनलोड होतो.",
+  "{name} stopped and needs to restart": "{name} बंद पडले आहे आणि पुन्हा सुरू करणे आवश्यक आहे",
+  "{name} keeps stopping": "{name} वारंवार बंद पडत आहे",
+  "Work you have saved is safe.": "तुम्ही जतन केलेले काम सुरक्षित आहे.",
+  "Changes you had not saved may be lost.": "तुम्ही जतन न केलेले बदल गमावले जाऊ शकतात.",
+  "If it stops again, close {name}, restart your computer and open it again.": "ते पुन्हा बंद पडल्यास, {name} बंद करा, तुमचा संगणक पुन्हा सुरू करा आणि ते पुन्हा उघडा.",
+  "Restart": "पुन्हा सुरू करा",
+  "Some saved work in {name} was damaged": "{name} मध्ये जतन केलेले काही काम खराब झाले होते",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} ते उघडू शकले नाही, म्हणून त्याशिवाय सुरू झाले आहे. खराब झालेल्या कामाची प्रत या संगणकावर ठेवली आहे.",
+  "Save the damaged copy as a file": "खराब झालेली प्रत फाइल म्हणून जतन करा"
 }
