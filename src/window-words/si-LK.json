@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "මෙය කොටු 250,000කට වඩා සාදනු ඇත.",
   "This file has more than 256 sheets.": "මෙම ගොනුවේ පත්‍ර 256කට වඩා ඇත.",
   "This file could not be imported.": "මෙම ගොනුව ආයාත කළ නොහැකි විය.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} සඳහා නොමිලේ අකුරු අකුරු ලැයිස්තුවේ ඇත, උදාහරණයක් ලෙස {name2}. අකුරු බාගත වන්නේ ඔබ එය තෝරා ගත් විට පමණි."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} සඳහා නොමිලේ අකුරු අකුරු ලැයිස්තුවේ ඇත, උදාහරණයක් ලෙස {name2}. අකුරු බාගත වන්නේ ඔබ එය තෝරා ගත් විට පමණි.",
+  "{name} stopped and needs to restart": "{name} නැවතී ඇති අතර යළි ආරම්භ කළ යුතුය",
+  "{name} keeps stopping": "{name} නැවත නැවතත් නවතී",
+  "Work you have saved is safe.": "ඔබ සුරැකි වැඩ ආරක්ෂිතයි.",
+  "Changes you had not saved may be lost.": "ඔබ නොසුරැකි වෙනස්කම් අහිමි විය හැකිය.",
+  "If it stops again, close {name}, restart your computer and open it again.": "එය නැවත නැවතුණහොත්, {name} වසා, ඔබේ පරිගණකය යළි ආරම්භ කර එය නැවත විවෘත කරන්න.",
+  "Restart": "යළි අරඹන්න",
+  "Some saved work in {name} was damaged": "{name} හි සුරැකි සමහර වැඩ හානි වී තිබුණි",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} හට එය විවෘත කළ නොහැකි වූ බැවින් එය නොමැතිව ආරම්භ විය. හානි වූ වැඩවල පිටපතක් මෙම පරිගණකයේ තබා ඇත.",
+  "Save the damaged copy as a file": "හානි වූ පිටපත ගොනුවක් ලෙස සුරකින්න"
 }
