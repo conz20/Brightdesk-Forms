@@ -136,6 +136,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Saved responses list the points of a quiz and give each Likert statement its own column.
 - **Keyboard shortcuts** to add, copy and move questions and to change between questions, responses and preview, with the whole list under F1.
 - **Right-click a question** for Copy question, Delete question, Move up and Move down. In a text box of the question these come after Cut, Copy and Paste and any spelling corrections. Delete question asks first, as its button does.
+- **Letters for every ribbon button** on Windows and Linux: press Alt to see a letter over each tab, then press the letters shown to use a button without the mouse. Esc goes back a step and Alt puts them away.
 - **More keyboard shortcuts**: one for each kind of question and one to email the form, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux. The font boxes change with the rest of the window.
