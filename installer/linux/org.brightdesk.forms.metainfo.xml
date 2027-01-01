@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What Linux software centres show about Brightdesk Forms. Check changes with: appstreamcli validate -->
+<component type="desktop-application">
+  <id>org.brightdesk.forms</id>
+  <name>Brightdesk Forms</name>
+  <summary>Build forms and collect answers offline</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.brightdesk">
+    <name>Brightdesk</name>
+  </developer>
+  <description>
+    <p>Brightdesk Forms builds forms and collects answers on your own computer. It works without the internet and without an account.</p>
+    <ul>
+      <li>Build and edit forms</li>
+      <li>Collect, view and export the answers on this computer</li>
+      <li>Dictate with speech recognition that stays on your computer</li>
+    </ul>
+    <p>Your files stay on your computer. There are no advertisements and nothing is recorded about how you use it.</p>
+  </description>
+  <launchable type="desktop-id">org.brightdesk.forms.desktop</launchable>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <url type="homepage">https://github.com/conz20/Brightdesk-Forms</url>
+  <url type="bugtracker">https://github.com/conz20/Brightdesk-Forms/issues</url>
+  <url type="vcs-browser">https://github.com/conz20/Brightdesk-Forms</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#ed766c</color>
+    <color type="primary" scheme_preference="dark">#b13a33</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+</component>
