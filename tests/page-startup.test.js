@@ -49,9 +49,9 @@ test('every element the page scripts look up by ID exists', () => {
 
 test('settings and product sections are not nested inside the Forms workspace', () => {
   const start = html.indexOf('<section id="forms-wrap"');
-  const end = html.indexOf('<section id="planner-wrap"');
+  const end = html.indexOf('<section class="language-manager"');
   assert.ok(start >= 0 && end > start);
-  const forms = html.slice(start, end);
+  const forms = html.slice(start, html.lastIndexOf('</section>', end));
   for (const tag of ['section', 'div', 'form', 'aside']) {
     const opened = forms.match(new RegExp(`<${tag}[\\s>]`, 'g')) || [];
     const closed = forms.match(new RegExp(`</${tag}>`, 'g')) || [];
