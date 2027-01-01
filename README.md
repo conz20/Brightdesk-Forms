@@ -399,6 +399,10 @@ The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOO
 
 Forms can check for official Brightdesk updates when an internet connection is available. A detected update is **not** downloaded or installed automatically. Choose **Download update** to start the download, then choose **Restart to install** when you are ready. Update checks and downloads are optional and do not gate normal local work in Forms.
 
+## The former Suite
+
+Brightdesk Forms is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Forms still opens.
+
 ## While the window opens
 
 Nothing is drawn until the Brightdesk Forms window has started. Before this, the page the window is built from showed for a moment each time the window opened.
