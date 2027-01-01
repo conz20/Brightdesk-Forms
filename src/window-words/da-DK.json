@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Det ville give mere end 250.000 celler.",
   "This file has more than 256 sheets.": "Filen har mere end 256 ark.",
   "This file could not be imported.": "Filen kunne ikke importeres.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis skrifttyper til {name} findes i skrifttypelisten, for eksempel {name2}. En skrifttype hentes kun, når du vælger den."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis skrifttyper til {name} findes i skrifttypelisten, for eksempel {name2}. En skrifttype hentes kun, når du vælger den.",
+  "{name} stopped and needs to restart": "{name} holdt op med at fungere og skal genstartes",
+  "{name} keeps stopping": "{name} holder gentagne gange op med at fungere",
+  "Work you have saved is safe.": "Det arbejde, du har gemt, er i sikkerhed.",
+  "Changes you had not saved may be lost.": "Ændringer, du ikke havde gemt, kan gå tabt.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Hvis det sker igen, skal du lukke {name}, genstarte computeren og åbne det igen.",
+  "Restart": "Genstart",
+  "Some saved work in {name} was damaged": "Noget gemt arbejde i {name} var beskadiget",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} kunne ikke åbne det og er derfor startet uden det. En kopi af det beskadigede arbejde er gemt på denne computer.",
+  "Save the damaged copy as a file": "Gem den beskadigede kopi som en fil"
 }

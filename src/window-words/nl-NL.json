@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Dit zou meer dan 250.000 cellen opleveren.",
   "This file has more than 256 sheets.": "Dit bestand heeft meer dan 256 bladen.",
   "This file could not be imported.": "Dit bestand kon niet worden geïmporteerd.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis lettertypen voor {name} staan in de lettertypenlijst, bijvoorbeeld {name2}. Een lettertype wordt alleen gedownload als je het kiest."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Gratis lettertypen voor {name} staan in de lettertypenlijst, bijvoorbeeld {name2}. Een lettertype wordt alleen gedownload als je het kiest.",
+  "{name} stopped and needs to restart": "{name} is gestopt en moet opnieuw worden gestart",
+  "{name} keeps stopping": "{name} stopt steeds opnieuw",
+  "Work you have saved is safe.": "Het werk dat u hebt opgeslagen, is veilig.",
+  "Changes you had not saved may be lost.": "Wijzigingen die u niet had opgeslagen, kunnen verloren gaan.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Als het opnieuw stopt, sluit u {name}, start u de computer opnieuw op en opent u het weer.",
+  "Restart": "Opnieuw starten",
+  "Some saved work in {name} was damaged": "Een deel van het opgeslagen werk in {name} was beschadigd",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} kon het niet openen en is daarom zonder dat werk gestart. Een kopie van het beschadigde werk wordt op deze computer bewaard.",
+  "Save the damaged copy as a file": "De beschadigde kopie als bestand opslaan"
 }

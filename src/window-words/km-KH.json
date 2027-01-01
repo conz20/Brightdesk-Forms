@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "ការនេះនឹងបង្កើតក្រឡាលើសពី 250,000។",
   "This file has more than 256 sheets.": "ឯកសារនេះមានសន្លឹកច្រើនជាង 256។",
   "This file could not be imported.": "មិនអាចនាំចូលឯកសារនេះបានទេ។",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ពុម្ពអក្សរឥតគិតថ្លៃសម្រាប់ {name} មាននៅក្នុងបញ្ជីពុម្ពអក្សរ ឧទាហរណ៍ {name2}។ ពុម្ពអក្សរត្រូវបានទាញយកតែនៅពេលអ្នកជ្រើសរើសវាប៉ុណ្ណោះ។"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ពុម្ពអក្សរឥតគិតថ្លៃសម្រាប់ {name} មាននៅក្នុងបញ្ជីពុម្ពអក្សរ ឧទាហរណ៍ {name2}។ ពុម្ពអក្សរត្រូវបានទាញយកតែនៅពេលអ្នកជ្រើសរើសវាប៉ុណ្ណោះ។",
+  "{name} stopped and needs to restart": "{name} បានឈប់ ហើយត្រូវចាប់ផ្ដើមឡើងវិញ",
+  "{name} keeps stopping": "{name} នៅតែឈប់ម្ដងហើយម្ដងទៀត",
+  "Work you have saved is safe.": "ការងារដែលអ្នកបានរក្សាទុកមានសុវត្ថិភាព។",
+  "Changes you had not saved may be lost.": "ការផ្លាស់ប្ដូរដែលអ្នកមិនបានរក្សាទុកអាចបាត់បង់។",
+  "If it stops again, close {name}, restart your computer and open it again.": "ប្រសិនបើវាឈប់ម្ដងទៀត សូមបិទ {name} ចាប់ផ្ដើមកុំព្យូទ័ររបស់អ្នកឡើងវិញ ហើយបើកវាម្ដងទៀត។",
+  "Restart": "ចាប់ផ្ដើមឡើងវិញ",
+  "Some saved work in {name} was damaged": "ការងារខ្លះដែលបានរក្សាទុកក្នុង {name} បានខូច",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} មិនអាចបើកវាបានទេ ដូច្នេះវាបានចាប់ផ្ដើមដោយគ្មានការងារនោះ។ ច្បាប់ចម្លងនៃការងារដែលខូចត្រូវបានរក្សាទុកក្នុងកុំព្យូទ័រនេះ។",
+  "Save the damaged copy as a file": "រក្សាទុកច្បាប់ចម្លងដែលខូចជាឯកសារ"
 }

@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Det skulle bli fler än 250 000 celler.",
   "This file has more than 256 sheets.": "Filen har fler än 256 blad.",
   "This file could not be imported.": "Filen kunde inte importeras.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostnadsfria teckensnitt för {name} finns i teckensnittslistan, till exempel {name2}. Ett teckensnitt laddas bara ned när du väljer det."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostnadsfria teckensnitt för {name} finns i teckensnittslistan, till exempel {name2}. Ett teckensnitt laddas bara ned när du väljer det.",
+  "{name} stopped and needs to restart": "{name} slutade fungera och måste startas om",
+  "{name} keeps stopping": "{name} slutar fungera gång på gång",
+  "Work you have saved is safe.": "Det arbete du har sparat är säkert.",
+  "Changes you had not saved may be lost.": "Ändringar som du inte hade sparat kan gå förlorade.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Om det händer igen stänger du {name}, startar om datorn och öppnar det igen.",
+  "Restart": "Starta om",
+  "Some saved work in {name} was damaged": "En del sparat arbete i {name} var skadat",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} kunde inte öppna det och startade därför utan det. En kopia av det skadade arbetet finns kvar på den här datorn.",
+  "Save the damaged copy as a file": "Spara den skadade kopian som en fil"
 }

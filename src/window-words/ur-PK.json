@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "اس سے 250,000 سے زیادہ خانے بن جائیں گے۔",
   "This file has more than 256 sheets.": "اس فائل میں 256 سے زیادہ شیٹس ہیں۔",
   "This file could not be imported.": "یہ فائل امپورٹ نہیں ہو سکی۔",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔",
+  "{name} stopped and needs to restart": "{name} رک گیا ہے اور اسے دوبارہ شروع کرنے کی ضرورت ہے",
+  "{name} keeps stopping": "{name} بار بار رک رہا ہے",
+  "Work you have saved is safe.": "آپ کا محفوظ کردہ کام محفوظ ہے۔",
+  "Changes you had not saved may be lost.": "جو تبدیلیاں آپ نے محفوظ نہیں کیں وہ ضائع ہو سکتی ہیں۔",
+  "If it stops again, close {name}, restart your computer and open it again.": "اگر یہ دوبارہ رک جائے تو {name} کو بند کریں، اپنا کمپیوٹر دوبارہ شروع کریں اور اسے دوبارہ کھولیں۔",
+  "Restart": "دوبارہ شروع کریں",
+  "Some saved work in {name} was damaged": "{name} میں محفوظ کچھ کام خراب ہو گیا تھا",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} اسے کھول نہیں سکا، اس لیے اس کے بغیر شروع ہوا ہے۔ خراب کام کی ایک نقل اس کمپیوٹر پر رکھی گئی ہے۔",
+  "Save the damaged copy as a file": "خراب نقل کو فائل کے طور پر محفوظ کریں"
 }

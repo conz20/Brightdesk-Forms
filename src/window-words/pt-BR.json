@@ -695,5 +695,14 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Isso criaria mais de 250.000 células.",
   "This file has more than 256 sheets.": "Este arquivo tem mais de 256 planilhas.",
   "This file could not be imported.": "Não foi possível importar este arquivo.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Há fontes gratuitas para {name} na lista de fontes, por exemplo {name2}. Uma fonte só é baixada quando você a escolhe."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Há fontes gratuitas para {name} na lista de fontes, por exemplo {name2}. Uma fonte só é baixada quando você a escolhe.",
+  "{name} stopped and needs to restart": "O {name} parou e precisa ser reiniciado",
+  "{name} keeps stopping": "O {name} para repetidamente",
+  "Work you have saved is safe.": "O trabalho que você salvou está seguro.",
+  "Changes you had not saved may be lost.": "As alterações que você não salvou podem ser perdidas.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Se ele parar de novo, feche o {name}, reinicie o computador e abra-o novamente.",
+  "Restart": "Reiniciar",
+  "Some saved work in {name} was damaged": "Parte do trabalho salvo no {name} estava danificada",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "O {name} não conseguiu abri-la e, por isso, foi iniciado sem ela. Uma cópia do trabalho danificado é mantida neste computador.",
+  "Save the damaged copy as a file": "Salvar a cópia danificada como arquivo"
 }
