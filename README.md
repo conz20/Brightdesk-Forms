@@ -462,7 +462,7 @@ Forms can check for official Brightdesk updates when an internet connection is a
 
 ## The former Suite
 
-Brightdesk Forms is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Forms still opens.
+Brightdesk Forms is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Forms still opens. The hidden screens of the other nine products and the code behind them have been removed too. Work that an earlier version saved for them is kept on the computer as it was.
 
 ## While the window opens
 
