@@ -691,5 +691,18 @@
   "Menus, spelling, dictation and the typing font are set from this computer’s language and region. Change any of them and your choice is kept.": "Menüs, Rechtschreibung, Diktieren und die Schriftart zum Schreiben werden nach Sprache und Region dieses Computers eingestellt. Wenn Sie etwas davon ändern, bleibt Ihre Wahl erhalten.",
   "Menus are shown in English because there is no translation for {name} yet.": "Die Menüs werden auf Englisch angezeigt, weil es noch keine Übersetzung für {name} gibt.",
   "Dictation in {name} is not available offline yet. Dictation still types English.": "Diktieren auf {name} ist offline noch nicht verfügbar. Diktieren schreibt weiterhin Englisch.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostenlose Schriftarten für {name} finden Sie in der Schriftartenliste, zum Beispiel {name2}. Eine Schriftart wird nur heruntergeladen, wenn Sie sie auswählen."
+  "This kind of file cannot be opened. Choose a DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML or BDESK file.": "Diese Art von Datei kann nicht geöffnet werden. Wählen Sie eine Datei vom Typ DOCX, XLSX, XLSM, CSV, TSV, PPTX, TXT, MD, HTML oder BDESK.",
+  "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Das ergäbe mehr als 250.000 Zellen.",
+  "This file has more than 256 sheets.": "Diese Datei hat mehr als 256 Blätter.",
+  "This file could not be imported.": "Diese Datei konnte nicht importiert werden.",
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostenlose Schriftarten für {name} finden Sie in der Schriftartenliste, zum Beispiel {name2}. Eine Schriftart wird nur heruntergeladen, wenn Sie sie auswählen.",
+  "{name} stopped and needs to restart": "{name} funktioniert nicht mehr und muss neu gestartet werden",
+  "{name} keeps stopping": "{name} wird wiederholt beendet",
+  "Work you have saved is safe.": "Ihre gespeicherte Arbeit ist sicher.",
+  "Changes you had not saved may be lost.": "Nicht gespeicherte Änderungen können verloren gehen.",
+  "If it stops again, close {name}, restart your computer and open it again.": "Falls dies erneut geschieht, schließen Sie {name}, starten Sie den Computer neu und öffnen Sie es wieder.",
+  "Restart": "Neu starten",
+  "Some saved work in {name} was damaged": "In {name} war gespeicherte Arbeit beschädigt",
+  "{name} could not open it, so it has started without it. A copy of the damaged work is kept on this computer.": "{name} konnte sie nicht öffnen und wurde deshalb ohne sie gestartet. Eine Kopie der beschädigten Arbeit bleibt auf diesem Computer.",
+  "Save the damaged copy as a file": "Beschädigte Kopie als Datei speichern"
 }
