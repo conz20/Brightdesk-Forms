@@ -369,6 +369,10 @@ Opening the program while it is already open now shows the open window. Two copi
 
 When the window is too narrow for every name, small buttons show only their icon. Buttons without an icon, such as Questions and Responses, keep their name. `tests/ribbon-fit.test.js` checks this.
 
+### Words in every language
+
+The messages about saving, the keyboard shortcuts and dictation are shown in every menu language. They were written by an AI assistant and have not been checked by native speakers. `tests/shared-phrases.test.js` checks that no language lacks one.
+
 ### Readable text
 
 The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
