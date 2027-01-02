@@ -140,7 +140,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Right-click a question** for Copy question, Delete question, Move up and Move down. In a text box of the question these come after Cut, Copy and Paste and any spelling corrections. Delete question asks first, as its button does.
 - **More keyboard shortcuts**: one for each kind of question and one to email the form, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Forms opens your own email program; you choose who it goes to and press Send.
-- Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux. The font boxes change with the rest of the window.
+- Choose Light, Dark or Use system setting. The same design is used on Windows, macOS and Linux. The font boxes change with the rest of the window.
 - Add Rating questions with between 2 and 10 stars.
 - Copy a question, or move it up or down, with the small buttons above it.
 - Responses start with a summary of each question: how many people answered, the share for each choice, and the average for a rating.
