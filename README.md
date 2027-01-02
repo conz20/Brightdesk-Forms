@@ -362,7 +362,7 @@ Saving and exporting never write into the old file. `src/safe-save.js` writes a 
 - after closing and reopening, the form and its details are still there;
 - no request carries the forms, and nothing tries to reach anywhere except the official update locations. In the current run, Forms made no network attempts at all.
 
-It needs a display, so `npm test` skips it. Run it with `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline` on Windows or macOS; on Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Forms, and keeps the evidence for 30 days.
+It needs a display, so `npm test` skips it. Run it with `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline` on Windows or macOS; on Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Forms, and keeps the evidence for 30 days. When the check of an installed product cannot find the work it made, its message says whether the work is still in the saved files (`scripts/verify-saved-files.js`).
 
 The test runs Forms from source.
 
