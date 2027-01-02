@@ -103,7 +103,8 @@ These are configured build targets, not confirmation that a package has passed i
 - Work in the Forms window: Questions, Responses and Preview in one command row, with the form on its own sheet. Add Choice, Text, Long text, Multiple answers and Date questions with one click.
 - Changes to a question are kept when you move on, with no button to press. Responses can be saved as a CSV file.
 - CSV response export uses the local Rust N-API encoder when it is available, with a bounded JavaScript fallback. CSV creation stays on this device; the native module is built and included in the Windows, macOS and Linux desktop packages.
-- **Settings in one place**: **File, Options** shows every setting as groups of pages with a picture, and **Search settings** finds any of them by its name in your language or in English.
+- **Settings in one place**: **File, Options** shows every setting as groups of pages with a picture, and **Search settings** finds any of them by its name in your language or in English. Cmd+comma on a Mac and Ctrl+comma on Windows and Linux open it too.
+- **Ribbon and toolbar**: under File, Options, **Ribbon** shows everything on the ribbon. An arrow opens each group, and every button has the same picture as on the ribbon. **Quick Access Toolbar** adds up to 12 buttons of the ribbon to the small ones in the title bar, and can move or remove them. The three dots in the title bar go straight there. The choices are kept on this computer.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
@@ -188,6 +189,7 @@ Press F1 (Fn+F1 on a Mac) to see this list while you work.
 | Save | Cmd+S | Ctrl+S | Ctrl+S |
 | Open a file | Cmd+O | Ctrl+O | Ctrl+O |
 | Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Options | Cmd+, | Ctrl+, | Ctrl+, |
 | Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
 | Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
 | Cut | Cmd+X | Ctrl+X | Ctrl+X |
